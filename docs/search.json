@@ -5553,5 +5553,425 @@
       "Rmarkdown",
       "Dictionnaire Rmarkdown"
     ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "",
+    "text": "Note2 tests semblables\n\n\n\n\nTest d’indépendance \\(\\Rightarrow\\) indépendance entre \\(X\\) et \\(Y\\).\nTest d’homogénéité \\(\\Rightarrow\\) la loi de la v.a. est la même dans différentes populations.\n\n\n\n\n\n\n\n\n\nTipStatistiques de test\n\n\n\nNotations :\n\n\\(N_{i,j}\\) nombre de fois où \\(X = i\\) et \\(Y = j\\).\n\\(N_{i\\bullet} =\\sum\\limits_{j=1}^q N_{i j} \\quad\\text{et} \\quad N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i j}\\)\n\nConditions d’application :\n\n\\(n\\) est “grand”\n\\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\) pour tout \\(i=1\\dots,p\\) et \\(j=1\\dots,q\\)\n\n\\[T_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\sim \\chi^2((p-1)(q-1))\\]\n\n\n\n\n\n\n\n\nTipTest exact de Fisher\n\n\n\nSi les conditions ne sont pas respectées : on utilise le test exact de Fisher.\n\n\n\n\n\n\n\n\n\n\n\n\nWarningObjectif\n\n\n\nÀ partir d’un échantillon, tester l’adéquation d’une série de données à une loi de probabilité attendue, connue à priori.\n\n\n\n\n\n\n\n\nTipSolution : Test du \\(\\chi^2\\)\n\n\n\n\nTests d’ajustement à une loi - non traité ici.\nTests d’indépendance.\nTests d’homogénéité.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#ce-quil-faut-retenir-de-ce-cours",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#ce-quil-faut-retenir-de-ce-cours",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "",
+    "text": "Note2 tests semblables\n\n\n\n\nTest d’indépendance \\(\\Rightarrow\\) indépendance entre \\(X\\) et \\(Y\\).\nTest d’homogénéité \\(\\Rightarrow\\) la loi de la v.a. est la même dans différentes populations.\n\n\n\n\n\n\n\n\n\nTipStatistiques de test\n\n\n\nNotations :\n\n\\(N_{i,j}\\) nombre de fois où \\(X = i\\) et \\(Y = j\\).\n\\(N_{i\\bullet} =\\sum\\limits_{j=1}^q N_{i j} \\quad\\text{et} \\quad N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i j}\\)\n\nConditions d’application :\n\n\\(n\\) est “grand”\n\\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\) pour tout \\(i=1\\dots,p\\) et \\(j=1\\dots,q\\)\n\n\\[T_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\sim \\chi^2((p-1)(q-1))\\]\n\n\n\n\n\n\n\n\nTipTest exact de Fisher\n\n\n\nSi les conditions ne sont pas respectées : on utilise le test exact de Fisher.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#test-du-chi2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#test-du-chi2",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "",
+    "text": "WarningObjectif\n\n\n\nÀ partir d’un échantillon, tester l’adéquation d’une série de données à une loi de probabilité attendue, connue à priori.\n\n\n\n\n\n\n\n\nTipSolution : Test du \\(\\chi^2\\)\n\n\n\n\nTests d’ajustement à une loi - non traité ici.\nTests d’indépendance.\nTests d’homogénéité.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.1 Exemple 1",
+    "text": "2.1 Exemple 1\nOn souhaite savoir si le temps écoulé depuis la vaccination contre une maladie donnée a ou non une influence significative sur le degré de gravité de la maladie lorsque celle-ci se déclare. On a disposition sur les données suivantes :\n\n\nGravité de la maladie : légère (L), moyenne (M) ou grave (G).\nDurée écoulée depuis vaccination : moins de 10 ans (A), entre 10 et 25 ans (B), plus de 25 ans (C).\n\n\nlibrary(kableExtra)\ndt = data.frame(A = c(1,6,23,30),B= c(42,114,301,457),C = c(230,347,510,1087),Total = c(273,467,834,1574),row.names = c(\"G\",\"M\",\"L\",\"Total\")\n)\n\ndt %&gt;%\n  kbl() %&gt;%\n  kable_styling()  %&gt;%\n  column_spec(5, border_left = TRUE,color=\"red\") %&gt;%\n  row_spec(4,color=\"red\")\n\n\n\n\n\nA\nB\nC\nTotal\n\n\n\n\nG\n1\n42\n230\n273\n\n\nM\n6\n114\n347\n467\n\n\nL\n23\n301\n510\n834\n\n\nTotal\n30\n457\n1087\n1574\n\n\n\n\n\n\n\nExiste-t-il un lien ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#modélisation",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#modélisation",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.2 1. Modélisation",
+    "text": "2.2 1. Modélisation\n\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\n\\(X\\) : variable aléatoire à \\(p\\) modalités, de nature qualitative (ou quantitative discrète).\n\n\n\n\n\\(Y\\) : variable aléatoire à \\(q\\) modalités, de nature qualitative (ou quantitative discrète).\n\n\n\n\n\\(n\\) données : \\((x_1,y_1),\\dots , (x_n,y_n)\\) réalisations de \\(n\\) couples de variables aléatoires \\((X_1,Y_1),\\dots , (X_n,Y_n)\\) i.i.d. de loi \\((X,Y)\\).\n\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLes données sont regroupées en un tableau de contingence \\(p\\times q\\).\nLe cas des variables quantitatives continues peut être traité en regroupant les valeurs de la variable en classe.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#objectif-et-2.-hypothèses-du-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#objectif-et-2.-hypothèses-du-test",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.3 Objectif et 2. hypothèses du test",
+    "text": "2.3 Objectif et 2. hypothèses du test\n\n\n\n\n\n\n\nWarningObjectif\n\n\n\nÀ partir de cet échantillon bi-dimensionnel, on veut mettre en évidence l’absence ou l’existence d’un lien de dépendance entre \\(X\\) et \\(Y\\)\n\n\n\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\nOn veut tester\n\\[H_0: X \\text{ et } Y \\text{ sont indépendantes }\\]\ncontre\n\\[H_1: X \\text{ et } Y \\text{ ne sont pas indépendantes.}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-reformulation-du-problème",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-reformulation-du-problème",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.4 Exemple 1: Reformulation du problème",
+    "text": "2.4 Exemple 1: Reformulation du problème\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\\(X\\) : gravité de la maladie, à \\(p = 3\\) modalités \\(\\{G , M, L\\}\\)\n\\(Y\\) : durée écoulée depuis vaccination, à \\(q = 3\\) modalités \\(\\{A, B, C \\}\\)\n\\((x_1,y_1),\\dots , (x_n,y_n)\\) : réalisations de \\(n = 1574\\) couples de v.a. \\((X_1,Y_1),\\dots , (X_n,Y_n)\\) i.i.d. de loi \\((X,Y)\\)\n\n\n\n\n\n\n\n\n\n\nWarningObjectif\n\n\n\nÀ partir des données de l’échantillon, tester au niveau \\(\\alpha = 5\\%\\)\n\n\\(H_0\\) : “le temps écoulé depuis la vaccination n’a pas d’influence sur le degré de gravité de la maladie”\n\\(H_1\\) : “le temps écoulé depuis la vaccination a une influence sur le degré de gravité de la maladie”.\n\n\n\n\n\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\n\\[H_0: X \\text{ et } Y \\text{ sont indépendantes }\\]\ncontre\n\\[H_1: X \\text{ et } Y \\text{ ne sont pas indépendantes.}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#lindépendance-quest-ce-que-cest",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#lindépendance-quest-ce-que-cest",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.5 L’indépendance, qu’est-ce que c’est ?",
+    "text": "2.5 L’indépendance, qu’est-ce que c’est ?\n\n\n\n\n\n\nNoteRappel : Loi du couple \\((X,Y)\\)\n\n\n\nLa loi du couple \\((X,Y)\\) est caractérisée par \\(\\mathbb{P}(X=i, Y=j)\\) pour \\(i=1,\\dots,p\\) et \\(j=1,\\dots,q\\)\n\n\n\n\n\n\n\n\n\nNoteDéfinition : Indépendance\n\n\n\nOn dit que \\(X\\) et \\(Y\\) sont indépendantes si pour tout \\(i\\) et pour tout \\(j\\) on a : \\[\\mathbb{P}(X=i, Y=j) = \\mathbb{P}(X=i) \\times \\mathbb{P}( Y=j)\\]\n\n\n\n\n\n\n\n\n\n\nTipRéécriture mathématique des hypothèses\n\n\n\n\n\\[H_0: \\forall i\\in \\{1,\\dots,p\\},\\forall j\\in \\{1,\\dots,q\\},\\\\\\mathbb{P}(X=i, Y=j) = \\mathbb{P}(X=i) \\times \\mathbb{P}( Y=j)\\]\n\n\ncontre\n\\[H_1: \\exists i\\in \\{1,\\dots,p\\},\\exists  j\\in \\{1,\\dots,q\\},\\\\\\mathbb{P}(X=i, Y=j) \\neq \\mathbb{P}(X=i) \\times \\mathbb{P}( Y=j)\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#notations-des-v.a.",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#notations-des-v.a.",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.6 Notations des v.a.",
+    "text": "2.6 Notations des v.a.\n\n\n\n\n\n\n\nNoteNotations des v.a.\n\n\n\nOn introduit, pour \\(1\\leq i \\leq  p\\) et \\(1 \\leq j \\leq q\\), les variables aléatoires :\n\n\n\\(N_{i,j}\\) nombre aléatoire de fois où \\(X = i\\) et \\(Y = j\\) dans l’échantillon.\n\n\n\n\n\\(N_{i\\bullet} =\\sum\\limits_{j=1}^q N_{i j}\\), nombre aléatoire de fois où \\(X=i\\) dans l’échantillon.\n\n\n\n\n\\(N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i j}\\), nombre aléatoire de fois où \\(Y=j\\) dans l’échantillon.\n\n\n\n\n\n\n\n\n\n\n\nNoteNotations des réalisations\n\n\n\n\n\\(n_{i,j}\\) est la réalisation de \\(N_{i,j}\\)\n\\(n_{i\\bullet}\\) est la réalisation de \\(N_{i\\bullet}\\)\n\\(n_{\\bullet j}\\) est la réalisation de \\(N_{\\bullet j}\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#tableau-de-contingeance",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#tableau-de-contingeance",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.7 Tableau de contingeance",
+    "text": "2.7 Tableau de contingeance\n\n\n\n\n\n\nNoteDéfinition : Tableau de contingeance\n\n\n\nOn peut représenter \\(n_{i,j}\\) , \\(n_{i\\bullet}\\) et \\(n_{\\bullet j}\\) via le tableau de contingence ci-dessous.\n\\[\\newcommand\\T{\\Rule{0pt}{1em}{.3em}}\n    \\begin{array}{|c|ccccc|c|}\n    \\hline\nX \\setminus Y & 1 & \\ldots & j & \\ldots & q & Total \\\\\n\\hline\n1 & n_{1,1} & \\ldots & n_{1,j} & \\ldots & n_{1, q} & n_{1 \\bullet} \\\\\n\\vdots & \\vdots & \\vdots & \\vdots & \\vdots & \\vdots & \\vdots \\\\\ni & n_{i,1} & \\ldots & n_{i,j} & \\ldots & n_{i,q} & n_{i\\bullet} \\\\\n\\vdots & \\vdots & \\vdots & \\vdots & \\vdots & \\vdots & \\vdots \\\\\np & n_{p,1} & \\ldots & n_{p,j} & \\ldots & n_{p, q} & n_{p \\bullet} \\\\\n\\hline\nTotal & n_{\\bullet 1} & \\ldots & n_{\\bullet j} & \\ldots & n_{\\bullet q} & n \\\\\n\\hline\n    \\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#principe-du-test-dindépendance",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#principe-du-test-dindépendance",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.8 Principe du test d’indépendance",
+    "text": "2.8 Principe du test d’indépendance\n\n\n\n\\[\\mathbb{P}(X=i, Y=j)\\]\n\n\\[\\approx N_{i,j}/n\\] (Effectifs observés)\n\n\n\\[=\\]\n\n\\[\\mathbb{P}(X=i)\\times\\mathbb{P}(Y=j)\\]\n\n\\[\\approx N_{i\\bullet}/n \\times N_{\\bullet j}/n\\] (Effectifs attendus)\n\n\n\n\n\\(H_0\\) : S’il y a indépendance \\[N_{i,j}/n\\quad \\underset{\\text{proche}}{\\overleftrightarrow{\\phantom{xxxxx}}}\\quad N_{i\\bullet}/n \\times N_{\\bullet j}/n \\]\n\n\n\\(H_1\\) : S’il n’y a pas indépendance \\[N_{i,j}/n\\quad \\underset{\\text{loin}}{\\overleftrightarrow{\\phantom{xxxxxxxxxxxxxxxxxx}}}\\quad N_{i\\bullet}/n \\times N_{\\bullet j}/n \\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#statistique-de-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#statistique-de-test",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.9 3. Statistique de test",
+    "text": "2.9 3. Statistique de test\n\n\n\n\n\n\nNote3 - Statistique de test\n\n\n\n\\[T_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\]\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\n\\(T_n\\) mesure la distance entre effectifs observés \\(N_{i,j}\\) et effectifs attendus sous \\(H_0\\)\n\\(T_n \\geq 0, \\quad T_n\\) prend une valeur d’autant plus grande que la distance entre effectifs observés et théoriques sous \\(H_0\\) est grande.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#loi-de-la-statistique-de-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#loi-de-la-statistique-de-test",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.10 3. Loi de la statistique de test",
+    "text": "2.10 3. Loi de la statistique de test\n\n\n\n\n\n\nTip3 - Loi de la statistique de test\n\n\n\nSi :\n\n\\(n\\) est “grand”\n\n\n\n\\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\) pour tout \\(i=1\\dots,p\\) et \\(j=1\\dots,q\\)\n\n\n\nalors sous \\(H_0\\):\n\\[T_n \\sim \\chi^2((p-1)(q-1))\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#zone-de-rejet-au-niveau-alpha",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#zone-de-rejet-au-niveau-alpha",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.11 4. Zone de rejet au niveau \\(\\alpha\\)",
+    "text": "2.11 4. Zone de rejet au niveau \\(\\alpha\\)\n\n\n\n\n\n\n\nTip4 - Zone de rejet au niveau \\(\\alpha\\)\n\n\n\n\\[R_\\alpha =  \\{T_n \\geq \\chi^2_{(p-1)(q-1),1- \\alpha}\\}\\]\n\n\\(\\chi^2_{(p-1)(q-1),1- \\alpha}\\) est le quantile d’ordre \\(1-\\alpha\\) de la loi \\(\\chi^2((p-1)(q-1))\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#mise-en-oeuvre-du-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#mise-en-oeuvre-du-test",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.12 5. Mise en oeuvre du test",
+    "text": "2.12 5. Mise en oeuvre du test\n\n\n\n\n\n\nNoteApplication numérique\n\n\n\nOn calcule \\(t_n\\) la réalisation de \\(T_n\\)\n\\[t_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(n_{i,j}-\\frac{n_{i\\bullet}n_{\\bullet j}}{n}\\right)^2}{\\frac{n_{i\\bullet}n_{\\bullet j}}{n}}\\]\n\n\n\n\n\n\n\n\n\nTipConclusion\n\n\n\n\nSi \\(t_n \\in R_\\alpha\\) : On rejette \\(H_0\\), \\(X\\) et \\(Y\\) sont liés.\nSi \\(t_n \\notin R_\\alpha\\) : On ne rejette pas \\(H_0\\) , \\(X\\) et \\(Y\\) sont indépendantes.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#p-valeur",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#p-valeur",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.13 6. \\(p\\)-valeur",
+    "text": "2.13 6. \\(p\\)-valeur\n\n\n\n\n\n\nTip6 - p-valeur\n\n\n\nSoit \\(t_n\\) la réalisation de la statistique de test\n\\[p_c = \\mathbb{P}_{H_0}\\left(\\chi^2((p-1)(q-1))\\geq t_n\\right)\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.14 Retour à l’exemple 1",
+    "text": "2.14 Retour à l’exemple 1\nOn souhaite savoir si le temps écoulé depuis la vaccination contre une maladie donnée a ou non une influence significative sur le degré de gravité de la maladie lorsque celle-ci se déclare. On a disposition sur les données suivantes :\n\nGravité de la maladie : légère (L), moyenne (M) ou grave (G).\nDurée écoulée depuis vaccination : moins de 10 ans (A), entre 10 et 25 ans (B), plus de 25 ans (C).\n1 574 malades.\n\n\n\n\n\n\n\nA\nB\nC\nTotal\n\n\n\n\nG\n1\n42\n230\n273\n\n\nM\n6\n114\n347\n467\n\n\nL\n23\n301\n510\n834\n\n\nTotal\n30\n457\n1087\n1574",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-modélisation-et-hypothèses",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-modélisation-et-hypothèses",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.15 Retour à l’exemple 1 : Modélisation et hypothèses",
+    "text": "2.15 Retour à l’exemple 1 : Modélisation et hypothèses\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\\(X\\) : gravité de la maladie, à \\(p = 3\\) modalités \\(\\{G , M, L\\}\\)\n\\(Y\\) : durée écoulée depuis vaccination, à \\(q = 3\\) modalités \\(\\{A, B, C \\}\\)\n\\(n= 1574\\) : le nombre de malades.\n\n\n\n\n\n\n\n\n\n\nWarningObjectif\n\n\n\nÀ partir des données de l’échantillon, tester au niveau \\(\\alpha = 5\\%\\) si \\(X\\) ou \\(Y\\) sont indépendantes ou non.\n\n\n\n\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\n\\[H_0: X \\text{ et } Y \\text{ sont indépendantes }\\]\ncontre\n\\[H_1: X \\text{ et } Y \\text{ ne sont pas indépendantes.}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-statistique-de-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-statistique-de-test",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.16 Retour à l’exemple 1 : statistique de test",
+    "text": "2.16 Retour à l’exemple 1 : statistique de test\n\n\n\n\n\n\n\nNote3 - Statistique de test\n\n\n\nOn introduit, pour \\(i=1, 2, 3\\) et \\(j=1, 2, 3\\), les variables aléatoires :\n\n\n\\(N_{i,j}\\), nombre aléatoire d’individus de l’échantillon pour lesquels la gravité de la maladie est \\(i\\) et la durée de vaccination est \\(j\\)\n\n\n\n\n\\(N_{i \\bullet}=\\sum\\limits_{j=1}^q N_{i,j}\\), nombre aléatoire d’individus de l’échantillon pour lesquels la gravité de la maladie est \\(i\\)\n\n\n\n\n\\(N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i,j}\\), nombre aléatoire d’individus de l’échantillon pour lesquels la durée de vaccination est \\(j\\)\n\n\n\nLa statistique de test est : \\[T_n=\\sum_{i=1}^3\\sum_{j=1}^3\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\cdot\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#calcul-des-effectifs-théoriques",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#calcul-des-effectifs-théoriques",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.17 Calcul des effectifs théoriques",
+    "text": "2.17 Calcul des effectifs théoriques\nEffectif théorique observée : \\(n_{i\\bullet}n_{\\bullet j}/n\\)\n\n\n\n\n\n\n\n\n\n\n\nA\nB\nC\nTotal\n\n\n\n\nG\n\\(n_{1\\bullet}\\) \\(n_{\\bullet 1}\\) \\(/n\\) \\(273\\)\\(\\times\\) \\(30\\) \\(/1574\\) \\(\\approx 5.20\\)\n\\(273\\)\\(\\times 457\\) \\(/1574\\)  \\(\\approx 79.26\\)\n\\(273\\)\\(\\times 1087\\) \\(/1574\\)  \\(\\approx 188.53\\)\n273\n\n\nM\n\\(467\\times\\)\\(30\\) \\(/1574\\) \\(\\approx 8.90\\)\n\\(467\\times 457\\)\\(/1574\\) \\(\\approx 135.59\\)\n\\(467\\times 1087\\)\\(/1574\\) \\(\\approx 322.51\\)\n467\n\n\nL\n\\(834\\times\\)\\(30\\) \\(/1574\\) \\(\\approx 15.90\\)\n\\(834\\times 457\\)\\(/1574\\) \\(\\approx 242.15\\)\n\\(834\\times 1087\\)\\(/1574\\) \\(\\approx 575.96\\)\n834\n\n\nTotal\n30\n457\n1087\n1574\n\n\n\n\n\n\\(n = 1574\\) est grand et \\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\).\nSous \\(H_0\\), \\(T_n \\sim \\chi ^2 ((3-1)\\times(3-1)) = \\chi^2(4)\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-zone-de-rejet",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-zone-de-rejet",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.18 Exemple 1 : zone de rejet",
+    "text": "2.18 Exemple 1 : zone de rejet\nLa zone de rejet pour un test de niveau \\(5\\%\\) est \\[R_\\alpha =  \\{T_n \\geq \\chi^2_{4,0.95}\\}\\]\n\n\nqchisq(0.95,df=4)\n\n[1] 9.487729\n\n\n\n\nCalcule de \\(t_n\\):\n\\[t_n = \\frac{(1-5.20)^2}{5.20}+\\frac{(42-79.26)^2}{79.26}+ \\cdots + \\frac{(301-242.15)^2}{242.15}+\\frac{(510-575.96)^2}{575.96}\\cdot \\]\n\n\n\\[t_n \\approx 61.31\\]\n\nConclusion :\n\n\n\nOn rejette \\(H_0\\), il y a un lien significatif entre gravité de la maladie et durée écoulée depuis la vaccination.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-p-valeur",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-1-p-valeur",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.19 Exemple 1 : \\(p\\)-valeur",
+    "text": "2.19 Exemple 1 : \\(p\\)-valeur\n\\[p_c = \\mathbb{P}(T_n&gt;t_n) = \\mathbb{P}(\\chi^2(4)&gt;t_n) = 1-\\mathbb{P}(\\chi^2(4)\\leq t_n)\\]\n\n\ntn = 61.31\n1- pchisq(tn, df= 4)\n\n[1] 1.538658e-12",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#remarques",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#remarques",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.20 Remarques",
+    "text": "2.20 Remarques\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLa condition \\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\) pour tous \\(i = 1, \\dots , p\\) et \\(j = 1,\\dots , q\\) doit être vérifiée.\n\n\n\nLa condition \\(n\\) “grand” est subjective mais est aussi importante car il s’agit d’un test asymptotique. On peut considérer \\(n\\) “grand” pour \\(n \\geq 50\\).\n\n\n\n\nSi les conditions d’application du test du \\(\\chi^2\\) ne sont pas vérifiées, on pourra\n\nsoit regrouper des classes entre elles. Par exemple, on pourra regrouper les classes (B) et (C) (entre 10 ans et 25 ans et plus de 25 ans) en la classe plus de 10 ans dans l’exemple sur la vaccination. On diminuera alors d’autant le degré de liberté du \\(\\chi^2\\).\nsoit opter pour le test exact de Fisher (voir slides suivants). Ce test est exact et n’a aucune condition d’application. Il peut cependant être long à implémenter en pratique si la taille d’échantillon \\(n\\) est grande.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#test-exact-de-fisher",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#test-exact-de-fisher",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.21 Test exact de Fisher",
+    "text": "2.21 Test exact de Fisher\n\n\n\n\n\n\nNoteContexte\n\n\n\nIdentique au test du \\(\\chi^2\\) d’indépendance :\n\n2 variables qualitatives ou quantitatives discrètes\nmême hypothèses \\(H_0\\) et \\(H_1\\).\n\n\n\n\n\n\n\n\n\n\nTipTest exact\n\n\n\nIl s’agit d’un test exact : aucune condition d’application.\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nPrincipe : calculer la probabilité sous \\(H_0\\) d’obtenir un tableau de contingence tel que celui observé quand les marges sont fixées. Basé sur la loi hypergéométrique, le calcule de la statistique de test nécessite de lister tous les tableaux de contingence possibles qui ont les mêmes marges, ce qui peut prendre du temps (même avec un ordinateur).\nIl est très utile quand les conditions d’application du test du \\(\\chi^2\\) ne sont pas respectées.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#implémentation-en-r",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#implémentation-en-r",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.22 Implémentation en R",
+    "text": "2.22 Implémentation en R\n\nLe test du \\(\\chi^2\\) s’implémente avec la commande : chisq.test. Si les conditions d’application ne sont pas vérifiées, R implémente quand même le test mais renvoie un message d’erreur.\nLe test exact de Fisher s’implémente avec la commande : fisher.test\nLes deux tests prennent en entrée un tableau de contingence qui se construit, par exemple, en utilisant la fonction matrix ou en utilisant direcetment une table construite và partir d’un dataframe\n\n\nmat=matrix(c(1,6,23,42,114,301,230,347,510),ncol=3)\nprint(mat)\n\n     [,1] [,2] [,3]\n[1,]    1   42  230\n[2,]    6  114  347\n[3,]   23  301  510",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#implémentation-en-r-exemple-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#implémentation-en-r-exemple-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "2.23 Implémentation en R : exemple 1",
+    "text": "2.23 Implémentation en R : exemple 1\n\nTest du \\(\\chi^2\\)\n\n\n chisq.test(mat,correct = FALSE)\n\n\n    Pearson's Chi-squared test\n\ndata:  mat\nX-squared = 61.311, df = 4, p-value = 1.538e-12\n\n\nOn peut accéder aux effectifs théoriques via la commande\n\n chisq.test(mat,correct = FALSE)$expected\n\n          [,1]      [,2]     [,3]\n[1,]  5.203304  79.26366 188.5330\n[2,]  8.900889 135.59022 322.5089\n[3,] 15.895807 242.14612 575.9581\n\n\n\nTest exact de Fisher\n\n\nfisher.test(mat)\n\n\n    Fisher's Exact Test for Count Data\n\ndata:  mat\np-value = 2.676e-13\nalternative hypothesis: two.sided",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#lien-avec-le-test-du-chi2-dindépendance",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#lien-avec-le-test-du-chi2-dindépendance",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.1 Lien avec le test du \\(\\chi^2\\) d’indépendance",
+    "text": "3.1 Lien avec le test du \\(\\chi^2\\) d’indépendance\n\n\n\n\n\n\nWarningObjectif\n\n\n\nPour le test du \\(\\chi^2\\) d’homogénéité il n’y a qu’une seule variable et le but est de tester si la loi de cette variable est la même dans différentes populations.\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLe test du \\(\\chi^2\\) d’homogénéité est en fait identique au test du \\(\\chi^2\\) d’indépendance, il suffit de bien comprendre le lien entre les deux tests.\n\n\n\n\n\n\n\n\n\n\n\nNoteHypothèses\n\n\n\n\n\\(H_0\\) : la loi de cette variable est la même dans toutes les différentes populations.\n\\(H_1\\) : la loi de cette variable n’est pas la même dans toutes les différentes populations.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#retour-à-lexemple-1-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.2 Retour à l’exemple 1",
+    "text": "3.2 Retour à l’exemple 1\n\nTest d’homogénéité : On se pose la question si la loi de la gravité de la maladie est la même dans les 3 populations constituées par la durée écoulée depuis vaccination.\n\n\\(H_0\\):\n\nLa gravité de la maladie est distribuée pareille selon chaque population\n\n\n\n\n\\(\\Longleftrightarrow\\) La durée écoulée depuis vaccination n’a pas d’effet sur la gravité de la maladie\n\n\n\n\n\\(\\Longleftrightarrow\\) Il y a indépendance entre gravité de la maladie et durée écoulée depuis vaccination.\n\n\n\n\\(H_1\\):\n\nLa gravité de la maladie n’est pas distribuée pareille selon chaque population\n\n\n\n\n\\(\\Longleftrightarrow\\) la durée écoulée depuis vaccination est liée à la gravité de la maladie. Selon la durée écoulée depuis vaccination, la gravité de la maladie ne sera pas la même.\n\n\n\n\n\\(\\Longleftrightarrow\\) Il n’y a pas indépendance entre gravité de la maladie et durée écoulée depuis vaccination.\n\n\n\n\n\n\n\n\n\nTipReformulation\n\n\n\nOn pourra souvent reformuler un test d’homogénéité en test d’indépendance et réciproquement.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#modélisation-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#modélisation-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.3 1. Modélisation",
+    "text": "3.3 1. Modélisation\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\\(X\\) : variable aléatoire qualitative ou quantitative discrète à \\(p\\) modalités, notées \\(1, \\dots, p\\).\n\n\n\nComparaison de la distribution de \\(X\\) dans \\(q\\) populations différentes.\n\n\n\n\nPour chaque \\(1 \\leq j \\leq q\\), on dispose d’un échantillon de \\(n_j\\) données \\(x_{1,j} , . . . , x_{n,j}\\) \\(j\\) réalisations de \\(n_j\\) variables \\(X_{1,j} ,\\dots , X_{n_j,j}\\) indépendantes et de même loi que \\(X_j\\) .\n\n\n\n\nOn suppose que les \\(q\\) échantillons \\((X_{1,1}, . . . , X_{n_1,1}), (X_{1,2}, . . . , X_{n_2,2}), . . . , (X_{1,q} , . . . , X_{n_q,q} )\\) sont indépendants.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#hypothèses",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#hypothèses",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.4 2. Hypothèses",
+    "text": "3.4 2. Hypothèses\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\nOn veut tester l’hypothèse\n\n\\[H_0 : \\text{ Les variables } X_1, . . . , X_q \\text{ suivent toutes la même loi} \\]\n\n\ncontre \\[H_1 : \\text{ Les variables } X_1, . . . , X_q \\text{ ne suivent pas toutes la même loi}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#notations-des-v.a.-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#notations-des-v.a.-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.5 Notations des v.a.",
+    "text": "3.5 Notations des v.a.\n\n\n\n\n\n\nNoteNotations\n\n\n\nOn introduit, pour \\(1 \\leq i \\leq p\\) et \\(1 \\leq j \\leq q\\), les variables aléatoires :\n\n\n\\(N_{i,j}\\) , nombre de variables parmi \\((X_{1,j} , X_{2,j} ,\\dots , X_{n_j, j} )\\) qui prennent la valeur \\(i\\) dans le \\(j\\)-ème échantillon.\n\n\n\n\n\\(N_{i \\bullet}=\\sum\\limits_{j=1}^q N_{i,j}\\), nombre de variables \\(X_{i,j}\\) ,\\(1 \\leq i \\leq p\\) et \\(1 \\leq j \\leq q\\), qui prennent la valeur \\(i\\), tout échantillon confondu.\n\n\n\n\n\\(N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i,j}\\) est l’effectif du \\(j\\)-ème échantillon",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#principe-du-test-dhomogénéité",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#principe-du-test-dhomogénéité",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.6 Principe du test d’homogénéité",
+    "text": "3.6 Principe du test d’homogénéité\n\n\n\n\n\n\nNotePrincipe\n\n\n\n\nSous \\(H_0\\), la répartition de \\(X\\) est la même dans les \\(q\\) populations.\n\n\n\nPour \\(1 \\leq i \\leq p\\), on peut, sous \\(H_0\\) estimer \\(\\mathbb{P}(X=i)\\) par : \\(\\frac{N_{i\\bullet}}{n}\\)\n\n\n\n\nl’effectif théorique sous \\(H_0\\) pour la modalité \\(i\\) dans le \\(j\\)-ème échantillon est\n\n\\[\\frac{N_{i\\bullet}}{n}\\times N_{\\bullet j}\\]\n\n\n\nl’effectif observé pour la modalité \\(i\\) dans le \\(j\\)-ème échantillon est \\(N_{i,j}\\)\n\n\n\n\nOn compare pour \\(1 \\leq i \\leq p\\) et \\(1 \\leq j \\leq q\\) les effectidfs attendus sous \\(H_0, \\frac{N_{i\\bullet} N_{\\bullet j}}{n}\\) aux effectifs observées \\(N_{i,j}\\)\n\n\n\n\n\n\n\n\n\n\n\nTip3 - Statistique de test et loi\n\n\n\n\\[T_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\sim \\chi^2((p-1)(q-1))\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#exemple-2",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.7 Exemple 2",
+    "text": "3.7 Exemple 2\nOn a mesuré les groupes sanguins dans 2 populations de 1032 Pygmées et 484 Esquimaux. Au vu de ces résultats, peut-on dire que la distribution des groupes sanguins est la même dans les deux populations ? Faire le test au risque 5%.\n\n\n\nGroupe Sanguin\nPygmées\nEsquimaux\n\n\n\n\n\nAB\n103\n7\n\n\n\nB\n300\n17\n\n\n\nA\n313\n260\n\n\n\nO\n316\n200\n\n\n\nTotal\n1032\n484",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#pourquoi-ces-deux-tests-se-ressemblent",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#pourquoi-ces-deux-tests-se-ressemblent",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.8 Pourquoi ces deux tests se ressemblent ?",
+    "text": "3.8 Pourquoi ces deux tests se ressemblent ?\n\n\n\n\n\n\nCautionRemarques\n\n\n\nEn fait, il s’agit de deux cas particulier du tests d’ajustement, non traité ici. Le but du test d’ajustement à une loi et de déterminer si un échantillon d’une variable aléatoire \\(X\\) donne des observations comparables à celles d’une loi de probabilité \\(\\mathbb{P}\\) définie a priori. On test alors\n\\[ H_0 : \\text{  la variable aléatoire } X \\text{ suit la loi de probabilité } \\mathbb{P}\\] contre\n\\[ H_1 : \\text{  la variable aléatoire } X \\text{ ne suit pas la loi de probabilité } \\mathbb{P}\\]\nLa statistique de test suit aussi une \\(\\chi^2\\).\n\nTest d’indépendance \\(\\Rightarrow \\mathbb{P}(X=i,Y=j) =\\mathbb{P}(X=i)\\mathbb{P}(Y=j)\\)\nTest d’homogénéité \\(\\Rightarrow \\mathbb{P}(X_1 = i)= \\mathbb{P}(X_2=i)=\\dots = \\mathbb{P}(X_p = i)\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#ce-quil-faut-retenir-de-ce-cours-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours3/cours3.html#ce-quil-faut-retenir-de-ce-cours-1",
+    "title": "Chapitre III. Test du \\(\\chi^2\\) d’indépendance et d’homogénéité",
+    "section": "3.9 Ce qu’il faut retenir de ce cours",
+    "text": "3.9 Ce qu’il faut retenir de ce cours\n\n\n\n\n\n\n\nNote2 tests semblables\n\n\n\n\nTest d’indépendance \\(\\Rightarrow\\) indépendance entre \\(X\\) et \\(Y\\).\nTest d’homogénéité \\(\\Rightarrow\\) la loi de la v.a. est la même dans différentes populations.\n\n\n\n\n\n\n\n\n\nTipStatistiques de test\n\n\n\nNotations :\n\n\\(N_{i,j}\\) nombre de fois où \\(X = i\\) et \\(Y = j\\).\n\\(N_{i\\bullet} =\\sum\\limits_{j=1}^q N_{i j} \\quad\\text{et} \\quad N_{\\bullet j}=\\sum\\limits_{i=1}^p N_{i j}\\)\n\nConditions d’application :\n\n\\(n\\) est “grand”\n\\(n_{i\\bullet}n_{\\bullet j}/n \\geq 5\\) pour tout \\(i=1\\dots,p\\) et \\(j=1\\dots,q\\)\n\n\\[T_n=\\sum_{i=1}^p\\sum_{j=1}^q\\frac{\\left(N_{i,j}-\\frac{N_{i\\bullet}N_{\\bullet j}}{n}\\right)^2}{\\frac{N_{i\\bullet}N_{\\bullet j}}{n}}\\sim \\chi^2((p-1)(q-1))\\]\n\n\n\n\n\n\n\n\nTipTest exact de Fisher\n\n\n\nSi les conditions ne sont pas respectées : on utilise le test exact de Fisher.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
+    ]
   }
 ]

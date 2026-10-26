@@ -32,8 +32,8 @@ website:
             contents:
             - Cours/EMS/Tests d'hypothèses/Cours1/cours1.qmd
             - Cours/EMS/Tests d'hypothèses/Cours2/cours2.qmd
+            - Cours/EMS/Tests d'hypothèses/Cours3/cours3.qmd
 
-            
           - section: Modèles linéaires
             contents:
             - Cours/EMS/Modèle linéaire/Cours1/cours1.qmd

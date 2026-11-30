@@ -1,0 +1,2765 @@
+---
+title: "Chapitre IV. Tests de comparaison de 2 populations"
+subtitle: "2eme-FA-EMS - BUT SD - E. Anakok"
+format: 
+  html:
+    
+    toc: true           # Adds a Table of Contents (great for courses)
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+    toc-location: left
+    css: style.scss  # Keeping your existing styles
+
+engine: knitr
+editor: 
+  mode: source
+---
+
+# Introduction
+
+\newcommand\b{\color{blue}}
+\newcommand\r{\color{red}}
+\newcommand\p{\color{purple}}
+
+## Comparaison de 2 populations
+
+:::{.callout-warning title="Objectif"}
+Effectuer des tests de comparaison de deux populations différentes selon un critère quantitatif particulier à partir de [**deux échantillons**]{.red} extraits de ces deux populations.
+:::
+
+
+::: {.fragment .fade-transparent}
+:::{.callout-note title="Exemple"}
+
+- Comparer le salaire **moyen** des femmes cadres et celui des hommes cadres.
+- Comparer les performances de deux machines au vu de la **proportion** de pièces défectueuses qu’elles produisent.
+- Comparer l’efficacité d’un traitement en comparant des mesures effectuées avant traitement à des mesures faites après traitement.
+
+:::
+
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-caution title="Remarques"}
+- Échantillons [**appariés**]{.red} et Échantillons [**indépendants**]{.red}
+- Plus tard (Modèle linéaire): Généralisation à plus de 2 populations.
+:::
+
+:::
+
+
+## Ce qu'il faut retenir de ce cours
+
+
+**Comparaison de deux espérances sur échantillons appariés**
+
+:::{.callout-note title="Contexte : Données appariées"}
+On parle de [**données appariées**]{.green} lorsque les $2$ échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité. 
+
+ - [$X_1 , ..., X_{n_1}$]{.blue} 
+
+ - [$Y_1 , ..., Y_{n_2}$]{.red} 
+ 
+ - $\color{blue}{n_1} = \color{red}{n_2}$
+
+ - [$X_i$]{.blue} et [$Y_i$]{.red} ont toutes deux été mesurées sur le $i$−ième membre de l’échantillon.
+  
+  $$H_0 : \b{\mu_1} = \r{\mu_2} $$
+
+  
+:::
+
+
+
+:::{.callout-tip title="Test de comparaison de moyenne"}
+
+
+$$\color{purple}{D_i} = \color{blue}{X_i} - \color{red}{Y_i} $$
+
+Échantillons appariés $\implies$ **test de conformité de moyenne** sur l'échantillon des différences. 
+
+:::
+
+
+
+**Comparaison de deux espérances sur échantillons indépendants**
+
+:::{.callout-note title="Contexte"}
+On a deux échantillons indépendants:
+
+- [Population 1]{.blue} : moyenne inconnue $\b{\mu_1}$, variance $\b{\sigma_1^2}$, échantillon de taille $\b{n_1}$.
+
+- [Population 2]{.red} : moyenne inconnue $\r{\mu_2}$, variance $\r{\sigma_2^2}$, échantillon de taille $\r{n_2}$.
+
+$$H_0 : \b{\mu_1} = \r{\mu_2} $$
+
+:::
+
+:::{.callout-note title="3 cas"}
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ connues
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ inconnues
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ inconnues mais égales
+
+:::
+
+:::{.callout-note title="2 cas"}
+
+- Grand échantillon -> TCL
+
+- Petit échantillon gaussien
+
+:::
+
+
+
+
+
+**Comparaison de deux proportions sur échantillons indépendants**
+
+:::{.callout-note title="Contexte"}
+On a deux échantillons indépendants:
+
+- [$(X_1,\cdots,X_{n_1})$]{.blue} i.i.d. de loi ${\cal B}(\color{blue}{p_1})$
+
+- [$(Y_1,\cdots,Y_{n_2})$]{.red} i.i.d. de loi ${\cal B}(\color{red}{p_2})$.
+
+$$H_0 : \b{p_1} = \r{p_2} $$
+
+:::
+
+**Commandes R**
+```{r,eval= FALSE,echo=TRUE}
+#Comparaison de moyenne appariées
+t.test(x,y,paired = TRUE) 
+
+#Comparaison de moyenne 2 pop. indép.
+t.test(x,y) 
+
+#Comparaison de 2 proportions
+prop.test(nb,total) 
+```
+
+
+
+
+
+
+# Test de comparaison de deux espérances sur échantillons appariés
+
+## Définition
+
+:::{.callout-note title="Définition : **données appariées**"}
+On parle de [**données appariées**]{.green} lorsque les $2$ échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité, généralement avec écart temporel et/ou après l’occurence d’un événement. 
+
+On dispose de $2$ séries de données, de même taille:
+
+ - [$X_1 , ..., X_{n_1}$]{.blue} 
+
+ - [$Y_1 , ..., Y_{n_2}$]{.red} 
+ 
+ - $\color{blue}{n_1} = \color{red}{n_2}$ 
+ 
+ - [$X_i$]{.blue} et [$Y_i$]{.red} ont toutes deux été mesurées sur le $i$−ième membre de l’échantillon.
+:::
+
+
+
+<!-- ## Exemple 1 -->
+
+<!-- ::: {style="font-size: 1em;"} -->
+
+
+<!-- Chez 30 sujets, on mesure le rythme cardiaque (exprimé en pulsations par minute), noté [$X$ avant]{.blue}, et [$Y$ après]{.red} administration d’un médicament. -->
+
+<!-- On se demande si l’absorption de ce médicament a un effet sur le rythme cardiaque. On considère donc ici deux échantillons **appariés** [$(X_1,\dots,X_{30})$]{.blue} et [$(Y_1,\dots,Y_{30})$]{.red}. On obtient les résultats suivants: -->
+<!-- ::: -->
+
+<!-- ::: {style="font-size: 1em;"} -->
+
+<!-- $$ \begin{array}{|l|ccccccccccccccc|} -->
+<!-- \hline patient & 1& 2& 3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline \color{blue}{x} -->
+<!-- & 80&80&82&75&80&74&80&72&91&88&70&65&83&74&81\\ \color{red}{y}& -->
+<!-- 85&84&87&81&79&85&87&78&96&80&82&73&89&85&86\\ \hline patient & -->
+<!-- 16&17&18&19&20&21&22&23&24&25&26&27&28&29&30\\ \hline -->
+<!-- \color{blue}{x}&68&69&71&70&73&78&75&76&78&77&75&72&71&75&78\\ \color{red}{y}& -->
+<!-- 72&74&77&75&81&70&77&76&82&83&80&80&81&76&77\\ \hline -->
+<!-- \end{array}$$ -->
+
+<!-- ::: -->
+<!-- ::: {.fragment .fade-transparent} -->
+
+<!-- :::{.callout-warning title="Objectif"} -->
+
+<!-- On note :  -->
+
+<!-- - $\color{blue}{\mu_1}$ le rythme cardiaque moyen avant l'absorption $\quad\bullet \,\, \color{red}{\mu_2}$  le rythme cardiaque moyen après l'absorption. -->
+
+<!-- L’absorption du médicament affecte-t-elle le rythme cardiaque de manière significative ? -->
+
+<!-- Tester :  -->
+
+<!-- - $H_0: \color{blue}{\mu_{1}}=\color{red}{\mu_{2}}$ contre $\quad\bullet \,\, H_1: \color{blue}{\mu_{1}}\neq\color{red}{\mu_{2}}$  -->
+
+<!-- ::: -->
+<!-- ::: -->
+
+
+## Exemple 1
+
+::: {style="font-size: 1em;"}
+Bah E, Adhikari S. **Evaluating the impact of structured training programs for village health workers on healthcare delivery in resource-limited settings: Evidence from The Gambia.** PLOS Glob Public Health. 2025 Aug 22;5(8):e0005079. doi: [10.1371/journal.pgph.0005079](https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0005079){target="_blank"}. PMID: 40845065; PMCID: PMC12373236.
+
+On cherche à évaluer si un programme de formation destiné aux agentes et agents de santé en Gambie permet d'améliorer leurs connaissances en médecine. Pour mesurer cette amélioration, on a réalisé un contrôle de connaissance [avant]{.blue} et [après]{.red} la formation auprès des mêmes participants. On considère donc ici deux échantillons **appariés**. On obtient les résultats suivants :
+
+:::
+
+::: {.fragment .fade-transparent}
+
+
+::: {style="font-size: 1em;"}
+
+
+$$ \begin{array}{|l|cccccccccccccccccccc|}
+\hline agent.e & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\ \hline \color{blue}{x \text{ (avant)}}
+& 92&22&22&78&22&73&16&76&78&62&8&19&78&76&68&22&22&22&50&98\\ \color{red}{y \text{ (après)}}&
+96&76&78&95&75&91&75&92&94&77&57&74&97&91&96&71&74&68&79&100\\ \hline agent.e &
+21&22&23&24&25&26&27&28&29&30&31&32&33&34&35&36&37&38&39&40\\ \hline
+\color{blue}{x \text{ (avant)}}&62&90&50&71&71&47&92&35&67&94&83&81&95&75&95&42&65&59&62&66\\ \color{red}{y \text{ (après)}}&
+81&100&66&74&100&100&100&76&100&100&93&93&100&100&100&71&88&91&76&94\\ \hline
+\end{array}$$
+:::
+:::
+::: {.fragment .fade-transparent}
+
+::: {style="font-size: 1em;"}
+
+
+:::{.callout-note title="Notations"}
+- $\color{blue}{\mu_1}$ le score moyen avant la formation $\quad\bullet \,\, \color{red}{\mu_2}$  le score moyen après la formation.
+:::
+:::
+
+::: {.fragment .fade-transparent}
+
+
+:::{.callout-warning title="Objectif"}
+Les scores avant et après la formation sont-ils significativement différents ?
+
+- $H_0: \color{blue}{\mu_{1}}=\color{red}{\mu_{2}}$ contre $\quad\bullet \,\, H_1: \color{blue}{\mu_{1}}\neq\color{red}{\mu_{2}}$
+
+:::
+
+:::
+:::
+
+
+## Test sur échantillons appariés
+
+:::::::::: {style="font-size: 1em;"}
+
+:::{.callout-note title="1 - Modélisation"}
+-  [$X_1,\dots,X_n$]{.blue} i.i.d. avec  [$\color{blue}{\mathbb{E}[X]=\mu_1}$]{.blue} et $\b{\mathbb{V}[X] = \sigma_1^2}$
+
+- [$Y_1,\dots,Y_n\,\,$]{.red} i.i.d. avec  [$\color{red}{\mathbb{E}[Y]=\mu_2}$]{.red} et $\r{\mathbb{V}[Y] = \sigma_2^2}$
+
+::: {.fragment .fade-transparent}
+- Ici, on ne peut pas supposer que les [$X_i$]{.blue} sont indépendantes des [$Y_i$]{.red}, car il s'agit du même sujet $i$.
+
+:::
+
+::: {.fragment .fade-transparent}
+- On va s'interesser aux différences :
+
+$$\color{purple}{D_i} = \color{blue}{X_i} - \color{red}{Y_i} $$
+
+:::
+
+::: {.fragment .fade-transparent}
+- Les v.a. $\color{purple}{D_1,\dots,D_n}$ sont i.i.d. et sont telles que $\color{purple}{\mathbb{E}[D_i]} = \color{purple}{\mu_{D}} = \color{blue}{\mu_{1}} - \color{red}{\mu_2}$
+:::
+:::
+
+
+
+
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-note title="2 - Hypothèses"}
+
+On va tester $H_0 : \color{purple}{\mu_D} = 0$ 
+
+
+- contre $H_1 : \color{purple}{\mu_D} < 0$  (unilatéral gauche)
+
+
+
+- contre $H_1 : \color{purple}{\mu_D} \neq 0$ (bilatéral)
+
+
+
+- contre $H_1 : \color{purple}{\mu_D} > 0$ (unilatéral droite)
+
+
+
+:::
+
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-tip title="3-4-5-6 Test de comparaison de moyenne d'échantillon apparié"}
+
+Échantillons appariés $\implies$ **test de conformité de moyenne** sur l'échantillon des différences. 
+
+Ce test est valide quand la taille de l’échantillon est grand ou que l’on peut faire une hypothèse de normalité de l’échantillon des différences. 
+:::
+:::
+
+
+
+
+::::::::::
+
+## Application avec R
+
+::: {style="font-size: 1em;"}
+
+```{r}
+knitr::opts_chunk$set(echo=FALSE)
+```
+
+
+```{r}
+#| echo: TRUE
+x = c(92,22,22,78,22,73,16,76,78,62,8,19,78,76,68,22,22,22,50,98,62,90,50,71,71,47,92,35,67,94,83,81,95,75,95,42,65,59,62,66)
+y = c(96,76,78,95,75,91,75,92,94,77,57,74,97,91,96,71,74,68,79,100,81,100,66,74,100,100,100,76,100,100,93,93,100,100,100,71,88,91,76,94)
+```
+:::
+
+```{r}
+#| echo: TRUE
+
+t.test(y,x,paired=T)
+```
+
+
+
+::: {.fragment .fade-transparent}
+```{r}
+#| echo: TRUE
+diff = y-x
+t.test(diff)
+```
+:::
+
+::: {.fragment .fade-transparent}
+[**Conclusion** :]{.upc} Les scores avant et après la formation sont significativement différents.
+:::
+
+
+<!-- ## Application avec R -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+<!-- x = c(80,80,82,75,80,74,80,72,91,88,70,65,83,74,81,68,69,71,70,73,78,75,76,78,77,75,72,71,75,78) -->
+<!-- y = c(85,84,87,81,79,85,87,78,96,80,82,73,89,85,86,72,74,77,75,81,70,77,76,82,83,80,80,81,76,77) -->
+<!-- t.test(x,y,paired=T) -->
+<!-- ``` -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+<!-- diff = x-y -->
+<!-- t.test(diff) -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- [**Conclusion** :]{.upc} L’absorption du médicament affecte significativement le rythme cardiaque. -->
+<!-- ::: -->
+
+# Test de comparaison de deux espérances sur échantillons indépendants.
+
+<!-- ## Exemples 2 -->
+
+<!-- Dans une pisciculture (branche de l’aquaculture qui étudie l’élevage des poissons), on désire comparer l’effet de deux régimes alimentaires ([régime A]{.blue} et [régime B]{.red}) sur la croissance d’une espèce de poisson. -->
+
+<!-- - On prélève de manière aléatoire et indépendante deux lots de poissons, le premier de taille [$n_1 = 180$]{.blue} issu du [régime A]{.blue}, le deuxième de taille [$n_2 = 100$]{.red} issu du [régime B]{.red}. -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - On mesure la longueur des poissons de chaque lot et on observe les résultats suivants -->
+
+<!-- | Longueur | [Régime A]{.blue} | [Régime B]{.red} | -->
+<!-- |------------------|--------------------------|----------------------------| -->
+<!-- | Effectif | $\color{blue}{n_1} = 180$ | $\color{red}{n_2} = 100$ | -->
+<!-- | Moyenne | $\color{blue}{\bar{x}_{n_1}} = 21$ | $\color{red}{\bar{y}_{n_2}} = 21.4$ | -->
+<!-- | Variance | $\color{blue}{s_1^2} = 3.46$ | $\color{red}{s_2^2} = 2.06$ | -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+
+<!-- - La différence observée entre les deux moyennes empiriques est-elle **statistiquement significative** ? -->
+
+<!-- ::: -->
+
+## Exemple 2
+
+::: {style="font-size: 1em;"}
+
+
+ [Dans une étude médicale publiée en 2026](https://assets.cureus.com/uploads/original_article/pdf/472076/20260326-31777-25ul23.pdf){target="_blank"}, des chercheurs souhaitent étudier l'effet de l'exposition professionnelle aux poussières sur la fonction respiratoire des travailleurs et travailleuses de rizeries (lieux de transformation du riz).
+
+- On désire comparer la capacité vitale forcée (FVC), qui correspond au volume maximal d'air qu'une personne peut expirer après avoir inspiré profondément, entre deux populations : les [personnes exposées aux poussières]{.blue} et les [personnes non exposées]{.red}.
+
+- On prélève deux échantillons indépendants, le premier de taille [$n_1 = 50$]{.blue} issu du groupe des [personnes exposées]{.blue}, le deuxième de taille [$n_2 = 50$]{.red} issu du groupe des [personnes non exposées]{.red}.
+
+::: {.fragment .fade-transparent}
+- On mesure la capacité vitale forcée (en litres) de chaque individu et on observe les résultats suivants :
+
+| Capacité vitale forcée (FVC) | [Personnnes exposées]{.blue} | [Groupe témoin]{.red} |
+|------------------------------|------------------------------|----------------------|
+| Effectif | $\color{blue}{n_1} = 50$ | $\color{red}{n_2} = 50$ |
+| Moyenne | $\color{blue}{\bar{x}_{n_1}} = 1.96$ | $\color{red}{\bar{y}_{n_2}} = 3.88$ |
+| Écart-type | $\color{blue}{s_1} = 0.22$ | $\color{red}{s_2} = 0.98$ |
+:::
+
+::: {.fragment .fade-transparent}
+- La différence observée entre les deux moyennes empiriques est-elle **statistiquement significative** ?
+:::
+:::
+
+
+<!-- ## Exemple 2 (suite) -->
+
+<!-- - La longueur moyenne du lot traité avec le [régime B]{.red} est différente de celle du [régime A]{.blue} (supérieure de 0.4 en moyenne). [**Problème :**]{.upc} cette différence moyenne de longueur entre les deux échantillons doit être attribuée **au régime** ou **aux fluctuations d’échantillonnage** ? -->
+
+
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Le caractère étudié est la longueur : -->
+
+<!--   - Soit [$X$]{.blue} la v.a. : longueur d’un poisson nourri au [régime A]{.blue}. L’espérance [$\mu_1$]{.blue} et l’écart-type [$\sigma_1$]{.blue} de [$X$]{.blue} sont inconnus. -->
+
+<!--   - Soit [$Y$]{.red} la v.a. : longueur d’un poisson nourri au [régime B]{.red}. L’espérance [$\mu_2$]{.red} et l’écart-type [$\sigma_2$]{.red} de [$Y$]{.red} sont inconnus. -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Il s’agit de construire un test de comparaison des deux espérances [$\mu_1$]{.blue} et [$\mu_2$]{.red} à partir de 2 grands échantillons indépendants de loi quelconque. -->
+
+<!-- - ici on teste $H_0 : \color{blue}{\mu_1} = \color{red}{\mu_2}$ contre $H_1 :  \color{blue}{\mu_1} \neq \color{red}{\mu_2}$ -->
+<!-- ::: -->
+
+<!-- ## Exemple 3 -->
+
+<!-- Des essais cliniques sont menés auprès de 137 patients atteints d’une maladie pulmonaire sans gravité afin de tester l’efficacité d’un traitement. Le protocole consiste à évaluer l’efficacité d’un médicament en le comparant avec un placebo : -->
+
+<!-- - Des exercices respiratoires sont prescrits à 67 patients choisis au hasard. Ces patients prennent tous un placebo ([groupe témoin (A)]{.blue}). -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Les mêmes exercices respiratoires sont prescrits aux 70 autres patients. Ces patients prennent tous le traitement ([groupe traité (B)]{.red}). -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Au bout de trois mois, l’amélioration de la capacité pulmonaire de chaque patient est mesurée. L’amélioration est mesurée par un médecin (voir tableau suivant) sur une échelle de 0 (pas d’amélioration) à 10 (récupération totale). -->
+<!-- ::: -->
+
+<!-- ## Exemple 3 (suite) -->
+
+<!-- :::::: columns -->
+<!-- :::: {.column width="50%"} -->
+<!-- ::: {style="font-size: 1em;"} -->
+<!-- | Amélioration | [Groupe témoin (A)]{.blue}       | [Groupe traité (B)]{.red}   | -->
+<!-- |--------------------|--------------------------|--------------------------| -->
+<!-- | 0            | 2                                | 0                           | -->
+<!-- | 1            | 8                                | 0                           | -->
+<!-- | 2            | 4                                | 3                           | -->
+<!-- | 3            | 7                                | 0                           | -->
+<!-- | 4            | 14                               | 10                          | -->
+<!-- | 5            | 9                                | 14                          | -->
+<!-- | 6            | 5                                | 13                          | -->
+<!-- | 7            | 4                                | 17                          | -->
+<!-- | 8            | 7                                | 10                          | -->
+<!-- | 9            | 2                                | 3                           | -->
+<!-- | 10           | 5                                | 0                           | -->
+<!-- | **Ensemble** | [$n_1 = 67$]{.blue}              | [$n_2 = 70$]{.red}          | -->
+<!-- |              | [$\bar{x}_{n_1} = 4.776$]{.blue} | [$\bar{y}_{n_2} = 6$]{.red} | -->
+<!-- |              | [$s_1^2 = 7.479$]{.blue}         | [$s_2^2 = 2.696$]{.red}     | -->
+<!-- ::: -->
+<!-- :::: -->
+
+<!-- ::: {.column width="50%"} -->
+<!-- ```{r} -->
+<!-- #| fig-height: 8 -->
+
+<!-- # Groupe témoin (A) -->
+<!-- A <- c( -->
+<!--   rep(0, 2), -->
+<!--   rep(1, 8), -->
+<!--   rep(2, 4), -->
+<!--   rep(3, 7), -->
+<!--   rep(4, 14), -->
+<!--   rep(5, 9), -->
+<!--   rep(6, 5), -->
+<!--   rep(7, 4), -->
+<!--   rep(8, 7), -->
+<!--   rep(9, 2), -->
+<!--   rep(10, 5) -->
+<!-- ) -->
+
+<!-- # Groupe traité (B) -->
+<!-- B <- c( -->
+<!--   rep(0, 0), -->
+<!--   rep(1, 0), -->
+<!--   rep(2, 3), -->
+<!--   rep(3, 0), -->
+<!--   rep(4, 10), -->
+<!--   rep(5, 14), -->
+<!--   rep(6, 13), -->
+<!--   rep(7, 17), -->
+<!--   rep(8, 10), -->
+<!--   rep(9, 3), -->
+<!--   rep(10, 0) -->
+<!-- ) -->
+
+
+<!-- boxplot(A,B,names = c("A","B"),main = "Amélioration de la capacité -->
+<!--  pulmonaire selon le groupe de patients") -->
+<!-- abline(h=mean(A),col="blue") -->
+<!-- abline(h=mean(B),col="red") -->
+
+<!-- ``` -->
+<!-- ::: -->
+<!-- :::::: -->
+
+<!-- ## Exemple 3 (suite) -->
+
+<!-- - Le caractère étudié est l’amélioration : -->
+
+<!--   - Soit [$X$]{.blue} la v.a. : amélioration de la capacité pulmonaire associé pour un patient du [groupe (A)]{.blue}. L’espérance [$\mu_1$]{.blue} et l’écart-type [$\sigma_1$]{.blue} de [$X$]{.blue} sont inconnus. -->
+<!--   - Soit [$Y$]{.red} la v.a. : amélioration de la capacité pulmonaire associé pour un patient du [groupe (B)]{.red}. L’espérance [$\mu_2$]{.red} et l’écart-type [$\sigma_2$]{.red} de [$Y$]{.red} sont inconnus. -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Il s’agit de construire un test de comparaison des deux espérances [$\mu_1$]{.blue} et [$\mu_2$]{.red} à partir de 2 grands échantillons indépendants de loi quelconque. -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - ici $H_0 : \color{blue}{\mu_1} \geq \color{red}{\mu_2}$ contre $H_1 :  \color{blue}{\mu_1} < \color{red}{\mu_2}$, ce qui revient à poser le test : -->
+
+<!-- $$H_0 :\color{blue}{\mu_1} = \color{red}{\mu_2} \text{ contre } H_1 : \color{blue}{\mu_1} < \color{red}{\mu_2}$$ -->
+
+<!-- (l’agence cherche à minimiser la probabilité de mettre sur le marché un nouveau médicament qui n’a pas prouvé son efficacité) -->
+<!-- ::: -->
+
+<!-- ## Exemple 3 -->
+
+<!-- ::::: {style="font-size: 1em;"} -->
+<!-- On admet que la production de lait d’une vache [normande]{.blue} (respectivement [hollandaise]{.red}) est une v.a. de loi $\mathcal{N}(\color{blue}{\mu_1},\color{blue}{\sigma_1^2})$ (respectivement $\mathcal{N}(\color{red}{\mu_2},\color{red}{\sigma_1^2})$). Un producteur de lait souhaite comparer le rendement des vaches normandes et hollandaises de son unité de production. Les relevés de production de lait (exprimée en litres) de 10 vaches normandes et hollandaises ont donné les résultats suivants : -->
+
+<!-- $$ -->
+<!-- \begin{array}{|l|c|c|c|c|c|c|c|c|c|c|} -->
+<!-- \hline \text{vaches} \color{blue}{\text{ normandes}} & 552 & 464 & 483 & 506 & 497 & 544 & 486 -->
+<!-- & 531 & 496 & 501\\ \hline \text{vaches} \color{red}{\text{ hollandaises}} & 487 & 489 & 470 & -->
+<!-- 482 & 494 & 500 & 504 & 537 & 482 & 526\\ \hline -->
+<!-- \end{array} -->
+<!-- $$ -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Les vaches normandes et hollandaises ont-elles le même rendement moyen ? -->
+
+<!-- - Le caractère étudié est la production de lait -->
+
+<!-- - Soit [$X$]{.blue} la v.a. : production de lait d’une vache [normande]{.blue}. L’espérance $\color{blue}{\mu_1}$ et l’écart-type [$\sigma_1$]{.blue} de [$X$]{.blue} sont inconnus. $\color{blue}{X} \sim \mathcal{N}(\color{blue}{\mu_1},\color{blue}{\sigma_1^2})$ -->
+
+<!-- - Soit [$Y$]{.red} la v.a. : production de lait d’une vache [hollandaise]{.red}. L’espérance [$\mu_2$]{.red} et l’écart-type [$\sigma_2$]{.red} de [$Y$]{.red} sont inconnus. $\color{red}{Y} \sim \mathcal{N}(\color{red}{\mu_2},\color{red}{\sigma_1^2})$ -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Il s’agit de construire un test de comparaison des deux espérances $\color{blue}{\mu_1}$ et $\color{red}{\mu_2}$ à partir de 2 échantillons gaussiens indépendants -->
+
+<!-- - Ici $H_0 : \color{blue}{\mu_1} = \color{red}{\mu_2}$ contre $H_1 : \color{blue}{\mu_1} \neq \color{red}{\mu_2}$ -->
+<!-- ::: -->
+
+<!-- ::::: -->
+
+## Exemple 3 
+
+::::: {style="font-size: 1em;"}
+On admet que la concentration sanguine de lipocaline 2 (LCN2) d'un individu [sain (Health)]{.blue} (respectivement [souffrant de dépression majeure (MDD)]{.red}) est une v.a. de loi $\mathcal{N}(\color{blue}{\mu_1},\color{blue}{\sigma_1^2})$ (respectivement $\mathcal{N}(\color{red}{\mu_2},\color{red}{\sigma_2^2})$). [Des chercheurs](https://www.nature.com/articles/s41467-024-47266-9){target="_blank"} souhaitent comparer la concentration sanguine moyenne de LCN2 entre les deux populations. Les relevés de concentration de 13 individus sains et 13 individus souffrant de dépression majeure ont donné les résultats suivants :
+
+$$
+\begin{array}{|l|c|c|c|c|c|c|c|}
+\hline
+\text{Individus} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\hline
+\color{blue}{\text{Health}} & 103,5422 & 105,2773 & 108,316 & 103,758 & 102,2387 & 114,3933 & 109,8353\\
+\hline
+\color{red}{\text{MDD}} & 185,885 & 235,8258 & 333,9238 & 187,0741 & 204,0183 & 191,8793 & 179,7247\\
+\hline
+\end{array}
+$$
+
+$$
+\begin{array}{|l|c|c|c|c|c|c|}
+\hline
+\text{Individus} & 8 & 9 & 10 & 11 & 12 & 13\\
+\hline
+\color{blue}{\text{Health}} & 100,7193 & 106,7967 & 105,126 & 112,013 & 104,3121 & 101,095\\
+\hline
+\color{red}{\text{MDD}} & 213,15 & 193,3987 & 176,686 & 128,0673 & 194,918 & 170,6087\\
+\hline
+\end{array}
+$$
+
+::: {.fragment .fade-transparent}
+Les individus sains et les individus souffrant de dépression majeure ont-ils la même concentration sanguine moyenne de LCN2 ?
+:::
+::::::
+
+
+## 1. Modélisation
+
+:::: {style="font-size: 1em;"}
+On dispose de mesures d'une même grandeur (salaire, taille, etc.) sur deux échantillons extraits indépendamment de deux populations différentes [$\mathcal{P}_1$]{.blue} et [$\mathcal{P}_2$]{.red} :
+
+- [**Population 1**, $\mathcal{P}_1$]{.blue} :
+  - Le caractère d’interêt est représenté par une v.a. notée [$X$]{.blue}.
+  - $\color{blue}{\mathbb{E}[X] = \mu_1}$ : moyenne inconnue du caractère sur tous les individus de la population $\color{blue}{\mathcal{P}_1}$.
+  - $\color{blue}{\mathbb{V}[X] = \sigma_1^2}$ : la variance (la plupart du temps inconnue) sur $\color{blue}{\mathcal{P}_1}$.
+  - [$(x_1,\dots, x_n)$]{.blue} sont les réalisations d'un échantillon de v.a. [$(X_1,\dots, X_{n_1})$]{.blue} de loi [$X$]{.blue} et de taille [$n_1$]{.blue} extrait de cette population.
+  - Les [$X_i$]{.blue} sont i.i.d. et tels que $\color{blue}{\mathbb{E}[X_i] = \mu_1}$ et $\color{blue}{\mathbb{V}[X_i] = \sigma_1^2}$.
+  - $\color{blue}{\bar{X}_{n_1} = \frac{1}{n_1}\sum_{i=1}^{n_1}X_i}$ et $\color{blue}{S_1^2=\frac{1}{n_1-1}\sum_{i=1}^{n_1}(X_i- \bar{X}_{n_1})^2}$.
+
+::: {.fragment .fade-transparent}
+- [**Population 2**, $\mathcal{P}_2$]{.red} :
+  - Le caractère d’interêt est représenté par une v.a. notée [$Y$]{.red}.
+  - $\color{red}{\mathbb{E}[Y] = \mu_2}$ : moyenne inconnue du caractère sur tous les individus de la population $\color{red}{\mathcal{P}_2}$.
+  - $\color{red}{\mathbb{V}[Y] = \sigma_2^2}$ : la variance (la plupart du temps inconnue) sur $\color{red}{\mathcal{P}_2}$.
+  - [$(y_1,\dots, y_{n_2})$]{.red} sont les réalisations d'un échantillon de v.a. [$(Y_1,\dots, Y_{n_2})$]{.red} de taille [$n_2$]{.red} extrait de cette population.
+  - Les [$Y_i$]{.red} sont i.i.d. et tels que $\color{red}{\mathbb{E}[Y_i] = \mu_2}$ et $\color{red}{\mathbb{V}[Y_i] = \sigma_2^2}$.
+  - $\color{red}{\bar{Y}_{n_2} = \frac{1}{n_2}\sum_{i=1}^{n_2}Y_i}$ et $\color{red}{S_2^2=\frac{1}{n_2-1}\sum_{i=1}^{n_2}(Y_i- \bar{Y}_{n_2})^2}$.
+:::
+::::
+
+## 1. Modélisation
+
+- [$\bar{X}_{n_1}$]{.blue} est un estimateur de $\color{blue}{\mu_1}$ ; [$\bar{x}_{n_1}$]{.blue} est l'estimation de $\color{blue}{\mu_1}$.
+
+- [$\bar{Y}_{n_2}$]{.red} est un estimateur de [$\color{red}{\mu_2}$]{.red} ; [$\bar{y}_{n_2}$]{.red} est l'estimation de $\color{red}{\mu_2}$.
+
+::: {.fragment .fade-transparent}
+- Si la variance [$\sigma^2_1$]{.blue} est inconnues, ce qui sera le cas le plus courant, [$S^2_1$]{.blue} est un estimateur de [$\sigma^2_1$]{.blue} ; [$s^2_1$]{.blue} est l'estimation de [$\sigma^2_1$]{.blue}.
+
+- Si la variance [$\sigma^2_2$]{.red} est inconnues, ce qui sera le cas le plus courant, [$S^2_2$]{.red} est un estimateur de [$\sigma^2_2$]{.red} ; [$s^2_2$]{.red} est l'estimation de [$\sigma^2_2$]{.red}.
+:::
+
+::: {.fragment .fade-transparent}
+- Les variables [$X_i$]{.blue} et [$Y_i$]{.red} sont supposées indépendantes (mesures réalisées sur des individus nécessairement différents) car les 2 échantillons sont extraits indépendamment des 2 populations.
+:::
+
+## 2. Hypothèses
+
+:::{.callout-warning title="Objectif"}
+À l’aide des deux échantillons on veut comparer ces deux populations. Pour un test de comparaison sur les espérances, on se demande si l’espérance de le grandeur considérée est la même dans les deux populations.
+:::
+
+::: {.fragment .fade-transparent}
+
+
+:::{.callout-note title="Hypothèses"}
+  On veut donc tester, au niveau $\alpha$ fixé,
+
+$$H_0 : \color{blue}{\mu_1} = \color{red}{\mu_2}$$
+
+- contre l’alternative bilatérale $H_1 : \color{blue}{\mu_1} \neq \color{red}{\mu_2}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{\mu_1} < \color{red}{\mu_2}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{\mu_1} > \color{red}{\mu_2}$
+:::
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-caution title="Remarques"}
+
+- On va fonder le test de $H_0$ sur l'écart $\color{blue}{\bar{X}_{n_1}} - \color{red}{\bar{Y}_{n_2}}$ entre les moyennes des deux échantillons.
+
+- Sous $H_0$, la différence $\color{blue}{\bar{X}_{n_1}} - \color{red}{\bar{Y}_{n_2}}$ devrait avoir une espérance nulle car $\color{blue}{\mathbb{E}(\bar{X}_{n_1})}-\color{red}{\mathbb{E}(\bar{Y}_{n_2})}=\color{blue}{\mu_1}-\color{red}{\mu_2}=0$.
+
+:::
+:::
+
+
+<!-- ## -->
+
+
+<!-- ::: callout-note -->
+<!-- ## Deux cas à distinguer -->
+
+<!-- - **Cas des grands échantillons de loi quelconque** -->
+<!-- - **Cas des petits échantillons gaussiens.** -->
+<!-- ::: -->
+
+## Test de comparaison d’espérances : 3 cas
+
+:::{.callout-note title="Cas 1."}
+Les variances [$\sigma_1^2$]{.blue} et [$\sigma_2^2$]{.red} des 2 populations sont connues : n’arrive jamais en pratique.
+:::
+
+
+::: {.fragment .fade-transparent}
+:::{.callout-note title="Cas 2."}
+Les variances [$\sigma_1^2$]{.blue} et [$\sigma_2^2$]{.red} sont inconnues, ce qui est le cas le plus courant. Dans ce cas on remplace [$\sigma_1^2$]{.blue} et [$\sigma_2^2$]{.red} par leurs estimateurs consistants et sans biais [$S_1^2$]{.blue} et [$S_2^2$]{.red}.
+:::
+
+:::
+
+::: {.fragment .fade-transparent}
+:::{.callout-note title="Cas 3."}
+Les variances [$\sigma_1^2$]{.blue} et [$\sigma_2^2$]{.red} sont inconnues, mais on suppose qu’elle sont égales : $\color{blue}{\sigma^2_1}=\color{red}{\sigma^2_2}=\color{purple}{\sigma^2}$ où $\color{purple}{\sigma^2}$ représente la valeur commune inconnue. Dans ce cas, on remplace $\color{blue}{\sigma^2_1}$ et $\color{red}{\sigma^2_2}$ par un estimateur consistant $\color{purple}{S^2}$ de la variance commune $\color{purple}{\sigma^2}$. On choisit $\color{purple}{S^2}$, la moyenne pondérée par les effectifs $\color{blue}{(n_1-1)}$ et $\color{red}{(n_2-1)}$ des deux variances d'échantillons $\color{blue}{S_1^2}$ et $\color{red}{S_2^2}$ : $$\color{purple}{S^2}=\displaystyle\frac{\color{blue}{(n_1-1)S_1^2}+\color{red}{(n_2-1)S_2^2}}{\color{blue}{n_1}+\color{red}{n_2}-\color{purple}{2}}=
+    \displaystyle\frac{1}{\color{blue}{n_1}+\color{red}{n_2}-\color{purple}{2}}\left(\color{blue}{\sum_{i=1}^{n_1}(X_i-\bar{X}_{n_1})^2}+
+    \color{red}{\sum_{i=1}^{n_2}(Y_i-\bar{Y}_{n_2})^2}\right).$$ qui est un estimateur sans biais et consistant de $\color{purple}{\sigma^2}$.
+:::
+
+:::
+
+## 3. Statistique de test
+
+::: {style="font-size: 1em;"}
+
+:::{.callout-tip title="Cas 1."}
+Si $\color{blue}{\sigma_1^2}$ et $\color{red}{\sigma_2^2}$ sont connues,
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{\sigma_1^2}{n_1}}+\color{red}{
+\frac{\sigma_2^2}{n_2}}}}$$
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-tip title="Cas 2."}
+Si $\color{blue}{\sigma_1^2}$ et $\color{red}{\sigma_2^2}$ sont inconnues, on estime $\color{blue}{\frac{\sigma_1^2}{n_1}}+\color{red}{\frac{\sigma_2^2}{n_2}}$ par $\color{blue}{\frac{S_1^2}{n_1}}+\color{red}{\frac{S_2^2}{n_2}}$ et
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{S_1^2}{n_1}}+\color{red}{
+\frac{S_2^2}{n_2}}}}$$
+:::
+
+:::
+
+::: {.fragment .fade-transparent}
+:::{.callout-tip title="Cas 3."}
+
+
+Si $\color{blue}{\sigma_1^2}$ et $\color{red}{\sigma_2^2}$ sont inconnues mais égales, on estime $\color{blue}{\frac{\sigma_1^2}{n_1}}+\color{red}{\frac{\sigma_2^2}{n_2}} =  \color{purple}{\sigma^2}\left(\frac{1}{\color{blue}{n_1}}+ \frac{1}{\color{red}{n_2}}\right)$ par $\color{purple}{S^2}\left(\frac{1}{\color{blue}{n_1}}+ \frac{1}{\color{red}{n_2}}\right)$ et
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{purple}{S^2}\left(\color{blue}{\frac{1}{n_1}}+\color{red}{\frac{1}{n_2}}\right)}}$$
+:::
+:::
+:::
+
+## 3. Loi de la statistique de test sous $H_0$
+
+:::{.callout-note title="2 cas à distinguer"}
+- Cas des grands échantillons de loi quelconque -\> TCL
+- Cas des petits échantillons gaussiens.
+:::
+
+
+
+
+## Grands échantillons de loi quelconque
+
+Si $\color{blue}{n_1}$ et $\color{red}{n_2}$ sont grands ($\color{blue}{n_1}\geq 30$ et $\color{red}{n_2}\geq 30$), on utilise le TCL pour approximer
+
+$$\color{blue}{\bar{X}_{n_1}}\approx \mathcal{N}\left(\color{blue}{\mu_1},\color{blue}{\frac{\sigma^2_1}{n_1}}\right) \quad\text{ et }\quad \color{red}{\bar{Y}_{n_2}}\approx \mathcal{N}\left(\color{red}{\mu_2},\color{red}{\frac{\sigma^2_2}{n_2}}\right)$$
+
+::: {.fragment .fade-transparent}
+- Comme les deux échantillons sont indépendants, $\color{blue}{\bar{X}_{n_1}}$ et $\r{\bar{Y}_{n_2}}$ sont indépendants et, approximativement sous $H_0$, on a
+
+$$\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}\approx \mathcal{N}\left(0,\color{blue}{\frac{\sigma^2_1}{n_1}}+\color{red}{ \frac{\sigma^2_2}{n_2}}\right)$$
+:::
+
+::: {.fragment .fade-transparent}
+:::{.callout-tip title="Cas 1. Loi de $T_n$ lorsque les variances sont connues"}
+
+Sous $H_0$, on a
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{\sigma_1^2}{n_1}}+
+\color{red}{\frac{\sigma_2^2}{n_2}}}} \approx\mathcal{N}(0,1) $$
+:::
+
+:::
+
+## Grands échantillons de loi quelconque
+
+:::{.callout-tip title="Cas 2. Loi de $T_n$ lorsque les variances sont inconnues"}
+
+- Si $\color{blue}{\sigma_1^2}$ et $\color{red}{\sigma_2^2}$ sont inconnues, on les remplaces par $\color{blue}{S_1^2}$ et $\color{red}{S_2^2}$ qui sont consistants et le TCL est encore valide. Sous $H_0$ :
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{S_1^2}{n_1}}+
+\color{red}{\frac{S_2^2}{n_2}}}} \approx\mathcal{N}(0,1) $$
+
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-tip title="Cas 3. Loi de $T_n$ lorsque les variances sont inconnues mais égales"}
+
+- Si $\color{blue}{\sigma^2_1}$ et $\color{red}{\sigma^2_2}$ sont inconnues et égales, le TCL est encore valide. Sous $H_0$ :
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{purple}{S^2}\left(\color{blue}{\frac{1}{n_1}}+\color{red}{\frac{1}{n_2}}\right)}} \approx\mathcal{N}(0,1) $$
+:::
+:::
+
+## Échantillon gaussiens
+
+::: {style="font-size: 1em;"}
+:::{.callout-tip title="Cas 1. Loi de $T_n$ lorsque les variances sont connues"}
+
+Sous $H_0$, on a $T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{\sigma_1^2}{n_1}}+
+\color{red}{\frac{\sigma_2^2}{n_2}}}} \sim \mathcal{N}(0,1)$ (pareil que précédemment)
+
+:::
+
+
+
+
+::: {.fragment .fade-transparent fragment-index="3"}
+:::{.callout-tip title="Cas 2.  Loi de $T_n$ lorsque les variances sont inconnues"}
+
+
+- Sous $H_0$, $T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{S_1^2}{n_1}}+\color{red}{\frac{S_2^2}{n_2}}}}\sim \mathcal{T}(\color{purple}{\nu})$ avec $\color{purple}{\nu}$ l'entier naturel le plus proche du quotient :
+
+$$\left(\color{blue}{\frac{s_1^2}{n_1}} +\color{red}{ \frac{s_2^2}{n_2}}\right)^2\big/\left[\color{blue}{\frac{\left(\frac{s_1^2}{n_1}\right)^2}{n_1-1}}+\color{red}{\frac{\left(\frac{s_2^2}{n_2}\right)^2}{n_2-1}}\right]. $$
+:::
+:::
+
+
+::: {.fragment .fade-transparent fragment-index="2"}
+:::{.callout-tip title="Cas 3. Loi de $T_n$ lorsque les variances sont inconnues mais égales"}
+Si les variances $\color{blue}{\sigma^2_1}$ et $\color{red}{\sigma^2_2}$ sont inconnues mais égales, on montre dans le cas gaussien à variances égales, sous $H_0$,
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}}=\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{purple}{S^2}\left(\color{blue}{\frac{1}{n_1}}+\color{red}{\frac{1}{n_2}}\right)}}  \sim\mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-\color{purple}{2})$$
+
+:::
+:::
+:::
+
+## Résumé : comparaison de 2 espérances
+
+::: {style="font-size: 1em;"}
+$$\begin{array}{|c|c|c c|}
+\hline
+& &\quad\quad\quad\quad\quad\quad   \text{        Loi de } T_{\color{blue}{n_1},\color{red}{n_2}}\text{ sous } H_0  \\
+&  \text{Statistique de test}& \text{Cas gaussien} & \text{Cas non gaussien} \\
+& & n_1, n_2 \text{ petits} & n_1, n_2 \text{ grands, TCL} \\
+\hline
+& & &   \\
+\text{Cas } \color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1} \text{ connues}  & T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{\sigma_1^2}{n_1}}+
+\color{red}{\frac{\sigma_2^2}{n_2}}}} & T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{N}(0,1) & T_{\color{blue}{n_1},\color{red}{n_2}} \underset{ n\to \infty, H_0}{\overset{\mathcal{L}}
+{\longrightarrow}} {\cal N}(0,1)   \\
+& & &  \\
+\hline
+\text{Cas }\color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1} \text{ inconnues}& T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{S_1^2}{n_1}}+
+\color{red}{\frac{S_2^2}{n_2}}}} & T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{T}(\color{purple}{\nu})&T_{\color{blue}{n_1},\color{red}{n_2}} \underset{n\to \infty, H_0}{\overset{\mathcal{L}}
+{\longrightarrow}} {\cal N}(0,1) \\
+& & \text{Test de Welch} &  \\
+\hline
+\text{Cas } \color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1} \text{ inconnues}& T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{purple}{S^2}\left(\color{blue}{\frac{1}{n_1}}+
+\color{red}{\frac{1}{n_2}}\right)}} & T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-2) & T_{\color{blue}{n_1},\color{red}{n_2}} \underset{n\to \infty, H_0}{\overset{\mathcal{L}}
+{\longrightarrow}} {\cal N}(0,1)  \\
+\text{mais égales}& & \text{Test de Student} &  \\
+\hline
+\end{array}$$
+:::
+
+<!-- ## Résumé : comparaison de 2 espérances -->
+
+<!-- ::: {style="font-size: 1em;"} -->
+<!-- |   | Statistique de test | Loi de $T_{n_1,n_2}$ sous $H_0$ <br> cas gaussien <br> $n_1,n_2$ petits | Loi de $T_{n_1,n_2}$ sous $H_0$<br> Cas non gaussien <br> $n_1,n_2$ grands, TCL | -->
+<!-- |:----------------|:---------------:|:-----------------:|:-----------------:| -->
+<!-- | $\color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1}$ connues | $T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{\sigma_1^2}{n_1}}+\color{red}{\frac{\sigma_2^2}{n_2}}}}$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{N}(0,1)$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \underset{n\to \infty, H_0}{\overset{\mathcal{L}}{\longrightarrow}} {\cal N}(0,1)$ | -->
+<!-- | $\color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1}$ inconnues | $T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\frac{S_1^2}{n_1}}+\color{red}{\frac{S_2^2}{n_2}}}}$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{T}(\color{purple}{\nu})$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \underset{n\to \infty, H_0}{\overset{\mathcal{L}}{\longrightarrow}} {\cal N}(0,1)$ | -->
+<!-- | $\color{blue}{\sigma^2_1}, \color{red}{\sigma^2_1}$ inconnues mais égales | $T_{\color{blue}{n_1},\color{red}{n_2}}=\displaystyle\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{purple}{S^2}\left(\color{blue}{\frac{1}{n_1}}+\color{red}{\frac{1}{n_2}}\right)}}$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \sim_{H_0} \mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-2)$ | $T_{\color{blue}{n_1},\color{red}{n_2}} \underset{n\to \infty, H_0}{\overset{\mathcal{L}}{\longrightarrow}} {\cal N}(0,1)$ | -->
+<!-- ::: -->
+
+<!-- ## Règle de décision pour un test de niveau $\alpha$ -->
+
+<!-- On rejettera $H_0$ : $\color{blue}{\mu_1} = \color{red}{\mu_2}$ suivant les tests: -->
+
+<!-- - **Bilatéral** $H_1 : \color{blue}{\mu_1} \neq \color{red}{\mu_2}$, si $|\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}|$ est loin de 0, et donc si $|T_{\color{blue}{n_1},\color{red}{n_2}}|$ est loin de 0. -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - **Unilatéral à gauche** $H_1 : \color{blue}{\mu_1} < \color{red}{\mu_2}$, si $\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}$ est loin de 0 dans les négatifs, et donc si $T_{\color{blue}{n_1},\color{red}{n_2}}$ est loin de 0 dans les négatifs. -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - **Unilatéral à droite** $H_1 : \color{blue}{\mu_1} > \color{red}{\mu_2}$, si $\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}$ est loin de 0 dans les positifs, et donc si $T_{n_1,n_2}$ est loin de 0 dans les positifs. -->
+<!-- ::: -->
+
+## 4. Zone de rejet
+::: {style="font-size: 1em;"}
+$$\begin{array}{|c|c|c|c|}
+\hline
+ & & & \\
+\textbf{Suivant les cas} & \textbf{Test unilatéral à gauche} & \textbf{Test bilatéral} & \textbf{Test unilatéral à droite} \\
+ & & & \\
+\hline
+ & & & \\
+H_1 & \color{blue}{\mu_1} < \color{red}{\mu_2} & \color{blue}{\mu_1} \neq \color{red}{\mu_2} & \color{blue}{\mu_1} > \color{red}{\mu_2} \\
+ & & & \\
+\hline
+ & & & \\
+\text{Région de rejet} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{red}{n_2}} < q_{\alpha}\} & R_{\alpha} = \{| T_{\color{blue}{n_1},\color{red}{n_2}} | > q_{1 -\frac{\alpha}{2}}\} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{red}{n_2}} > q_{1-\alpha}\} \\
+\mathbb{P}_{H_0}(\text{rejeter } H_0) = \alpha & & & \\
+\hline
+\end{array}$$
+:::
+
+::: {.fragment .fade-transparent}
+
+
+:::{.callout-warning title="Attention"}
+Ici $q$ désigne selon les cas:
+
+- Quantile de $\mathcal{N}(0,1)$ : Grands échantillons ou petits échantillon gaussien avec $\b{\sigma^2_1}$ et $\r{\sigma^2_2}$ connues. 
+ 
+- Quantile de  $\mathcal{T}(\color{purple}{\nu})$ : petits échantillon gaussien avec $\b{\sigma^2_1}$ et $\r{\sigma^2_2}$ inconnues . 
+
+- Quantile de $\mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-2)$ : petits échantillon gaussien avec $\b{\sigma^2_1}$ et $\r{\sigma^2_2}$ inconnues mais égales. 
+
+:::
+:::
+
+
+<!-- ##  -->
+<!-- ::: {style="font-size: 1em;"} -->
+<!-- $$\begin{array}{|c|c|c|c|} -->
+<!-- \hline -->
+<!--  & & & \\ -->
+<!-- \textbf{Suivant les cas} & \textbf{Test unilatéral à gauche} & \textbf{Test bilatéral} & \textbf{Test unilatéral à droite} \\ -->
+<!--  & & & \\ -->
+<!-- \hline -->
+<!--  & & & \\ -->
+<!-- H_1 & \color{blue}{\mu_1} < \color{red}{\mu_2} & \color{blue}{\mu_1} \neq \color{red}{\mu_2} & \color{blue}{\mu_1} > \color{red}{\mu_2} \\ -->
+<!--  & & & \\ -->
+<!-- \hline -->
+<!--  & & & \\ -->
+<!-- \text{Région de rejet} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{red}{n_2}} < c_{\alpha}\} & R_{\alpha} = \{| T_{\color{blue}{n_1},\color{red}{n_2}} | > c_{\alpha}\} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{red}{n_2}} > c_{\alpha}\} \\ -->
+<!-- \mathbb{P}_{H_0}(\text{rejeter } H_0) = \alpha & & & \\ -->
+<!-- \hline -->
+<!--  & & & \\ -->
+<!-- \text{Seuil } c_{\alpha} & c_{\alpha} = q_{\alpha}(T_{\color{blue}{n_1},\color{red}{n_2}}) & c_{\alpha} = q_{1-\tfrac{\alpha}{2}}(T_{\color{blue}{n_1},\color{red}{n_2}}) & c_{\alpha} = q_{1-\alpha}(T_{\color{blue}{n_1},\color{red}{n_2}}) \\ -->
+<!-- \text{calculé avec la loi} & \text{quantile d'ordre } \alpha & \text{quantile d'ordre } 1-\tfrac{\alpha}{2} & \text{quantile d'ordre } 1-\alpha \\ -->
+<!-- \text{de } T_{\color{blue}{n_1},\color{red}{n_2}} \text{ sous } H_0, & \text{de la loi de } T_{\color{blue}{n_1},\color{red}{n_2}} & \text{de la loi de } T_{\color{blue}{n_1},\color{red}{n_2}} & \text{de la loi de } T_{\color{blue}{n_1},\color{red}{n_2}} \\ -->
+<!-- \text{selon les cas } \mathcal{N}(0,1), & \text{sous } H_0 & \text{sous } H_0 & \text{sous } H_0 \\ -->
+<!-- \mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-2),\mathcal{T}(\nu) & & & \\ -->
+<!--   & & & \\ -->
+<!-- \hline -->
+<!-- \end{array}$$ -->
+<!-- ::: -->
+
+## 5. A.N. + Conclusion et 6. $p$−valeur
+
+::: {style="font-size: 1em;"}
+$$\begin{array}{|c|c|c|c|}
+\hline
+ & & & \\
+\textbf{Suivant les cas} & \textbf{Test unilatéral à gauche} & \textbf{Test bilatéral} & \textbf{Test unilatéral à droite} \\
+ & & & \\
+\hline
+ & & & \\
+H_1 & \color{blue}{\mu_1} < \color{red}{\mu_2} & \color{blue}{\mu_1} \neq \color{red}{\mu_2} & \color{blue}{\mu_1} > \color{red}{\mu_2} \\
+ & & & \\
+\hline
+ & & & \\
+ & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} < q_{\alpha}, & \text{si } | t_{\color{blue}{n_1},\color{red}{n_2}}| > q_{1 - \frac{\alpha}{2}}, & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} > q_{1-\alpha}, \\
+\text{Conclusion pour} & \text{on rejette } H_0,\ \color{blue}{\mu_1} \text{ est} & \text{on rejette } H_0,\ \color{blue}{\mu_1} \text{ est} & \text{on rejette } H_0,\ \color{blue}{\mu_1} \text{ est} \\
+\text{un test de niveau } \alpha & \text{significativement plus petit que } \color{red}{\mu_2} & \text{significativement différent de } \color{red}{\mu_2} & \text{significativement plus grand que } \color{red}{\mu_2} \\
+ & & & \\
+\hline
+ & & & \\
+ & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} \ge q_{\alpha}, & \text{si } | t_{\color{blue}{n_1},\color{red}{n_2}}| \le q_{1-\frac{\alpha}{2}}, & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} \le q_{1-\alpha}, \\
+\text{Conclusion pour} & \text{on ne rejette pas } H_0,\ \color{blue}{\mu_1} \text{ n'est pas} & \text{on ne rejette pas } H_0,\ \color{blue}{\mu_1} \text{ n'est pas} & \text{on ne rejette pas } H_0,\ \color{blue}{\mu_1} \text{ n'est pas} \\
+\text{un test de niveau } \alpha & \text{significativement plus petit que } \color{red}{\mu_2} & \text{significativement différent de } \color{red}{\mu_2} & \text{significativement plus grand que } \color{red}{\mu_2} \\
+ & & & \\
+\hline
+\text{p-valeur} & & & \\
+\text{calculée avec la loi} & \text{p-valeur } = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} < t_{\color{blue}{n_1},\color{red}{n_2}}) & \text{p-valeur } = \mathbb{P}_{H_0}(| T_{\color{blue}{n_1},\color{red}{n_2}}| > | t_{\color{blue}{n_1},\color{red}{n_2}}|) & \text{p-valeur } = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} > t_{\color{blue}{n_1},\color{red}{n_2}}) \\
+\text{de } T_{\color{blue}{n_1},\color{red}{n_2}} \text{ sous } H_0, & & 2\bigl(1-\mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} \le | t_{\color{blue}{n_1},\color{red}{n_2}}|)\bigr) & =1-\mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} < t_{\color{blue}{n_1},\color{red}{n_2}}) \\
+\text{selon les cas } \mathcal{N}(0,1), & & & \\
+\mathcal{T}(\color{blue}{n_1}+\color{red}{n_2}-2),\mathcal{T}(\color{purple}{\nu}) & & & \\
+\hline
+\end{array}$$
+:::
+
+<!-- ## Retour aux exemples, Exemple 2 -->
+
+<!-- Dans une pisciculture (branche de l’aquaculture qui étudie l’élevage des poissons), on désire comparer l’effet de deux régimes alimentaires (régime A et régime B) sur la croissance d’une espèce de poisson. -->
+
+<!-- - On prélève de manière aléatoire et indépendante deux lots de poissons, le premier de taille n1 = 180 issu du régime A, le deuxième de taille n2 = 100 issu du régime B. -->
+
+<!-- - On mesure la longueur des poissons de chaque lot et on observe les résultats suivants -->
+
+<!-- | Longueur | Régime A             | Régime B               | -->
+<!-- |----------|----------------------|------------------------| -->
+<!-- | Effectif | $n_1 = 180$          | $n_2 = 100$            | -->
+<!-- | Moyenne  | $\bar{x}_{n_1} = 21$ | $\bar{y}_{n_2} = 21.4$ | -->
+<!-- | Variance | $s_1^2 = 3.46$       | $s_2^2 = 2.06$         | -->
+
+<!-- - Une différence de régime alimentaire affecte-t-elle significativement la croissance des poissons au seuil $\alpha=5\%$ ? -->
+
+##  Retour aux exemples, Exemple 2
+
+::: {style="font-size: 1em;"}
+
+
+ [Dans une étude médicale publiée en 2026](https://assets.cureus.com/uploads/original_article/pdf/472076/20260326-31777-25ul23.pdf){target="_blank"}, des chercheurs souhaitent étudier l'effet de l'exposition professionnelle aux poussières sur la fonction respiratoire des travailleurs et travailleuses de rizeries (lieux de transformation du riz).
+
+- On désire comparer la capacité vitale forcée (FVC), qui correspond au volume maximal d'air qu'une personne peut expirer après avoir inspiré profondément, entre deux populations : les [personnes exposées aux poussières]{.blue} et les [personnes non exposées]{.red}.
+
+- On prélève deux échantillons indépendants, le premier de taille [$n_1 = 50$]{.blue} issu du groupe des [personnes exposées]{.blue}, le deuxième de taille [$n_2 = 50$]{.red} issu du groupe des [personnes non exposées]{.red}.
+
+::: {.fragment .fade-transparent}
+- On mesure la capacité vitale forcée (en litres) de chaque individu et on observe les résultats suivants :
+
+| Capacité vitale forcée (FVC) | [Personnes exposées]{.blue} | [Groupe témoin]{.red} |
+|------------------------------|------------------------------|----------------------|
+| Effectif | $\color{blue}{n_1} = 50$ | $\color{red}{n_2} = 50$ |
+| Moyenne | $\color{blue}{\bar{x}_{n_1}} = 1.96$ | $\color{red}{\bar{y}_{n_2}} = 3.88$ |
+| Écart-type | $\color{blue}{s_1} = 0.22$ | $\color{red}{s_2} = 0.98$ |
+:::
+
+::: {.fragment .fade-transparent}
+- La différence observée entre les deux moyennes empiriques est-elle **statistiquement significative** ?
+:::
+:::
+
+<!-- ## Application avec R -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- xbar=21   #Moyenne Régime A -->
+<!-- ybar=21.4 #Moyenne Régime B -->
+
+<!-- varx=3.46 #Variance Régime A -->
+<!-- vary=2.06 #Variance Régime B -->
+
+<!-- n1=180    #Effectif Régime A -->
+<!-- n2=100    #Effectif Régime B -->
+<!-- ``` -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Calcul de la statistique de test dans le cas grand échantillon : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- tn1n2=(xbar-ybar)/sqrt(varx/n1+vary/n2) -->
+<!-- tn1n2 -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Seuil a 5% : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- c5=qnorm(0.975) -->
+<!-- c5 -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Calcul de la $p$-valeur -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- pvaleur=2*(1-pnorm(abs(tn1n2),0,1)) -->
+<!-- pvaleur -->
+<!-- ``` -->
+<!-- ::: -->
+
+## Application avec R
+
+```{r}
+#| echo: TRUE
+
+xbar=1.96   #Moyenne Personnes exposées
+ybar=3.88   #Moyenne Groupe témoin
+
+varx=0.22**2 #Variance Personnes exposées
+vary=0.98**2 #Variance Groupe témoin
+
+n1=50    #Effectif Personnes exposées
+n2=50    #Effectif Groupe témoin
+```
+
+::: {.fragment .fade-transparent}
+Calcul de la statistique de test dans le cas grand échantillon :
+
+```{r}
+#| echo: TRUE
+
+tn1n2=(xbar-ybar)/sqrt(varx/n1+vary/n2)
+tn1n2
+```
+:::
+
+::: {.fragment .fade-transparent}
+Seuil a 5% :
+
+```{r}
+#| echo: TRUE
+
+c5=qnorm(0.975)
+c5
+```
+:::
+
+::: {.fragment .fade-transparent}
+
+Calcul de la $p$-valeur
+
+```{r}
+#| echo: TRUE
+
+pvaleur=2*(1-pnorm(abs(tn1n2),0,1))
+pvaleur
+```
+:::
+
+<!-- ## Exemple 3 -->
+
+<!-- On admet que la production de lait d’une vache [normande]{.blue} (respectivement [hollandaise]{.red}) est une v.a. de loi $\mathcal{N}(\color{blue}{\mu_1},\color{blue}{\sigma^2_1})$ (respectivement $\mathcal{N}(\color{red}{\mu_2},\color{red}{\sigma^2_2})$). Un producteur de lait souhaite comparer le rendement des vaches normandes et hollandaises de son unité de production. Les relevés de production de lait (exprimée en litres) de 10 vaches normandes et hollandaises ont donné les résultats suivants : -->
+
+<!-- $$ -->
+<!-- \begin{array}{|l|c|c|c|c|c|c|c|c|c|c|} -->
+<!-- \hline \text{vaches} \color{blue}{\text{ normandes}} & 552 & 464 & 483 & 506 & 497 & 544 & 486 -->
+<!-- & 531 & 496 & 501\\ \hline \text{vaches} \color{red}{\text{ hollandaises}} & 487 & 489 & 470 & -->
+<!-- 482 & 494 & 500 & 504 & 537 & 482 & 526\\ \hline -->
+<!-- \end{array} -->
+<!-- $$ -->
+
+<!-- Les deux races de vaches laitières ont-elles le même rendement ? -->
+
+
+## Exemple 3 
+
+::::: {style="font-size: 1em;"}
+On admet que la concentration sanguine de lipocaline 2 (LCN2) d'un individu [sain (Health)]{.blue} (respectivement [souffrant de dépression majeure (MDD)]{.red}) est une v.a. de loi $\mathcal{N}(\color{blue}{\mu_1},\color{blue}{\sigma_1^2})$ (respectivement $\mathcal{N}(\color{red}{\mu_2},\color{red}{\sigma_2^2})$). [Des chercheurs](https://www.nature.com/articles/s41467-024-47266-9){target="_blank"} souhaitent comparer la concentration sanguine moyenne de LCN2 entre les deux populations. Les relevés de concentration de 13 individus sains et 13 individus souffrant de dépression majeure ont donné les résultats suivants :
+
+$$
+\begin{array}{|l|c|c|c|c|c|c|c|}
+\hline
+\text{Individus} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\hline
+\color{blue}{\text{Health}} & 103,5422 & 105,2773 & 108,316 & 103,758 & 102,2387 & 114,3933 & 109,8353\\
+\hline
+\color{red}{\text{MDD}} & 185,885 & 235,8258 & 333,9238 & 187,0741 & 204,0183 & 191,8793 & 179,7247\\
+\hline
+\end{array}
+$$
+
+$$
+\begin{array}{|l|c|c|c|c|c|c|}
+\hline
+\text{Individus} & 8 & 9 & 10 & 11 & 12 & 13\\
+\hline
+\color{blue}{\text{Health}} & 100,7193 & 106,7967 & 105,126 & 112,013 & 104,3121 & 101,095\\
+\hline
+\color{red}{\text{MDD}} & 213,15 & 193,3987 & 176,686 & 128,0673 & 194,918 & 170,6087\\
+\hline
+\end{array}
+$$
+
+::: {.fragment .fade-transparent}
+Les individus sains et les individus souffrant de dépression majeure ont-ils la même concentration sanguine moyenne de LCN2 ?
+:::
+::::::
+
+
+<!-- ## Application numérique -->
+
+<!-- ::::::::: columns -->
+<!-- ::: {.column width="47%"} -->
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+<!-- #normandes -->
+<!-- x=c(552,464,483,506,497,544,486,531,496,501)  -->
+<!-- #hollandaise -->
+<!-- y=c(487,489,470,482,494,500,504,537,482,526)  -->
+<!-- boxplot(x,y, -->
+<!-- names = c("normandes","hollandaises")) -->
+<!-- mean(x) -->
+<!-- mean(y) -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.column width="6%"} -->
+<!-- ::: -->
+
+<!-- :::::: {.column width="47%"} -->
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Pour simplifier les calculs, on va supposer que les variances sont les mêmes pour les vaches normandes et hollandaises. -->
+
+<!-- Calcul de la variance commune : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- s2<-(9*var(x)+9*var(y))/18 -->
+<!-- s2 -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- Statistique de test : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- tn<-(mean(x)-mean(y))/sqrt(s2*(1/10+1/10)) -->
+<!-- tn -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- $p$-valeur : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+
+<!-- pvaleur<-2*(1-pt(abs(tn),18)) -->
+<!-- pvaleur -->
+<!-- ``` -->
+<!-- ::: -->
+<!-- :::::: -->
+<!-- ::::::::: -->
+
+## Application numérique
+
+
+```{r}
+#| echo: TRUE
+#Sains
+x=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,
+    100.7193,106.7967,105.126,112.013,104.3121,101.095)
+#MDD
+y=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,
+    213.15,193.3987,176.686,128.0673,194.918,170.6087)
+
+boxplot(x,y,
+names = c("Sains","MDD"))
+
+mean(x)
+mean(y)
+```
+
+
+::: {.fragment .fade-transparent}
+Pour simplifier les calculs, on va supposer que les variances sont les mêmes pour les 2 populations.
+
+Calcul de la variance commune :
+
+```{r}
+#| echo: TRUE
+
+s2<-(12*var(x)+12*var(y))/24
+s2
+```
+:::
+
+::: {.fragment .fade-transparent}
+Statistique de test :
+
+```{r}
+#| echo: TRUE
+
+tn<-(mean(x)-mean(y))/sqrt(s2*(1/13+1/13))
+tn
+```
+:::
+
+::: {.fragment .fade-transparent}
+$p$-valeur :
+
+```{r}
+#| echo: TRUE
+
+
+pvaleur<-2*(1-pt(abs(tn),24))
+pvaleur
+```
+:::
+
+
+
+
+## Application avec R
+
+Exemple 3
+
+Si on suppose l’égalité des variances :
+
+```{r}
+#| echo: TRUE
+x=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,
+    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains
+y=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,
+    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD
+t.test(x,y, var.equal = T)
+```
+
+## Application avec R
+
+Exemple 3
+
+Si on ne suppose pas l’égalité des variances :
+
+```{r}
+#| echo: TRUE
+
+x=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,
+    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains
+y=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,
+    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD
+t.test(x,y, var.equal = F)
+```
+
+Conclusion : Au risque 5%, le test est significatif.
+
+## Application avec R
+
+Cas de grands échantillons, TCL : avec la fonction `t.test` aussi !
+
+On utilise alors la fonction `t.test` pour approcher cette p-valeur par la $p$−valeur renvoyée par le test de Student, tout en étant conscient que les populations ne sont pas gaussiennes, et qu’elles restent non gaussiennes.
+
+
+<!-- ## Application avec R -->
+
+<!-- Exemple 3 -->
+
+<!-- Si on suppose l’égalité des variances : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- x=c(552,464,483,506,497,544,486,531,496,501) #normades -->
+<!-- y=c(487,489,470,482,494,500,504,537,482,526) #hollandaise -->
+<!-- t.test(x,y, var.equal = T) -->
+<!-- ``` -->
+
+<!-- ## Application avec R -->
+
+<!-- Exemple 3 -->
+
+<!-- Si on ne suppose pas l’égalité des variances : -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- x=c(552,464,483,506,497,544,486,531,496,501) #normades -->
+<!-- y=c(487,489,470,482,494,500,504,537,482,526) #hollandaise -->
+<!-- t.test(x,y, var.equal = F) -->
+<!-- ``` -->
+
+<!-- Conclusion : Au risque 5%, le test n’est pas significatif. -->
+
+<!-- ## Application avec R -->
+
+<!-- Cas de grands échantillons, TCL : avec la fonction `t.test` aussi ! -->
+
+<!-- On utilise alors la fonction `t.test` pour approcher cette p-valeur par la $p$−valeur renvoyée par le test de Student, tout en étant conscient que les populations ne sont pas gaussiennes, et qu’elles restent non gaussiennes. -->
+
+<!-- ## Exemple 3 -->
+
+<!-- - Données (don): dataframe de dimension 137 $\times$ 2 constitué des valeurs des 2 variables Groupe (A ou B), Amélioration pour les 137 individus. -->
+
+<!-- - AmeliorationA contient les 67 valeurs de la capacité pulmonaire des patients traités avec le placebo -->
+
+<!-- - AmeliorationB contient les 70 valeurs de la capacité pulmonaire des patients qui ont reçu le traitement -->
+
+<!-- - test de comparaison d’espérances avec variances inégales $H_0:\color{blue}{\mu_1} = \color{red}{\mu_2}$ contre $H_1:\color{blue}{\mu_1} < \color{red}{\mu_2}$ -->
+
+<!-- ## Application avec R -->
+
+<!-- ```{r} -->
+<!-- #| echo: TRUE -->
+
+<!-- AmeliorationA=c(rep(0,2),rep(1,8),rep(2,4),rep(3,7),rep(4,14),rep(5,9),rep(6,5),rep(7,4),rep(8,7),rep(9,2),rep(10,5)) -->
+<!-- AmeliorationB=c(rep(0,0),rep(1,0),rep(2,3),rep(3,0),rep(4,10),rep(5,14),rep(6,13),rep(7,17),rep(8,10),rep(9,3),rep(10,0)) -->
+<!-- don <- data.frame(groupe=c(rep("A",67),rep("B",70)),Amelioration=c(AmeliorationA,AmeliorationB)) -->
+<!-- head(don) -->
+<!-- ``` -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- ```{r} -->
+<!-- #| echo: true -->
+
+<!-- t.test(AmeliorationA,AmeliorationB,alternative = "less") -->
+<!-- ``` -->
+<!-- ::: -->
+
+<!-- ## Application avec R -->
+
+<!-- Ou de manière équivalente -->
+
+<!-- ```{r} -->
+<!-- #| echo: true -->
+
+<!-- t.test(don$Amelioration ~ don$groupe,alternative="less") -->
+<!-- ``` -->
+
+<!-- ## Calcul de la p-valeur du test asymptotique -->
+
+<!-- ```{r} -->
+<!-- #| echo: true -->
+
+<!-- n1<-length(AmeliorationA) -->
+<!-- n2<-length(AmeliorationB) -->
+<!-- xbarn1<-mean(AmeliorationA) -->
+<!-- ybarn2<-mean(AmeliorationB) -->
+<!-- var1<-var(AmeliorationA) -->
+<!-- var2<-var(AmeliorationB) -->
+
+<!-- tn=(xbarn1-ybarn2)/sqrt(var1/n1+var2/n2) -->
+<!-- pvaleur<-pnorm(tn,0,1) -->
+<!-- pvaleur -->
+<!-- ``` -->
+
+<!-- La pvaleur du test asymptotique avec variances inégales 0.00079279 est proche de la pvaleur du test de Welch, gaussien avec variance inégale 0.00103 -->
+
+## Bon usage en pratique du test
+
+:::{.callout-caution title="Remarques"}
+
+
+
+
+- En pratique on préférera utiliser la version asymptotique du test (avec TCL) si les tailles d’échantillon le permettent.
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - Si l’un des deux échantillons est trop petit on utilisera généralement un test nonparamétrique pour comparer les distributions. -->
+<!-- ::: -->
+
+::: {.fragment .fade-transparent}
+- Alternativement, on peut utiliser le test dans le cas gaussien. Pour cela, il faut que d’autres études aient montré que les deux variables [$X$]{.blue} et [$Y$]{.red} sont bien gaussiennes. Ce qui est rare et souvent sujet à débat.
+:::
+
+::: {.fragment .fade-transparent}
+- La règle $\color{blue}{n_1} \geq 30$ et $\color{red}{n_2} \geq 30$ pour appliquer le test asymptotique est arbitraire. En pratique, on peut vouloir imposer une règle plus stricte : par exemple pour un test univarié utiliser la règle $\color{purple}{n} \geq 50$ et pour un test bivarié utiliser $\color{blue}{n_1} \geq 50$ et $\color{red}{n_2} \geq 50$. Si ces conditions ne sont pas vérifiées, on opte pour un test non paramétrique.
+:::
+
+::: {.fragment .fade-transparent}
+- En pratique on ne sait jamais si les variances des deux groupes sont égales et donc on utilisera toujours le test à variances inégales ! On fait des tests à variances égales dans les exercices de TD, sur les petits échantillons, pour pouvoir faire les calculs car les degrés de liberté du test de Welch sont pénibles à calculer. Mais en pratique on suppose toujours les variances inégales, les logiciels n’ont pas de problèmes pour faire les calculs.
+:::
+
+:::
+
+## Bon usage en pratique du test
+
+:::{.callout-caution title="Remarques"}
+
+- Historiquement, le test de Student avec variances égales était plus utilisé que le test de Welch avec variances inégales en raison de problèmes calculatoires. C’est une mauvaise pratique qui perdure encore.
+
+::: {.fragment .fade-transparent}
+- Il faut éviter d'imbriquer les tests : tester d’abord l’égalité des variances pour ensuite décider si l’on fait le test de comparaison des espérances à variances égales ou non est une mauvaise pratique (problème de multi-tests) car la décision finale n’aura pas le bon risque de première espèce.
+:::
+
+::: {.fragment .fade-transparent}
+- De la même manière, tester si les échantillons sont gaussiens (avec un test de Shapiro-Wilks par exemple) pour pouvoir appliquer le test de comparaison d’espérance dans le cas gaussien est délicat (problème de multi-tests).
+:::
+:::
+
+# Test de comparaison de deux proportions
+
+<!-- ## Exemple 4 -->
+
+<!-- À la sortie de deux salles de cinéma donnant le même film, on a interrogé au hasard des spectateurs quant à leur opinion sur le film. Les résultats de ce sondage d’opinion sont les suivants : -->
+
+<!-- $$\begin{array}{|l|l|l|l|} -->
+<!-- \hline \text{Opinion} & \text{Mauvais film} & \text{Bon film} & \text{Total}\\ \hline \color{blue}{\text{Salle } 1} -->
+<!-- & 30 & 70 & 100\\ \hline \color{red}{ \text{Salle } 2} & 48 & 52 & 100\\ \hline \text{Total} & -->
+<!-- 78 & 122 & 200\\ \hline -->
+<!-- \end{array}$$ -->
+
+<!-- L’opinion est-elle significativement liée à la salle ? -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - La propriété recherchée est ici "avoir une mauvaise opinion du film", les 2 populations sont les spectateurs de la [salle 1]{.blue} et de la [salle 2]{.red}. -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - [$p_1$]{.blue} représente la proportion inconnue de spectateurs de la [salle 1]{.blue} ayant une mauvaise opinion du film et [$p_2$]{.red} représente la proportion inconnue de spectateurs de la [salle 2]{.red} ayant une mauvaise opinion du film. -->
+<!-- ::: -->
+
+## Exemple 4
+
+Chen L, Hui Li, Hao Zhang, et *al*. **Camrelizumab vs Placebo in Combination With Chemotherapy as Neoadjuvant Treatment in Patients With Early or Locally Advanced Triple-Negative Breast Cancer: The CamRelief Randomized Clinical Trial.** JAMA. 2025 Feb 25;333(8):673-681. doi: 10.1001/jama.2024.23560. PMID: 39671272; PMCID: PMC11862970.
+[https://jamanetwork.com/journals/jama/fullarticle/2828232](https://jamanetwork.com/journals/jama/fullarticle/2828232){target="_blank"}
+
+::: {.fragment .fade-transparent}
+
+
+|    |Camrelizumab + chimio|Placebo + chimio|
+|:--:|:--:|:--:|
+|Nb de patientes avec RpC|126|98|
+|Nb de patientes total|222|219|
+|Proportion|56,7% |44,7% |
+
+RpC (pCR) : réponse pathologique complète 
+:::
+
+::: {.fragment .fade-transparent}
+
+- Chez les patientes atteintes d’un cancer du sein triple négatif, le camrelizumab associé à la chimiothérapie augmente-t-il significativement la proportion de réponses complètes ?
+:::
+
+
+## Objectif
+
+:::{.callout-warning title="Objectif"}
+- On souhaite comparer deux proportions [$p_1$]{.blue} et [$p_2$]{.red} d’individus possèdant une même propriété dans deux populations différentes.
+
+- À partir de 2 échantillons, juger de la pertinence de l’hypothèse, au niveau $\alpha$ fixé, $$H_0 : \color{blue}{p_1} = \color{red}{p_2} $$
+:::
+
+
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- - On testera à partir de 2 échantillons indépendants de Bernoulli, au niveau $\alpha$ fixé, $$H_0 : \color{blue}{p_1} = \color{red}{p_2} $$ -->
+<!-- - contre l’alternative bilatérale $H_1 :  \color{blue}{p_1} \neq \color{red}{p_2}$ -->
+<!-- - ou contre l’alternative unilatérale $H_1 :  \color{blue}{p_1} < \color{red}{p_2}$ -->
+<!-- - ou contre l’alternative unilatérale $H_1 :  \color{blue}{p_1} > \color{red}{p_2}$ -->
+<!-- ::: -->
+
+## 1. Modélisation
+
+:::{.callout-note title="1 - Modélisation"}
+On a deux échantillons indépendants:
+
+- [$(x_1,\cdots,x_{n_1})$]{.blue} réalisation de [$(X_1,\cdots,X_{n_1})$]{.blue} i.i.d. de loi ${\cal B}(\color{blue}{p_1})$
+
+- [$(y_1,\cdots,y_{n_2})$]{.red} réalisation de [$(Y_1,\cdots,Y_{n_2})$]{.red} i.i.d. de loi ${\cal B}(\color{red}{p_2})$.
+
+
+
+::: {.fragment .fade-transparent}
+- [$\bar{X}_{n_1}=\frac{1}{n_1}\sum_{i=1}^{n_1}X_i$]{.blue} est la proportion aléatoire d'individus du [1er échantillon]{.blue} ayant la propriété recherchée.\
+  On sait que [$\bar{X}_{n_1}$]{.blue} est un estimateur de la proportion inconnue [$p_1$]{.blue}.
+:::
+
+
+::: {.fragment .fade-transparent}
+- [$\bar{Y}_{n_2}=\frac{1}{n_2}\sum_{i=1}^{n_2}Y_i$]{.red} est la proportion aléatoire d'individus du [2ème échantillon]{.red} ayant la propriété recherchée.\
+  On sait que [$\bar{Y}_{n_2}$]{.red} est un estimateur de [$p_2$]{.red}.
+:::
+
+
+
+
+::: {.fragment .fade-transparent}
+- [$\bar{x}_{n_1}=\frac{1}{n_1}\sum_{i=1}^{n_1}x_i$]{.blue} est l'estimation de [$p_1$]{.blue} 
+
+- [$\bar{y}_{n_2}=\frac{1}{n_2}\sum_{i=1}^{n_2}y_i$]{.red} est l'estimation de [$p_2$]{.red}.\
+:::
+:::
+
+
+
+## Rappels sur la loi de Bernoulli
+
+:::{.callout-note title="Rappel"}
+
+$$\mathbb{E}(\color{blue}{X_i})=\color{blue}{p_1}, \mathbb{V}(\color{blue}{X_i})=\color{blue}{p_1}(1-\color{blue}{p_1}), \quad \mathbb{E}(\color{red}{Y_i})=p_2, \mathbb{V}(\color{red}{Y_i})=\color{red}{p_2}(1-\color{red}{p_2})$$
+
+::: {.fragment .fade-transparent}
+
+$$\mathbb{E}(\color{blue}{\bar{X}_{n_1}})=\color{blue}{p_1},\quad \mathbb{V}(\color{blue}{\bar{X}_{n_1}})=\color{blue}{\dfrac{p_1(1-p_1)}{n_1}}$$
+
+:::
+::: {.fragment .fade-transparent}
+
+$$\mathbb{E}(\color{red}{\bar{Y}_{n_2}})=\color{red}{p_2},\quad \mathbb{V}(\color{red}{\bar{Y}_{n_2}})=\color{red}{\dfrac{p_2(1-p_2)}{n_2}}$$
+
+:::
+
+:::
+
+
+<!-- ## Modélisation dans Exemple 4  -->
+
+
+<!-- Le caractère étudié est l’opinion du film :  -->
+
+<!-- - [$X$]{.blue} la v.a. qui représente l’opinion d’un spectateur de la [salle 1]{.blue}. -->
+<!--   - $\color{blue}{X} = 1$ si le spectateur de la [salle 1]{.blue} a une mauvaise opinion du film  -->
+<!--   - $\color{blue}{X} = 0$ sinon  -->
+<!--   - $\color{blue}{X} \sim \mathcal{B}(\color{blue}{p_1})$ -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+
+<!-- - [$Y$]{.red} la v.a. qui représente l’opinion d’un spectateur de la salle 2. -->
+<!--   - $\color{red}{Y} = 1$ si le spectateur de la [salle 2]{.red} a une mauvaise opinion du film -->
+<!--   - $\color{red}{Y} = 0$ sinon  -->
+<!--   - $\color{red}{Y}\sim \mathcal{B}(\color{red}{p_2} )$ -->
+
+<!-- ::: -->
+
+
+## Modélisation dans Exemple 4 
+
+
+Le caractère étudié est la réponse pathologie complète : 
+
+- [$X$]{.blue} la v.a. qui représente l’état de santé de la personne dans le [groupe Camrelizumab + chimio]{.blue}.
+  - $\color{blue}{X} = 1$ si la personne du [groupe Camrelizumab + chimio]{.blue} a eu une réponse complète.
+  - $\color{blue}{X} = 0$ sinon 
+  - $\color{blue}{X} \sim \mathcal{B}(\color{blue}{p_1})$
+
+::: {.fragment .fade-transparent}
+
+- [$Y$]{.red}  la v.a. qui représente l’état de santé de la personne dans le [groupe Placebo + chimio]{.red}
+  - $\color{red}{Y} = 1$ si la personne du [groupe Placebo + chimio]{.red} a eu une réponse complète.
+  - $\color{red}{Y} = 0$ sinon 
+  - $\color{red}{Y}\sim \mathcal{B}(\color{red}{p_2} )$
+
+:::
+
+
+## 2. Hypothèses
+
+
+:::{.callout-note title="2 - Hypothèses"}
+  On veut donc tester, au niveau $\alpha$ fixé,
+
+$$H_0 : \color{blue}{p_1} = \color{red}{p_2}$$
+
+- contre l’alternative bilatérale $H_1 : \color{blue}{p_1} \neq \color{red}{p_2}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{p_1} < \color{red}{p_2}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{p_1} > \color{red}{p_2}$
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-caution title="Remarques"}
+
+- On va fonder le test de $H_0$ sur l'écart $\color{blue}{\bar{X}_{n_1}} - \color{red}{\bar{Y}_{n_2}}$ entre les moyennes des deux échantillons.
+
+- Sous $H_0$, la différence $\color{blue}{\bar{X}_{n_1}} - \color{red}{\bar{Y}_{n_2}}$ devrait avoir une espérance nulle car $\color{blue}{\mathbb{E}(\bar{X}_{n_1})}-\color{red}{\mathbb{E}(\bar{Y}_{n_2})}=\color{blue}{p_1}-\color{red}{p_2}=0$.
+
+:::
+:::
+
+## 3. Statistique de Test (1/2)
+
+Si les tailles d'échantillons [$n_1$]{.blue} et [$n_2$]{.red} sont grands,
+et que
+
+- [$n_1 p_1 \geq 5$]{.blue} $\,\,\bullet$ [$n_1 (1-p_1) \geq 5$]{.blue}
+
+
+- [$n_2 p_2 \geq 5$]{.red} $\,\,\bullet$  [$n_2 (1-p_2) \geq 5$]{.red}
+
+  le **TCL** s'applique et on a : 
+  $$\color{blue}{\bar{X}_{n_1}} \approx \mathcal{N}\left(\color{blue}{p_1},\color{blue}{\frac{p_1(1-p_1)}{n_1}}\right) 
+  \quad \text{et} \quad 
+  \color{red}{\bar{Y}_{n_2}} \approx \mathcal{N}\left(\color{red}{p_2},\color{red}{\frac{p_2(1-p_2)}{n_2}}\right)$$
+
+::: {.fragment .fade-transparent}
+:::{.callout-tip title="Théorème : Loi sous $H_0$"}
+
+
+Sous $H_0$ : $$\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}{\sqrt{\color{blue}{\tfrac{p_1(1-p_1)}{n_1}}+\color{red}{\tfrac{p_2(1-p_2)}{n_2}} }}\sim\mathcal{N}(0,1)$$
+
+:::
+:::
+
+## 3. Statistique de test (2/2)
+
+:::::: {style="font-size: 1em;"}
+
+
+:::{.callout-caution title="Remarques"}
+
+- On connaît la loi de cette v.a. sous $H_0$, mais on ne peut l'utiliser comme statistique de test car on ne connaît pas la valeur de $\color{blue}{\tfrac{p_1(1-p_1)}{n_1}} + \color{red}{\tfrac{p_2(1-p_2)}{n_2}}$.
+
+ - Il faut donc estimer cette quantité sous $H_0$.
+ 
+:::
+ 
+:::{.callout-tip title="3 - Statistique de test"}
+
+::: {.fragment .fade-transparent}
+- Sous $H_0$, $\color{blue}{p_1} = \color{red}{p_2} = \color{purple}{p}$,
+:::
+
+
+::: {.fragment .fade-transparent}
+
+- On estime la valeur commune $\color{purple}{p}$ par :
+
+  $$
+  \color{purple}{P_n} = \frac{\color{blue}{\sum_{i=1}^{n_1}X_i}+\color{red}{\sum_{i=1}^{n_2}Y_i}}{\color{blue}{n_1}+\color{red}{n_2}}
+  = \frac{\color{blue}{n_1\bar{X}_{n_1}} +\color{red}{n_2\bar{Y}_{n_2}}}{\color{blue}{n_1}+\color{red}{n_2}}.
+  $$
+
+  $\color{purple}{P_n}$ est la proportion aléatoire observée sur les deux échantillons\
+  (on note $\color{purple}{n}$ la taille d'échantillon globale, $\color{purple}{n}=\color{blue}{n_1}+\color{red}{n_2}$).\
+  
+:::
+
+
+::: {.fragment .fade-transparent}
+- On a : $\color{blue}{\frac{p_1(1-p_1)}{n_1}} + \color{red}{\frac{p_2(1-p_2)}{n_2}}  = \color{purple}{p(1-p)}\left(\color{blue}{\tfrac{1}{n_1}}+\color{red}{\tfrac{1}{n_2}}\right)$ estimée par $\color{purple}{P_n(1-P_n)}\left(\color{blue}{\tfrac{1}{n_1}}+\color{red}{\tfrac{1}{n_2}}\right).$\
+:::
+
+
+::: {.fragment .fade-transparent}
+**Statistique de test** :
+
+$$T_{\color{blue}{n_1},\color{red}{n_2}} =
+  \frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}
+  {\sqrt{\color{purple}{P_n(1-P_n)}\left(\color{blue}{\tfrac{1}{n_1}}+\color{red}{\tfrac{1}{n_2}}\right)}}
+  $$
+:::
+
+:::
+
+
+
+
+::::::
+
+## Loi de la statistique de test sous $H_0$
+
+:::{.callout-tip title="Théorème"}
+
+Sous les hypothèses suivantes :
+
+- [$n_1$]{.blue} et [$n_2$]{.red} suffisamment grands (en théorie $n \geq 30$),\
+- $\color{blue}{n_1}\color{purple}{p_n} \geq 5$ $\,\,\bullet$ $\color{blue}{n_1}\color{purple}{(1-p_n)} \geq 5$ 
+
+- $\color{red}{n_2}\color{purple}{p_n} \geq 5$ $\,\,\bullet$ $\color{red}{n_2}\color{purple}{(1-p_n)} \geq 5$,\
+
+alors sous $H_0$:
+
+$$
+T_{\color{blue}{n_1},\color{red}{n_2}} =
+\frac{\color{blue}{\bar{X}_{n_1}}-\color{red}{\bar{Y}_{n_2}}}
+{\sqrt{\color{purple}{P_n(1-P_n)}\left(\color{blue}{\tfrac{1}{n_1}}+\color{red}{\tfrac{1}{n_2}}\right)}}
+\approx\mathcal{N}(0,1)
+$$
+
+:::
+
+
+
+## 4. Zone de Rejet
+
+::: {style="font-size: 1em;"}
+$$\begin{array}{|c|c|c|c|}
+\hline
+ & & & \\
+\textbf{Suivant les cas} & \textbf{Test unilatéral à gauche} & \textbf{Test bilatéral} & \textbf{Test unilatéral à droite} \\
+ & & & \\
+\hline
+ & & & \\
+H_1 & \color{blue}{p_1} < \color{red}{p_2} & \color{blue}{p_1} \neq \color{red}{p_2} & \color{blue}{p_1} > \color{red}{p_2} \\
+ & & & \\
+\hline
+ & & & \\
+\text{Région de rejet} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{red}{n_2}} < q_{\alpha}\} & R_{\alpha} = \{\lvert T_{\color{blue}{n_1},\color{red}{n_2}}\rvert > q_{1-\alpha/2}\} & R_{\alpha} = \{T_{\color{blue}{n_1},\color{blue}{n_2}} > q_{1-\alpha}\} \\
+\mathbb{P}_{H_0}(\text{rejeter } H_0) = \alpha & & & \\
+\hline
+\end{array}$$
+:::
+
+## 5. Conclusion et 6. $p$-valeur
+
+::: {style="font-size: 1em;"}
+$$\begin{array}{|c|c|c|c|}
+\hline
+ & & & \\
+\textbf{Suivant les cas} & \textbf{Test unilatéral à gauche} & \textbf{Test bilatéral} & \textbf{Test unilatéral à droite} \\
+ & & & \\
+\hline
+ & & & \\
+H_1 & \color{blue}{p_1} < \color{red}{p_2} & \color{blue}{p_1} \neq \color{red}{p_2} & \color{blue}{p_1} > \color{red}{p_2} \\
+ & & & \\
+\hline
+ & & & \\
+ & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} < q_{\alpha}, & \text{si } \lvert t_{\color{blue}{n_1},\color{red}{n_2}}\rvert > q_{1-\alpha/2}, & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} > q_{1-\alpha}, \\
+\text{Conclusion pour} & \text{on rejette } H_0,\ \color{blue}{p_1} \text{ est} & \text{on rejette } H_0,\ \color{blue}{p_1} \text{ est} & \text{on rejette } H_0,\ \color{blue}{p_1} \text{ est} \\
+\text{un test de niveau } \alpha & \text{significativement plus petit que } \color{red}{p_2} & \text{significativement différent de } \color{red}{p_2} & \text{significativement plus grand que } \color{red}{p_2} \\
+ & & & \\
+\hline
+ & & & \\
+ & \text{si } t_{n_1,n_2} \ge q_{\alpha}, & \text{si } \lvert t_{\color{blue}{n_1},\color{red}{n_2}}\rvert \le q_{1-\alpha/2}, & \text{si } t_{\color{blue}{n_1},\color{red}{n_2}} \le q_{1-\alpha}, \\
+\text{Conclusion pour} & \text{on ne rejette pas } H_0,\ \color{blue}{p_1} \text{ n'est pas} & \text{on ne rejette pas } H_0,\ \color{blue}{p_1} \text{ n'est pas} & \text{on ne rejette pas } H_0,\ \color{blue}{p_1} \text{ n'est pas} \\
+\text{un test de niveau } \alpha & \text{significativement plus petit que } \color{red}{p_2} & \text{significativement différent de } \color{red}{p_2} & \text{significativement plus grand que } \color{red}{p_2} \\
+ & & & \\
+\hline
+\text{p-valeur} & & & \\
+\text{calculée avec la loi} & \text{p-valeur } = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} < t_{\color{blue}{n_1},\color{red}{n_2}}) & \text{p-valeur } = \mathbb{P}_{H_0}(\lvert T_{\color{blue}{n_1},\color{red}{n_2}}\rvert > \lvert t_{\color{blue}{n_1},\color{red}{n_2}}\rvert) & \text{p-valeur } = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} > t_{\color{blue}{n_1},\color{red}{n_2}}) \\
+\text{de } T_{\color{blue}{n_1},\color{red}{n_2}} \text{ sous } H_0 : & \scriptstyle \simeq \mathbb{P}(\mathcal{N}(0,1)< t_{\color{blue}{n_1},\color{red}{n_2}}) & \scriptstyle \simeq 2\bigl(1-\mathbb{P}(\mathcal{N}(0,1)\le \lvert t_{\color{blue}{n_1},\color{red}{n_2}}\rvert)\bigr) & \scriptstyle \simeq 1-\mathbb{P}(\mathcal{N}(0,1)< t_{\color{blue}{n_1},\color{red}{n_2}}) \\
+\mathcal{N}(0,1) & &  & \\
+\hline
+\end{array}$$
+:::
+
+## Remarques
+
+:::{.callout-caution title="Remarques"}
+
+
+
+- Les conditions $\color{blue}{n_1}\color{purple}{p_n} \geq 5$, $\color{blue}{n_1}\color{purple}{(1-p_n)} \geq 5$ et $\color{red}{n_2}\color{purple}{p_n} \geq 5$, $\color{red}{n_2}\color{purple}{(1-p_n)} \geq 5$ sont importantes et doivent toujours être vérifiées.
+
+::: {.fragment .fade-transparent}
+- La condition $\color{blue}{n_1}, \color{red}{n_2} \geq 30$ est arbitraire et optimiste.\
+  On peut utiliser la condition plus stricte $\color{blue}{n_1}, \color{red}{n_2} \geq 50$.
+:::
+
+::: {.fragment .fade-transparent}
+- Si les conditions d'application du test de proportion ne sont pas vérifiées, on pourra opter pour le *test de Fisher exact*.\
+  Ce test est **exact** et n'a aucune condition d'application.\
+  Il peut cependant être long à implémenter en pratique si la taille d'échantillon $n$ est grande.
+:::
+
+::: {.fragment .fade-transparent}
+- Sous R, le test de proportion s'implémente en utilisant la commande `prop.test`
+
+- Sous R, le test de Fisher exact s’implémente en utilisant la commande `fisher.test`
+
+:::
+
+:::
+
+## Lien avec le test du $\chi^2$
+
+:::{.callout-caution title="Remarques"}
+
+
+- Le test du $\chi^2$ (voir chapitre 3) et le test de proportion à deux échantillons sont **identiques** quand [$X$]{.blue} et [$Y$]{.red} n'ont que deux modalités chacune.
+
+- La statistique de test du test de proportion suit (asymptotiquement) une loi normale centrée réduite.\
+  Si on l'élève au carré, on obtient un $\chi^2$ à un degré de liberté. Cette statistique de test au carré **a la même valeur** que la statistique de test pour le test du $\chi^2$ et suit bien la même loi.\
+  La p-valeur est donc **identique** pour les deux tests.
+
+- Les conditions $\color{blue}{n_1}\color{purple}{p_n} \geq 5$, $\color{blue}{n_1}\color{purple}{(1-p_n)} \geq 5$ et $\color{red}{n_2}\color{purple}{p_n} \geq 5$, $\color{red}{n_2}\color{purple}{(1-p_n)} \geq 5$ sont **identiques** à celles du $\chi^2$.
+
+- En pratique, pour deux variables [$X$]{.blue} et [$Y$]{.red} à deux modalités chacune, il n'y a donc aucune différence entre utiliser le test de proportion ou le test du $\chi^2$.
+
+- Le test du $\chi^2$ est donc une **généralisation** du test de proportion au cas où l'une des deux variables ([$X$]{.blue} ou [$Y$]{.red}) a plus de deux modalités.
+
+:::
+
+
+## Retour à l'exemple 4
+
+
+Chen L, Hui Li, Hao Zhang, et *al*. **Camrelizumab vs Placebo in Combination With Chemotherapy as Neoadjuvant Treatment in Patients With Early or Locally Advanced Triple-Negative Breast Cancer: The CamRelief Randomized Clinical Trial.** JAMA. 2025 Feb 25;333(8):673-681. doi: 10.1001/jama.2024.23560. PMID: 39671272; PMCID: PMC11862970.
+[https://jamanetwork.com/journals/jama/fullarticle/2828232](https://jamanetwork.com/journals/jama/fullarticle/2828232){target="_blank"}
+
+::: {.fragment .fade-transparent}
+
+
+|    |Camrelizumab + chimio|Placebo + chimio|
+|:--:|:--:|:--:|
+|Nb de patient.e.s avec RpC|126|98|
+|Nb de patient.e.s total|222|219|
+|Proportion|56,7% |44,7% |
+
+RpC (pCR) : réponse pathologique complète 
+:::
+
+::: {.fragment .fade-transparent}
+
+- Chez les patientes atteintes d’un cancer du sein triple négatif, le camrelizumab associé à la chimiothérapie augmente-t-il significativement la proportion de réponses complètes ?
+:::
+
+<!-- ## Application avec R : `prop.test` -->
+
+<!-- On définit le tableau -->
+
+<!-- ```{r} -->
+<!-- #| echo: true -->
+
+<!-- tab <- matrix(c(30,48,70,52),ncol=2) -->
+<!-- ``` -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- On vérifie les conditions d’application du test : -->
+
+<!-- - $\color{purple}{p_n}=(30+48)/200=0.39$ -->
+<!-- - $\color{blue}{n_1}=\color{red}{n_2}=100$, $\color{blue}{n_1}\color{purple}{p_n}=\color{red}{n_2}\color{purple}{p_n}=39\geq 5$ et $\color{blue}{n_1}\color{purple}{(1-p_n)}=\color{red}{n_2}\color{purple}{(1-p_n)}=61\geq 5$ -->
+<!-- ::: -->
+
+<!-- ::: {.fragment .fade-transparent} -->
+<!-- On réalise le test : -->
+
+<!-- ```{r} -->
+<!-- #| echo: true -->
+
+<!-- prop.test(tab, correct= FALSE) -->
+<!-- ``` -->
+<!-- ::: -->
+
+
+
+## Application avec R : `prop.test`
+
+On définit les vecteurs :
+```{r}
+#| echo: true
+
+reponse = c(126,98)
+total = c(222,219)
+```
+
+On vérifie les conditions d’application du test :
+
+- $\color{purple}{p_n}=(126+98)/(222+219) = 0.508$
+- $\color{blue}{n_1} = 222$,$\color{red}{n_2} = 219$  et $\color{blue}{n_1}\color{purple}{p_n} = 112 \geq 5$, $\color{red}{n_2}\color{purple}{p_n} = 111 \geq 5$
+- $\color{blue}{n_1}\color{purple}{(1-p_n)} = 109 \geq 5$, $\color{red}{n_2}\color{purple}{(1-p_n)} = 107 \geq 5$
+
+```{r}
+#| echo: true
+
+prop.test(x=reponse , n=total,alternative="greater")
+```
+
+
+## Application avec R : `chisq.test`
+
+Test du $\chi^2$
+
+```{r}
+#| echo: true
+
+tab = matrix(c(126,96,98,121),ncol=2) ## 222 - 126 =  96
+                                      ## 219 - 98  = 121
+
+chisq.test(tab)
+```
+
+::: {.fragment .fade-transparent}
+
+
+
+On vérifie que les effectifs théoriques sont supérieurs à 5
+
+```{r}
+#| echo: true
+
+chisq.test(tab,correct = FALSE)$expected
+```
+
+
+
+```{r}
+#| echo: true
+
+prop.test(x=reponse , n=total)
+```
+
+
+
+:::
+
+## Application avec R : `fisher.test`
+
+Test de comparaison de 2 proportions avec le test exact de fisher
+
+```{r}
+#| echo: true
+
+fisher.test(tab)
+```
+
+
+## Ce qu'il faut retenir de ce cours
+
+**Comparaison de deux espérances sur échantillons appariés**
+
+:::{.callout-note title="Contexte : Données appariées"}
+On parle de [**données appariées**]{.green} lorsque les $2$ échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité. 
+
+ - [$X_1 , ..., X_{n_1}$]{.blue} 
+
+ - [$Y_1 , ..., Y_{n_2}$]{.red} 
+ 
+ - $\color{blue}{n_1} = \color{red}{n_2}$
+
+ - [$X_i$]{.blue} et [$Y_i$]{.red} ont toutes deux été mesurées sur le $i$−ième membre de l’échantillon.
+  
+  $$H_0 : \b{\mu_1} = \r{\mu_2} $$
+
+  
+:::
+
+
+
+:::{.callout-tip title="Test de comparaison de moyenne"}
+
+
+$$\color{purple}{D_i} = \color{blue}{X_i} - \color{red}{Y_i} $$
+
+Échantillons appariés $\implies$ **test de conformité de moyenne** sur l'échantillon des différences. 
+
+:::
+
+
+
+**Comparaison de deux espérances sur échantillons indépendants**
+
+:::{.callout-note title="Contexte"}
+On a deux échantillons indépendants:
+
+- [Population 1]{.blue} : moyenne inconnue $\b{\mu_1}$, variance $\b{\sigma_1^2}$, échantillon de taille $\b{n_1}$.
+
+- [Population 2]{.red} : moyenne inconnue $\r{\mu_2}$, variance $\r{\sigma_2^2}$, échantillon de taille $\r{n_2}$.
+
+$$H_0 : \b{\mu_1} = \r{\mu_2} $$
+
+:::
+
+:::{.callout-note title="3 cas"}
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ connues
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ inconnues
+
+- $\b{\sigma_1^2}, \r{\sigma_2^2}$ inconnues mais égales
+
+:::
+
+:::{.callout-note title="2 cas"}
+
+- Grand échantillon -> TCL
+
+- Petit échantillon gaussien
+
+:::
+
+
+
+**Comparaison de deux proportions sur échantillons indépendants**
+
+:::{.callout-note title="Contexte"}
+On a deux échantillons indépendants:
+
+- [$(X_1,\cdots,X_{n_1})$]{.blue} i.i.d. de loi ${\cal B}(\color{blue}{p_1})$
+
+- [$(Y_1,\cdots,Y_{n_2})$]{.red} i.i.d. de loi ${\cal B}(\color{red}{p_2})$.
+
+$$H_0 : \b{p_1} = \r{p_2} $$
+
+:::
+
+**Commandes R**
+```{r,eval= FALSE,echo=TRUE}
+#Comparaison de moyenne appariées
+t.test(x,y,paired = TRUE) 
+
+#Comparaison de moyenne 2 pop. indép.
+t.test(x,y) 
+
+#Comparaison de 2 proportions
+prop.test(nb,total) 
+```
+
+
+
+
+# Test de comparaison de deux variances
+
+## Cas gaussien, test de Fisher
+
+:::{.callout-warning title="Objectif"}
+
+On souhaite comparer les variances $\color{blue}{\sigma^2_1}$ et $\color{red}{\sigma^2_1}$ d'un même caractère quantitatif dans deux populations différentes.
+
+À partir de 2 échantillons, juger de la pertinence de l’hypothèse, au niveau $\alpha$ fixé,
+$$H_0 : \color{blue}{\sigma^2_1} = \color{red}{\sigma^2_1}$$
+:::
+
+
+
+:::{.callout-note title="1 - Modélisation"}
+
+::: {.fragment .fade-transparent}
+- **Le test de Fisher ne fonctionne que si le caractère est distribué dans les deux populations suivent une loi normale.**
+:::
+
+::: {.fragment .fade-transparent}
+- On considère deux échantillons gaussiens\
+  $\color{blue}{(X_1,\ldots,X_{n_1})}$, $\color{blue}{X_i} \sim \mathcal{N}\left(\color{blue}{\mu_1},\color{blue}{\sigma_1^2}\right)$\
+  et $\color{red}{(Y_1,\ldots,Y_{n_2})}$, $\color{red}{Y_i} \sim \mathcal{N}\left(\color{red}{\mu_2},\color{red}{\sigma_2^2}\right)$.
+:::
+
+
+::: {.fragment .fade-transparent}
+- $\color{blue}{\bar{X}_{n_1} = \frac{1}{n_1}\sum_{i=1}^{n_1}X_i}$ estimateur de $\color{blue}{\mu_1}$
+
+- $\color{red}{\bar{Y}_{n_2} = \frac{1}{n_2}\sum_{i=1}^{n_2}Y_i}$ estimateur de $\color{red}{\mu_2}$,
+
+ - $\color{blue}{S_1^2 = \frac{1}{n_1-1}\sum_{i=1}^{n_1}(X_i-\bar{X}_{n_1})^2}$ estimateur de $\color{blue}{\sigma^2_1}$
+ 
+ - $\color{red}{S_2^2 = \frac{1}{n_2-1}\sum_{i=1}^{n_2}(Y_i-\bar{Y}_{n_2})^2}$ estimateur de $\color{red}{\sigma^2_2}$.
+
+:::
+
+
+:::
+
+
+
+
+## 2. Hypothèses
+
+ 
+
+:::{.callout-note title="2 - Hypothèses"}
+  À partir des variances observées $s_1^2$ et $s_2^2$, on veut  tester au niveau $\alpha$ fixé,
+
+$$H_0 : \color{blue}{\sigma^2_1} = \color{red}{\sigma^2_1}$$
+
+- contre l’alternative bilatérale $H_1 : \color{blue}{\sigma^2_1} \neq \color{red}{\sigma^2_1}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{\sigma^2_1} < \color{red}{\sigma^2_1}$
+
+- contre l’alternative unilatérale $H_1 : \color{blue}{\sigma^2_1} > \color{red}{\sigma^2_1}$
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-caution title="Remarques"}
+
+- **Dans la suite du cours, on va se concentrer sur le cas bilatéral** $H_1 : \color{blue}{\sigma^2_1} \neq \color{red}{\sigma^2_1}$
+
+:::
+:::
+
+
+## Intuition derrière le test
+
+:::{.callout-note title="Intuition"}
+
+
+
+- Sous $H_0$ : $\color{blue}{\sigma^2_1} = \color{red}{\sigma^2_1} \quad \text{c.-à-d.} \quad\frac{\color{blue}{\sigma^2_1}}{\color{red}{\sigma^2_1}} = 1$
+
+
+::: {.fragment .fade-transparent}
+- Le test va être fondé sur $\tfrac{\color{blue}{S_1^2}}{\color{red}{S_2^2}}$
+  que l'on comparera à la valeur de référence $1$.
+:::
+
+
+::: {.fragment .fade-transparent}
+- Si ce rapport est significativement différent de $1$, on rejettera $H_0$,\
+  sinon on ne rejettera pas $H_0$.\
+:::
+
+:::
+
+
+
+
+
+
+
+
+
+## Rappel : La Loi de Fisher
+
+
+:::{.callout-note title="Définition : Loi de Fisher"}
+
+Soient [$X$]{.blue}, [$Y$]{.red} deux v.a. indépendantes telles que\
+  $\color{blue}{X} \sim \chi^2(\color{blue}{d_1})$ et $\color{red}{Y} \sim \chi^2(\color{red}{d_2})$.
+
+  Alors la v.a. :
+
+  $$\frac{\color{blue}{X/d_1}}{\color{red}{Y/d_2}} \sim \mathcal{F}(\color{blue}{d_1},\color{red}{d_2})$$
+
+  où $\mathcal{F}(\color{blue}{d_1},\color{red}{d_2})$ est **la loi de Fisher** à $\color{blue}{d_1}$ et $\color{red}{d_2}$ degrés de liberté.
+  
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-tip title="Propriétés"}
+
+- La loi de Fisher est une loi non symétrique, et une v.a. de Fisher ne prend que des valeurs positives.
+
+- si $F \sim \mathcal{F}(\color{blue}{d_1},\color{red}{d_2})$, alors $\frac{1}{F} \sim \mathcal{F}(\color{red}{d_2},\color{blue}{d_1})$
+
+:::
+:::
+
+::: {.fragment .fade-transparent}
+
+:::{.callout-caution title="Remarques"}
+
+Retenir : "comme la lecture: de haut en bas et de gauche à droite".
+
+:::
+:::
+
+ 
+
+## 3. Loi de la statistique de test sous $H_0$
+
+
+:::{.callout-tip title="Loi de la statistique de test"}
+
+- Puisque les échantillons sont gaussiens, on sait que :
+
+  $$
+  \color{blue}{\frac{(n_1-1)S_1^2}{\sigma_1^2}} \sim \chi^2(\color{blue}{n_1-1}) 
+  \quad \text{et} \quad 
+  \color{red}{\frac{(n_2-1)S_2^2}{\sigma_2^2}} \sim \chi^2(\color{red}{n_2-1})
+  $$
+
+::: {.fragment .fade-transparent}
+- De plus, ces deux v.a. sont indépendantes, on a donc :
+
+  $$
+  \frac{\color{blue}{\frac{(n_1-1)S_1^2}{\sigma_1^2}/(n_1-1)}}
+       {\color{red}{\frac{(n_2-1)S_2^2}{\sigma_2^2}/(n_2-1)}}
+  \sim 
+  \frac{\color{blue}{\chi^2(n_1-1)/(n_1-1)}}
+       {\color{red}{\chi^2(n_2-1)/(n_2-1)}}
+  \sim \mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})
+  $$
+:::
+
+::: {.fragment .fade-transparent}
+- Or sous $H_0$, $\color{blue}{\sigma^2_1} = \color{red}{\sigma^2_1}$, donc :
+
+  $$
+  T_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{S_1^2}}{\color{red}{S_2^2}} \sim \mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1}) 
+  $$
+:::
+
+:::
+
+
+
+## 4. Zone de rejet
+
+:::{.callout-tip title="4 - Zone de rejet pour le test de Fisher"}
+
+$$R_\alpha = \{T_{\color{blue}{n_1},\color{red}{n_2}}< f_{\frac{\alpha}{2}}    \}\cup\{ T_{\color{blue}{n_1},\color{red}{n_2}} > f_{1-\frac{\alpha}{2} } \}$$
+
+où $f_{\frac{\alpha}{2}}$ et $f_{1-\frac{\alpha}{2}}$ sont les quantiles de la loi de Fisher $\mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})$
+:::
+
+```{r}
+n1<-25
+n2<-10
+xbar<-310/25
+ybar<-129/10
+
+var1<-1/(n1-1)*(3916-25*xbar^2)
+var2<-1/(n2-1)*(1709.1-10*ybar^2)
+
+d005<-qf(0.975,n1-1,n2-1)
+c005<-qf(0.025,n1-1,n2-1)
+```
+
+```{r}
+#|fig-align: center
+library(latex2exp)
+library(ggplot2)
+x0 <- seq(from = 0, to = 5, by = 0.05)
+norm_dat <- data.frame(x = x0, pdf = df(x0,n1-1,n2-1))
+ggplot(norm_dat) +
+  geom_line(aes(x = x0, y =pdf))+
+    stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c( qf(0.025,n1-1,n2-1),qf(0.975,n1-1,n2-1)), fill = 'blue',alpha=0.2)+
+  stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c(0,qf(0.025,n1-1,n2-1)), fill = 'red',alpha=0.2)+
+  stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c(qf(0.975,n1-1,n2-1),5), fill = 'red',alpha=0.2)+
+  annotate("text",
+           1, y=0.2,
+           label= "1-~alpha",
+           parse=TRUE,col="blue",
+           cex=5) +
+  annotate("text",
+           0, y=0.1,
+           label= "frac(alpha,2)",
+           parse=TRUE,
+           col="red",cex=5) +
+annotate("text",
+         4, y=0.1,
+         label= "frac(alpha,2)",
+         parse=TRUE,col="red",cex=5) +
+  annotate("curve",x = 0, y = 0.03, xend = 0.2, yend = 0.1/8,
+    arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
+    color = "red",
+    size = 0.4,
+    curvature = 0.3
+  ) +
+  annotate("curve",x = 3.9, y = 0.06, xend = 3.8, yend = 0.1/8,
+    arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
+    color = "red",
+    size = 0.4,
+    curvature = 0.3
+  ) +
+    labs(x=TeX("$T_{n_1,n_2}$"),y="densité")+
+   annotate("segment",x = qf(0.025,n1-1,n2-1), y = 0, yend =df(qf(0.025,n1-1,n2-1),n1-1,n2-1),col="red")+
+   annotate("segment",x = qf(0.975,n1-1,n2-1), y = 0, yend =df(qf(0.975,n1-1,n2-1),n1-1,n2-1),col="red")+
+   annotate("text", qf(0.025,n1-1,n2-1)-0.05, y=-0.03, label= "f[frac(alpha,2)]",parse=TRUE,col="red",cex=5)+
+   annotate("text", qf(0.975,n1-1,n2-1), y=-0.03, label= "f[1-frac(alpha,2)]",parse=TRUE,col="red",cex=5) + 
+   ggtitle(TeX("Test bilatéral de Fisher")) #+ 
+  #annotate("segment",x =tn1n2, y = 0, yend =df(tn1n2,n1-1,n2-1),col="darkgreen")+
+   #annotate("text", tn1n2+0.3, y=-0.03, label= "t[n[1]] [n[2]]", parse=TRUE,col="darkgreen",cex=5)
+```
+
+
+
+<!-- Les seuils $f_{\frac{\alpha}{2}}$ et $f_{\frac{\alpha}{2}}$ sont choisis tels que : -->
+
+<!-- $$\begin{align} -->
+<!-- \mathbb{P}_{H_0}(\text{rejeter } H_0) -->
+<!-- & = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} < f_{\frac{\alpha}{2}} \text{ ou } T_{\color{blue}{n_1},\color{red}{n_2}} > f_{1-\frac{\alpha}{2}})\\ -->
+<!-- & -->
+<!-- = \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} < f_{\frac{\alpha}{2}}) + \mathbb{P}_{H_0}(T_{\color{blue}{n_1},\color{red}{n_2}} > f_{1-\frac{\alpha}{2}}) = \alpha -->
+<!-- \end{align}$$ -->
+
+<!-- avec $\alpha$ fixé à l'avance. -->
+
+<!-- - Or sous $H_0$, $T_{\color{blue}{n_1},\color{red}{n_2}} \sim \mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})$, donc les valeurs de $f_{\frac{\alpha}{2}}$ et $f_{1-\frac{\alpha}{2}}$ sont les quantiles de la loi de Fisher $\mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})$ telles que : -->
+
+<!-- $$\mathbb{P}(\mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1}) < f_{\frac{\alpha}{2}}) = \alpha/2\quad \text{et} \quad\mathbb{P}(\mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1}) > f_{1-\frac{\alpha}{2}}) = \alpha/2,$$ -->
+
+## Lire une table de quantile de Fisher
+
+::: {style="font-size: 1em;"}
+
+
+- Il y a deux bornes à lire dans la table de la loi de Fisher. [Exemple](https://www.saskoer.ca/app/uploads/sites/313/2020/05/F-Distribution-Table.pdf){target="_blank"}
+
+- La valeur de $f_{1-\frac{\alpha}{2}}$ ($>1$) se lit directement dans la table de $\mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})$.
+
+::: {.fragment .fade-transparent}
+
+- En revanche, la lecture de $f_\frac{\alpha}{2}$ pose plus de problème car $f_\frac{\alpha}{2} < 1$.
+:::
+::: {.fragment .fade-transparent}
+
+- Mais on rappelle que si $F \sim \mathcal{F}(\color{blue}{d_1},\color{red}{d_2})$, alors $\frac{1}{F} \sim \mathcal{F}(\color{red}{d_2},\color{blue}{d_1})$,\
+  et donc pour lire une valeur plus petite que 1, il faut prendre l'inverse de la valeur lue dans la table $\mathcal{F}(\color{red}{d_2},\color{blue}{d_1})$, où l'on a inversé les degrés de liberté.
+:::
+::: {.fragment .fade-transparent}
+
+- Ainsi, si $F \sim \mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1})$ et si $f_\frac{\alpha}{2} < 1$ :
+
+  $$
+  \mathbb{P}(F < f_\frac{\alpha}{2}) = \mathbb{P}(1/F > 1/f_\frac{\alpha}{2}) = \alpha/2
+  \quad \text{et} \quad
+  \mathbb{P}(1/F \leq 1/f_\frac{\alpha}{2}) = 1 - \alpha/2
+  $$
+
+  $1/f_\frac{\alpha}{2}$ est égal au quantile d'ordre $1-\alpha/2$ de la loi $\mathcal{F}(\color{red}{n_2-1},\color{blue}{n_1-1})$.
+:::
+::: {.fragment .fade-transparent}
+
+- Exemple : si $\color{blue}{n_1}=20$, $\color{red}{n_2}=10$, $\alpha=5\%$, alors on lit dans la table :\
+  $f_{1-\frac{\alpha}{2}} = 3.42 > 1$ et $f_{\frac{\alpha}{2}} = 1/2.77 = 0.36 < 1$.
+
+:::
+:::
+
+## Mise en œuvre et conclusion :  méthode 1
+
+- Calcul de $t_{\color{blue}{n_1},\color{red}{n_2}}$ de $T_{\color{blue}{n_1},\color{red}{n_2}}$ sur les données :
+
+  $$t_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{s_1^2}}{{\color{red}{s_2^2}}}$$
+
+- Conclusion:
+
+  - Si $t_{\color{blue}{n_1},\color{red}{n_2}} < f_{\b{n_1-1},\r{n_2-1},\frac{\alpha}{2}}$ ou $t_{\color{blue}{n_1},\color{red}{n_2}} > f_{\b{n_1-1},\r{n_2-1},1-\frac{\alpha}{2}}$, on rejette $H_0$. 
+    On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ est significativement différente de $\color{red}{\sigma^2_1}$.
+
+  - Si $f_{\b{n_1-1},\r{n_2-1},\frac{\alpha}{2}} \leq t_{n_1,n_2} \leq f_{\b{n_1-1},\r{n_2-1},1-\frac{\alpha}{2}}$, on ne rejette pas $H_0$. 
+    On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ n'est pas significativement différente de $\color{red}{\sigma^2_1}$.
+    
+
+## Mise en œuvre et conclusion : méthode 2
+
+- Si $\color{blue}{s_1^2}>\r{s_2^2}$ on calcule : $t_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{s_1^2}}{{\color{red}{s_2^2}}} >1$
+  - Conclusion :   
+    - Si $t_{\color{blue}{n_1},\color{red}{n_2}} > f_{\b{n_1-1},\r{n_2-1},1-\frac{\alpha}{2}}$, on rejette $H_0$. 
+    On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ est significativement différente de $\color{red}{\sigma^2_1}$.
+    - Si $t_{\color{blue}{n_1},\color{red}{n_2}} < f_{\b{n_1-1},\r{n_2-1},1-\frac{\alpha}{2}}$, on ne rejette pas $H_0$. On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ n'est pas significativement différente de $\color{red}{\sigma^2_1}$.
+
+::: {.fragment .fade-transparent}
+      
+- Si $\color{blue}{s_1^2}<\r{s_2^2}$ on calcule : $t_{\color{red}{n_2},\color{blue}{n_1}} = \frac{{\color{red}{s_2^2}}}{\color{blue}{s_1^2}} >1$
+  - Conclusion :   
+    - Si $t_{\color{red}{n_2},\color{blue}{n_1}} > f_{\r{n_2-1},\b{n_1-1},1-\frac{\alpha}{2}}$, on rejette $H_0$. 
+    On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ est significativement différente de $\color{red}{\sigma^2_1}$.
+    - Si $t_{\color{red}{n_2},\color{blue}{n_1}} < f_{\r{n_2-1},\b{n_1-1},1-\frac{\alpha}{2}}$, on ne rejette pas $H_0$. On dit que, pour un test de niveau $\alpha$, $\color{blue}{\sigma^2_1}$ n'est pas significativement différente de $\color{red}{\sigma^2_1}$.
+
+:::
+
+## Exemples
+
+- Dans deux Unités d'Enseignement et de Recherche (UER), $\color{blue}{U1}$ et $\color{red}{U2}$, de psychologie, on suppose que les notes de statistiques des étudiants suivent des lois normales.
+
+  On observe les résultats suivants sur un échantillon de $25$ étudiants de l'UER $U1$ et de $10$ étudiants de l'UER $U2$ :
+
+  $$
+  \color{blue}{\sum_{i=1}^{25} x_i = 310}, \quad 
+  \color{blue}{\sum_{i=1}^{25} x_i^2 = 3916}, \quad
+  \color{red}{\sum_{i=1}^{10} y_i = 129}, \quad
+  \color{red}{\sum_{i=1}^{10} y_i^2 = 1709.1}
+  $$
+
+  où $\color{blue}{x_i}$ (respectivement $\color{red}{y_i}$) désigne la note obtenue par le $i^{\text{ème}}$ étudiant de l'échantillon de $\color{blue}{U1}$ (respectivement $\color{red}{U2}$).
+
+  Peut-on dire que les variances des notes de statistiques dans les deux UER sont significativement différentes ? (on prendra un risque de $5\%$).
+
+## Application numérique
+
+
+```{r}
+#| echo: true
+n1<-25
+n2<-10
+xbar<-310/25
+ybar<-129/10
+
+var1<-1/(n1-1)*(3916-25*xbar^2)
+print(var1)
+var2<-1/(n2-1)*(1709.1-10*ybar^2)
+print(var2)
+```
+
+```{r}
+#| echo: true
+tn1n2<- var1/var2
+print(tn1n2)
+```
+
+```{r}
+#| echo: true
+#quantiles à 5%
+d005<-qf(0.975,n1-1,n2-1)
+print(d005)
+c005<-qf(0.025,n1-1,n2-1)
+print(c005)
+```
+
+
+
+```{r}
+#|fig-align: center
+library(latex2exp)
+library(ggplot2)
+x0 <- seq(from = 0, to = 5, by = 0.05)
+norm_dat <- data.frame(x = x0, pdf = df(x0,n1-1,n2-1))
+ggplot(norm_dat) +
+  geom_line(aes(x = x0, y =pdf))+
+    stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c( qf(0.025,n1-1,n2-1),qf(0.975,n1-1,n2-1)), fill = 'blue',alpha=0.2)+
+  stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c(0,qf(0.025,n1-1,n2-1)), fill = 'red',alpha=0.2)+
+  stat_function(fun = df,args=list(df1 = n1-1 , df2 = n2-1), geom = 'area', xlim = c(qf(0.975,n1-1,n2-1),5), fill = 'red',alpha=0.2)+
+  annotate("text",
+           1, y=0.2,
+           label= "1-~alpha",
+           parse=TRUE,col="blue",
+           cex=5) +
+  annotate("text",
+           0, y=0.1,
+           label= "frac(alpha,2)",
+           parse=TRUE,
+           col="red",cex=5) +
+annotate("text",
+         4, y=0.1,
+         label= "frac(alpha,2)",
+         parse=TRUE,col="red",cex=5) +
+  annotate("curve",x = 0, y = 0.03, xend = 0.2, yend = 0.1/8,
+    arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
+    color = "red",
+    size = 0.4,
+    curvature = 0.3
+  ) +
+  annotate("curve",x = 3.9, y = 0.06, xend = 3.8, yend = 0.1/8,
+    arrow = arrow(length = unit(0.2, "cm"), type = "closed"),
+    color = "red",
+    size = 0.4,
+    curvature = 0.3
+  ) +
+    labs(x=TeX("$T_{n_1,n_2}$"),y="densité")+
+   annotate("segment",x = qf(0.025,n1-1,n2-1), y = 0, yend =df(qf(0.025,n1-1,n2-1),n1-1,n2-1),col="red")+
+   annotate("segment",x = qf(0.975,n1-1,n2-1), y = 0, yend =df(qf(0.975,n1-1,n2-1),n1-1,n2-1),col="red")+
+   annotate("text", qf(0.025,n1-1,n2-1)-0.05, y=-0.03, label= "f[frac(alpha,2)]",parse=TRUE,col="red",cex=5)+
+   annotate("text", qf(0.975,n1-1,n2-1), y=-0.03, label= "f[1-frac(alpha,2)]",parse=TRUE,col="red",cex=5) + 
+   ggtitle(TeX("Test bilatéral de Fisher")) + 
+  annotate("segment",x =tn1n2, y = 0, yend =df(tn1n2,n1-1,n2-1),col="darkgreen")+
+   annotate("text", tn1n2+0.3, y=-0.03, label= "t[n[1]] [n[2]]", parse=TRUE,col="darkgreen",cex=5)
+```
+
+
+## Application avec R sur l'exemple 5 : `var.test`
+
+Test de comparaison des variances concentration sanguine de lipocaline 2 (LCN2). 
+
+```{r}
+#| echo: true
+
+x=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,
+    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains
+y=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,
+    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD
+
+print(var(x))
+print(var(y))
+```
+
+
+
+```{r}
+#| echo: true
+
+var.test(x,y)
+```
+
+## Cas non-gaussien
+
+:::{.callout-caution title="Remarques"}
+
+- Le test de Fisher n’est valide que si les variables aléatoires X et Y sont gaussiennes. Il n’y a pas de résultat asymptotique pour le test de Fisher !
+
+- En pratique ce test est rarement utilisé à cause des trop fortes hypothèses nécessaires sur la loi des échantillons.
+
+- Il existe d’autres tests plus robustes à la non normalité des échantillons : les tests de Bartlett et de Levene.
+
+- Le test de Bartlett est un peu moins sensible à la non-normalité des échantillons que le test de Fisher.
+
+- Le test de Levene est peut être en pratique car il est asymptotiquement valide même si les échantillons sont non gaussiens, en revanche les hypothèses testées ne sont pas la comparaison des variances
+:::
+
+## Cas non-gaussien : 2. Hypothèses et 3. Statistique de test.
+
+:::{.callout-note title="2 - Hypothèses"}
+$$
+H_0 : \color{blue}{\sigma^2_1} = \color{red}{\sigma^2_1} 
+\quad \text{contre} \quad 
+H_1 : \color{blue}{\sigma^2_1} \neq \color{red}{\sigma^2_1}
+$$
+:::
+
+:::{.callout-tip title="3 - Statistique de test"}
+
+- On note $\color{blue}{A_i = (X_i - \bar{X}_{n_1})^2}$ et $\color{red}{B_i = (Y_i - \bar{Y}_{n_2})^2}$.
+
+- $\color{blue}{\bar{A}_{n_1} = \frac{1}{n_1}\sum_{i=1}^{n_1} A_i = \frac{1}{n_1} \sum_{i=1}^{n_1} (X_i - \bar{X}_{n_1})^2}$ est un estimateur de $\color{blue}{\sigma^2_1}$ ;\
+  de même, $\color{red}{\bar{B_{n_2}}}$ est un estimateur de $\color{red}{\sigma^2_1}$.
+
+- La statistique de test est :
+
+  $$
+  T_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{\bar{A}_{n_1}} - \color{red}{\bar{B}_{n_2}}}{\sqrt{\color{blue}{\frac{S_A^2}{n_1}} + \color{red}{\frac{S_B^2}{n_2}}}}\sim_{H_0}\mathcal{N}(0,1), 
+  $$
+
+  avec :
+
+  $$
+  \color{blue}{S_A^2 = \frac{1}{n_1-1} \sum_{i=1}^{n_1} (A_i - \bar{A}_{n_1})^2} 
+  \quad \text{et} \quad
+  \color{red}{S_B^2 = \frac{1}{n_2-1} \sum_{i=1}^{n_2} (B_i - \bar{B}_{n_2})^2}
+  $$
+
+:::
+
+
+
+
+## Cas non-gaussien : 4. Zone de rejet
+
+:::{.callout-caution title="Remarques"}
+C'est un test de type **Welch** : on calcule la statistique de Welch sur les variables $\color{blue}{A_i}$ et $\color{red}{B_j}$.
+:::
+
+:::{.callout-tip title="4 - Zone de rejet"}
+On a 
+$$R_\alpha = \{|T_{\color{blue}{n_1},\color{red}{n_2}}| > q_{1-\frac{\alpha}{2}} \}  $$
+
+avec $q_{1-\frac{\alpha}{2}}$ le quantile $1-\frac{\alpha}{2}$ de la loi $\mathcal{N}(0,1)$
+:::
+
+## Récapitulatif : pour un test bilatéral
+
+::: {style="font-size: 1em;"}
+\begin{array}{|c|c|c|c|}
+\hline
+ & &  \\
+\textbf{Suivant les cas} & \color{blue}{X_i},\color{red}{Y_i} \textbf{ Gaussien (test de Fisher)} & \textbf{Grand échantillon}  \\
+ & &  \\
+\hline
+H_0 : & \color{blue}{\sigma^2_1} = \color{red}{\sigma^2_2} & \color{blue}{\sigma^2_1} = \color{red}{\sigma^2_2}\\
+\hline
+H_1 : & \color{blue}{\sigma^2_1} \neq \color{red}{\sigma^2_2} & \color{blue}{\sigma^2_1} \neq \color{red}{\sigma^2_2}\\
+\hline
+ & & \color{blue}{A_i = (X_i - \bar{X}_{n_1})^2,\quad \bar{A}_{n_1} = \frac{1}{n_1}\sum_{i=1}^{n_1} A_i,\quad S_A^2 = \frac{1}{n_1-1} \sum_{i=1}^{n_1} (A_i - \bar{A}_{n_1})^2 }  \\
+
+
+\textbf{Statistique de test} & T_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{S_1^2}}{\color{red}{S_2^2}} & \color{red}{B_i = (Y_i - \bar{Y}_{n_2})^2,\quad \bar{Y}_{n_2} = \frac{1}{n_1}\sum_{i=1}^{n_1} Y_i,\quad S_B^2 = \frac{1}{n_2-1} \sum_{i=1}^{n_2} (B_i - \bar{B}_{n_2})^2 }\\
+ & & T_{\color{blue}{n_1},\color{red}{n_2}} = \frac{\color{blue}{\bar{A}_{n_1}} - \color{red}{\bar{B}_{n_2}}}{\sqrt{\color{blue}{\frac{S_A^2}{n_1}} + \color{red}{\frac{S_B^2}{n_2}}}} \\
+ \hline
+ \textbf{Loi de } T_{\color{blue}{n_1},\color{red}{n_2}} \textbf{ sous } H_0 & T_{\color{blue}{n_1},\color{red}{n_2}} \sim \mathcal{F}(\color{blue}{n_1-1},\color{red}{n_2-1}) & T_{\color{blue}{n_1},\color{red}{n_2}} \sim \mathcal{N}(0,1)\\
+\hline
+\textbf{Zone de rejet} & R_\alpha = \{t_{\color{blue}{n_1},\color{red}{n_2} \leq f(\color{blue}{n_1-1},\color{red}{n_2-1})_{\alpha/2}} \} \cup \{t_{\color{blue}{n_1},\color{red}{n_2} \geq f(\color{blue}{n_1-1},\color{red}{n_2-1})_{1-\alpha/2}} \} & \{t_{\color{blue}{n_1},\color{red}{n_2} \geq q_{1-\alpha/2}} \}\\
+\hline
+\end{array}
+:::
+
+
+![](fisher.png){width="100%"}
+
+![](plot2.png){width="60%"}
+
+
+# Étude de cas : Données Evans
+
+## Présentation des données
+
+- La base de données Evans contient les informations sur une cohorte de 609 hommes ayant été suivis sur une période de 7 ans.\
+  Le but de l'étude est d'étudier les facteurs de risque de l'apparition d'une maladie cardiaque des coronaires.
+
+- Nous nous intéresserons uniquement à comparer la distribution de l'âge (au début de l'étude) en fonction de la présence ou pas d'une maladie cardiaque des coronaires chez les patients.\
+  L'âge est-il le même chez les patients malades que chez les non malades ?\
+  En termes d'espérance ? En termes de variance ?
+
+- Soit $\color{blue}{X_1, \ldots, X_{n_1}}$ (resp. $\color{red}{Y_1, \ldots, Y_{n_2}}$) l'âge des patients non malades (resp. malades) d'espérance inconnue $\color{blue}{\mu_1}$ (resp. $\color{red}{\mu_2}$) et de variance inconnue $\color{blue}{\sigma^2_1}$ (resp. $\color{red}{\sigma^2_1}$).\
+  On suppose $\color{blue}{X_i}$ indépendant de $\color{red}{Y_j}$, pour $\color{blue}{i=1,\ldots,n_1}$, $\color{red}{i=1,\ldots,n_2}$.
+
+- $\color{blue}{n_1} = 538$ et $\color{red}{n_2} = 71$ ; on est dans le cas de grands échantillons.
+
+## Analyse descriptive
+
+
+```{r}
+#| echo: true
+#| fig-height: 12
+library(robusTest)
+data("Evans")
+head(Evans)
+```
+
+```{r}
+#| echo: true
+boxplot(Evans$AGE~Evans$CDH,
+main="Age selon la presence ou non \n
+d'une maladie cardiaque des coronaires",
+names=c("non malade","malade"))
+```
+
+```{r}
+#| echo: TRUE
+#| warning: FALSE
+library(ggplot2)
+ggplot(data = Evans,
+aes(x = AGE, fill = as.factor(CDH)))+
+geom_histogram(alpha=0.5)
+```
+
+```{r}
+#| echo: true
+x = Evans$AGE[Evans$CDH==0]
+y = Evans$AGE[Evans$CDH==1]
+print(mean(x))
+print(mean(y))
+print(sd(x))
+print(sd(y))
+```
+
+::: {style="font-size: 1em;"}
+- les distributions semblent différentes.
+
+- Les patients malades ont tendance à être plus âgés que les patients non malades.
+
+- Les échantillons ne sont pas gaussiens.
+:::
+
+
+## Test de comparaison d’espérance sous R
+
+```{r}
+#| echo: true
+
+t.test(Evans$AGE~Evans$CDH)
+```
+
+## Test de comparaison de variance sous R - test asymptotique
+
+```{r}
+#| echo: true
+library(robusTest)
+vartest(Evans$AGE~Evans$CDH)
+```
+
+Le test n’est pas significatif à 5% mais il l’est à 10%. Il est difficile de conclure ici, les données semblent malgré tout indiquer qu’il y a une faible différence de variances entre les deux groupes avec 9.88% de risques de se tromper en affirmant cela. Il faudrait éventuellement refaire une étude avec plus de données pour pouvoir conclure.
+
+## Remarques
+
+- On ne peut pas faire le test de Fisher ici car les distributions des deux échantillons ne semblent pas gaussiennes.
+
+- Le test de Fisher ou de Bartlett renvoie un résultat différent ici !
+
+```{r}
+#| echo: true
+
+var.test(Evans$AGE~Evans$CDH)
+```
+
+```{r}
+#| echo: true
+
+bartlett.test(Evans$AGE~Evans$CDH)
+```
+
+Avec le test de variance de Fisher ou de Bartlett, on aurait plutôt envie de conclure qu'il n'y a pas de différences entre les variances (au niveau 10 %) !
+
+## Conclusion
+
+::: {style="font-size: 1em;"}
+[Trois types de test pour comparer deux populations]{.upc} :
+
+- Test de comparaison de deux moyennes
+
+- Test de comparaison de deux proportions
+
+- Test de comparaison de deux variances
+
+[Faire attention à]{.upc} :
+
+- Les hypothèses sont elles bien vérifiées ?
+
+- Petit ou grand échantillon ?
+
+[Retenir la démarche usuelle]{.upc} :
+
+1.  Modélisation
+2.  Hypothèses
+3.  Statistique de test
+4.  Zone de rejet
+5.  Application
+6.  p-valeur
+:::

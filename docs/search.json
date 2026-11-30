@@ -5973,5 +5973,845 @@
       "Tests d'hypothèses",
       "Chapitre III. Test du $\\chi^2$ d'indépendance et d'homogénéité"
     ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "",
+    "text": "WarningObjectif\n\n\n\nEffectuer des tests de comparaison de deux populations différentes selon un critère quantitatif particulier à partir de deux échantillons extraits de ces deux populations.\n\n\n\n\n\n\n\n\n\nNoteExemple\n\n\n\n\nComparer le salaire moyen des femmes cadres et celui des hommes cadres.\nComparer les performances de deux machines au vu de la proportion de pièces défectueuses qu’elles produisent.\nComparer l’efficacité d’un traitement en comparant des mesures effectuées avant traitement à des mesures faites après traitement.\n\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nÉchantillons appariés et Échantillons indépendants\nPlus tard (Modèle linéaire): Généralisation à plus de 2 populations.\n\n\n\n\n\n\n\nComparaison de deux espérances sur échantillons appariés\n\n\n\n\n\n\nNoteContexte : Données appariées\n\n\n\nOn parle de données appariées lorsque les \\(2\\) échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité.\n\n\\(X_1 , ..., X_{n_1}\\)\n\\(Y_1 , ..., Y_{n_2}\\)\n\\(\\color{blue}{n_1} = \\color{red}{n_2}\\)\n\\(X_i\\) et \\(Y_i\\) ont toutes deux été mesurées sur le \\(i\\)−ième membre de l’échantillon.\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nTipTest de comparaison de moyenne\n\n\n\n\\[\\color{purple}{D_i} = \\color{blue}{X_i} - \\color{red}{Y_i} \\]\nÉchantillons appariés \\(\\implies\\) test de conformité de moyenne sur l’échantillon des différences.\n\n\nComparaison de deux espérances sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\nPopulation 1 : moyenne inconnue \\(\\color{blue}{\\mu_1}\\), variance \\(\\color{blue}{\\sigma_1^2}\\), échantillon de taille \\(\\color{blue}{n_1}\\).\nPopulation 2 : moyenne inconnue \\(\\color{red}{\\mu_2}\\), variance \\(\\color{red}{\\sigma_2^2}\\), échantillon de taille \\(\\color{red}{n_2}\\).\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nNote3 cas\n\n\n\n\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) connues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues mais égales\n\n\n\n\n\n\n\n\n\nNote2 cas\n\n\n\n\nGrand échantillon -&gt; TCL\nPetit échantillon gaussien\n\n\n\nComparaison de deux proportions sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\n\\((X_1,\\cdots,X_{n_1})\\) i.i.d. de loi \\({\\cal B}(\\color{blue}{p_1})\\)\n\\((Y_1,\\cdots,Y_{n_2})\\) i.i.d. de loi \\({\\cal B}(\\color{red}{p_2})\\).\n\n\\[H_0 : \\color{blue}{p_1} = \\color{red}{p_2} \\]\n\n\nCommandes R\n\n#Comparaison de moyenne appariées\nt.test(x,y,paired = TRUE) \n\n#Comparaison de moyenne 2 pop. indép.\nt.test(x,y) \n\n#Comparaison de 2 proportions\nprop.test(nb,total)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#comparaison-de-2-populations",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#comparaison-de-2-populations",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "",
+    "text": "WarningObjectif\n\n\n\nEffectuer des tests de comparaison de deux populations différentes selon un critère quantitatif particulier à partir de deux échantillons extraits de ces deux populations.\n\n\n\n\n\n\n\n\n\nNoteExemple\n\n\n\n\nComparer le salaire moyen des femmes cadres et celui des hommes cadres.\nComparer les performances de deux machines au vu de la proportion de pièces défectueuses qu’elles produisent.\nComparer l’efficacité d’un traitement en comparant des mesures effectuées avant traitement à des mesures faites après traitement.\n\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nÉchantillons appariés et Échantillons indépendants\nPlus tard (Modèle linéaire): Généralisation à plus de 2 populations.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#ce-quil-faut-retenir-de-ce-cours",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#ce-quil-faut-retenir-de-ce-cours",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "",
+    "text": "Comparaison de deux espérances sur échantillons appariés\n\n\n\n\n\n\nNoteContexte : Données appariées\n\n\n\nOn parle de données appariées lorsque les \\(2\\) échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité.\n\n\\(X_1 , ..., X_{n_1}\\)\n\\(Y_1 , ..., Y_{n_2}\\)\n\\(\\color{blue}{n_1} = \\color{red}{n_2}\\)\n\\(X_i\\) et \\(Y_i\\) ont toutes deux été mesurées sur le \\(i\\)−ième membre de l’échantillon.\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nTipTest de comparaison de moyenne\n\n\n\n\\[\\color{purple}{D_i} = \\color{blue}{X_i} - \\color{red}{Y_i} \\]\nÉchantillons appariés \\(\\implies\\) test de conformité de moyenne sur l’échantillon des différences.\n\n\nComparaison de deux espérances sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\nPopulation 1 : moyenne inconnue \\(\\color{blue}{\\mu_1}\\), variance \\(\\color{blue}{\\sigma_1^2}\\), échantillon de taille \\(\\color{blue}{n_1}\\).\nPopulation 2 : moyenne inconnue \\(\\color{red}{\\mu_2}\\), variance \\(\\color{red}{\\sigma_2^2}\\), échantillon de taille \\(\\color{red}{n_2}\\).\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nNote3 cas\n\n\n\n\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) connues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues mais égales\n\n\n\n\n\n\n\n\n\nNote2 cas\n\n\n\n\nGrand échantillon -&gt; TCL\nPetit échantillon gaussien\n\n\n\nComparaison de deux proportions sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\n\\((X_1,\\cdots,X_{n_1})\\) i.i.d. de loi \\({\\cal B}(\\color{blue}{p_1})\\)\n\\((Y_1,\\cdots,Y_{n_2})\\) i.i.d. de loi \\({\\cal B}(\\color{red}{p_2})\\).\n\n\\[H_0 : \\color{blue}{p_1} = \\color{red}{p_2} \\]\n\n\nCommandes R\n\n#Comparaison de moyenne appariées\nt.test(x,y,paired = TRUE) \n\n#Comparaison de moyenne 2 pop. indép.\nt.test(x,y) \n\n#Comparaison de 2 proportions\nprop.test(nb,total)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#définition",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#définition",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "2.1 Définition",
+    "text": "2.1 Définition\n\n\n\n\n\n\nNoteDéfinition : données appariées\n\n\n\nOn parle de données appariées lorsque les \\(2\\) échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité, généralement avec écart temporel et/ou après l’occurence d’un événement.\nOn dispose de \\(2\\) séries de données, de même taille:\n\n\\(X_1 , ..., X_{n_1}\\)\n\\(Y_1 , ..., Y_{n_2}\\)\n\\(\\color{blue}{n_1} = \\color{red}{n_2}\\)\n\\(X_i\\) et \\(Y_i\\) ont toutes deux été mesurées sur le \\(i\\)−ième membre de l’échantillon.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "2.2 Exemple 1",
+    "text": "2.2 Exemple 1\n\nBah E, Adhikari S. Evaluating the impact of structured training programs for village health workers on healthcare delivery in resource-limited settings: Evidence from The Gambia. PLOS Glob Public Health. 2025 Aug 22;5(8):e0005079. doi: 10.1371/journal.pgph.0005079. PMID: 40845065; PMCID: PMC12373236.\nOn cherche à évaluer si un programme de formation destiné aux agentes et agents de santé en Gambie permet d’améliorer leurs connaissances en médecine. Pour mesurer cette amélioration, on a réalisé un contrôle de connaissance avant et après la formation auprès des mêmes participants. On considère donc ici deux échantillons appariés. On obtient les résultats suivants :\n\n\n\n\\[ \\begin{array}{|l|cccccccccccccccccccc|}\n\\hline agent.e & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\\\ \\hline \\color{blue}{x \\text{ (avant)}}\n& 92&22&22&78&22&73&16&76&78&62&8&19&78&76&68&22&22&22&50&98\\\\ \\color{red}{y \\text{ (après)}}&\n96&76&78&95&75&91&75&92&94&77&57&74&97&91&96&71&74&68&79&100\\\\ \\hline agent.e &\n21&22&23&24&25&26&27&28&29&30&31&32&33&34&35&36&37&38&39&40\\\\ \\hline\n\\color{blue}{x \\text{ (avant)}}&62&90&50&71&71&47&92&35&67&94&83&81&95&75&95&42&65&59&62&66\\\\ \\color{red}{y \\text{ (après)}}&\n81&100&66&74&100&100&100&76&100&100&93&93&100&100&100&71&88&91&76&94\\\\ \\hline\n\\end{array}\\]\n\n\n\n\n\n\n\n\n\n\nNoteNotations\n\n\n\n\n\\(\\color{blue}{\\mu_1}\\) le score moyen avant la formation \\(\\quad\\bullet \\,\\, \\color{red}{\\mu_2}\\) le score moyen après la formation.\n\n\n\n\n\n\n\n\n\n\n\nWarningObjectif\n\n\n\nLes scores avant et après la formation sont-ils significativement différents ?\n\n\\(H_0: \\color{blue}{\\mu_{1}}=\\color{red}{\\mu_{2}}\\) contre \\(\\quad\\bullet \\,\\, H_1: \\color{blue}{\\mu_{1}}\\neq\\color{red}{\\mu_{2}}\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-sur-échantillons-appariés",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-sur-échantillons-appariés",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "2.3 Test sur échantillons appariés",
+    "text": "2.3 Test sur échantillons appariés\n\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\\(X_1,\\dots,X_n\\) i.i.d. avec \\(\\color{blue}{\\mathbb{E}[X]=\\mu_1}\\) et \\(\\color{blue}{\\mathbb{V}[X] = \\sigma_1^2}\\)\n\\(Y_1,\\dots,Y_n\\,\\,\\) i.i.d. avec \\(\\color{red}{\\mathbb{E}[Y]=\\mu_2}\\) et \\(\\color{red}{\\mathbb{V}[Y] = \\sigma_2^2}\\)\n\n\n\nIci, on ne peut pas supposer que les \\(X_i\\) sont indépendantes des \\(Y_i\\), car il s’agit du même sujet \\(i\\).\n\n\n\n\nOn va s’interesser aux différences :\n\n\\[\\color{purple}{D_i} = \\color{blue}{X_i} - \\color{red}{Y_i} \\]\n\n\n\nLes v.a. \\(\\color{purple}{D_1,\\dots,D_n}\\) sont i.i.d. et sont telles que \\(\\color{purple}{\\mathbb{E}[D_i]} = \\color{purple}{\\mu_{D}} = \\color{blue}{\\mu_{1}} - \\color{red}{\\mu_2}\\)\n\n\n\n\n\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\nOn va tester \\(H_0 : \\color{purple}{\\mu_D} = 0\\)\n\ncontre \\(H_1 : \\color{purple}{\\mu_D} &lt; 0\\) (unilatéral gauche)\ncontre \\(H_1 : \\color{purple}{\\mu_D} \\neq 0\\) (bilatéral)\ncontre \\(H_1 : \\color{purple}{\\mu_D} &gt; 0\\) (unilatéral droite)\n\n\n\n\n\n\n\n\n\n\n\nTip3-4-5-6 Test de comparaison de moyenne d’échantillon apparié\n\n\n\nÉchantillons appariés \\(\\implies\\) test de conformité de moyenne sur l’échantillon des différences.\nCe test est valide quand la taille de l’échantillon est grand ou que l’on peut faire une hypothèse de normalité de l’échantillon des différences.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "2.4 Application avec R",
+    "text": "2.4 Application avec R\n\n\nknitr::opts_chunk$set(echo=FALSE)\n\n\nx = c(92,22,22,78,22,73,16,76,78,62,8,19,78,76,68,22,22,22,50,98,62,90,50,71,71,47,92,35,67,94,83,81,95,75,95,42,65,59,62,66)\ny = c(96,76,78,95,75,91,75,92,94,77,57,74,97,91,96,71,74,68,79,100,81,100,66,74,100,100,100,76,100,100,93,93,100,100,100,71,88,91,76,94)\n\n\n\nt.test(y,x,paired=T)\n\n\n    Paired t-test\n\ndata:  y and x\nt = 9.3415, df = 39, p-value = 1.699e-11\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 20.62491 32.02509\nsample estimates:\nmean difference \n         26.325 \n\n\n\n\ndiff = y-x\nt.test(diff)\n\n\n    One Sample t-test\n\ndata:  diff\nt = 9.3415, df = 39, p-value = 1.699e-11\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n 20.62491 32.02509\nsample estimates:\nmean of x \n   26.325 \n\n\n\n\nConclusion : Les scores avant et après la formation sont significativement différents.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.1 Exemple 2",
+    "text": "3.1 Exemple 2\n\nDans une étude médicale publiée en 2026, des chercheurs souhaitent étudier l’effet de l’exposition professionnelle aux poussières sur la fonction respiratoire des travailleurs et travailleuses de rizeries (lieux de transformation du riz).\n\nOn désire comparer la capacité vitale forcée (FVC), qui correspond au volume maximal d’air qu’une personne peut expirer après avoir inspiré profondément, entre deux populations : les personnes exposées aux poussières et les personnes non exposées.\nOn prélève deux échantillons indépendants, le premier de taille \\(n_1 = 50\\) issu du groupe des personnes exposées, le deuxième de taille \\(n_2 = 50\\) issu du groupe des personnes non exposées.\n\n\n\nOn mesure la capacité vitale forcée (en litres) de chaque individu et on observe les résultats suivants :\n\n\n\n\n\n\n\n\n\nCapacité vitale forcée (FVC)\nPersonnnes exposées\nGroupe témoin\n\n\n\n\nEffectif\n\\(\\color{blue}{n_1} = 50\\)\n\\(\\color{red}{n_2} = 50\\)\n\n\nMoyenne\n\\(\\color{blue}{\\bar{x}_{n_1}} = 1.96\\)\n\\(\\color{red}{\\bar{y}_{n_2}} = 3.88\\)\n\n\nÉcart-type\n\\(\\color{blue}{s_1} = 0.22\\)\n\\(\\color{red}{s_2} = 0.98\\)\n\n\n\n\n\n\nLa différence observée entre les deux moyennes empiriques est-elle statistiquement significative ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-3",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-3",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.2 Exemple 3",
+    "text": "3.2 Exemple 3\n\nOn admet que la concentration sanguine de lipocaline 2 (LCN2) d’un individu sain (Health) (respectivement souffrant de dépression majeure (MDD)) est une v.a. de loi \\(\\mathcal{N}(\\color{blue}{\\mu_1},\\color{blue}{\\sigma_1^2})\\) (respectivement \\(\\mathcal{N}(\\color{red}{\\mu_2},\\color{red}{\\sigma_2^2})\\)). Des chercheurs souhaitent comparer la concentration sanguine moyenne de LCN2 entre les deux populations. Les relevés de concentration de 13 individus sains et 13 individus souffrant de dépression majeure ont donné les résultats suivants :\n\\[\n\\begin{array}{|l|c|c|c|c|c|c|c|}\n\\hline\n\\text{Individus} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\\\n\\hline\n\\color{blue}{\\text{Health}} & 103,5422 & 105,2773 & 108,316 & 103,758 & 102,2387 & 114,3933 & 109,8353\\\\\n\\hline\n\\color{red}{\\text{MDD}} & 185,885 & 235,8258 & 333,9238 & 187,0741 & 204,0183 & 191,8793 & 179,7247\\\\\n\\hline\n\\end{array}\n\\]\n\\[\n\\begin{array}{|l|c|c|c|c|c|c|}\n\\hline\n\\text{Individus} & 8 & 9 & 10 & 11 & 12 & 13\\\\\n\\hline\n\\color{blue}{\\text{Health}} & 100,7193 & 106,7967 & 105,126 & 112,013 & 104,3121 & 101,095\\\\\n\\hline\n\\color{red}{\\text{MDD}} & 213,15 & 193,3987 & 176,686 & 128,0673 & 194,918 & 170,6087\\\\\n\\hline\n\\end{array}\n\\]\n\nLes individus sains et les individus souffrant de dépression majeure ont-ils la même concentration sanguine moyenne de LCN2 ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.3 1. Modélisation",
+    "text": "3.3 1. Modélisation\n\nOn dispose de mesures d’une même grandeur (salaire, taille, etc.) sur deux échantillons extraits indépendamment de deux populations différentes \\(\\mathcal{P}_1\\) et \\(\\mathcal{P}_2\\) :\n\nPopulation 1, \\(\\mathcal{P}_1\\) :\n\nLe caractère d’interêt est représenté par une v.a. notée \\(X\\).\n\\(\\color{blue}{\\mathbb{E}[X] = \\mu_1}\\) : moyenne inconnue du caractère sur tous les individus de la population \\(\\color{blue}{\\mathcal{P}_1}\\).\n\\(\\color{blue}{\\mathbb{V}[X] = \\sigma_1^2}\\) : la variance (la plupart du temps inconnue) sur \\(\\color{blue}{\\mathcal{P}_1}\\).\n\\((x_1,\\dots, x_n)\\) sont les réalisations d’un échantillon de v.a. \\((X_1,\\dots, X_{n_1})\\) de loi \\(X\\) et de taille \\(n_1\\) extrait de cette population.\nLes \\(X_i\\) sont i.i.d. et tels que \\(\\color{blue}{\\mathbb{E}[X_i] = \\mu_1}\\) et \\(\\color{blue}{\\mathbb{V}[X_i] = \\sigma_1^2}\\).\n\\(\\color{blue}{\\bar{X}_{n_1} = \\frac{1}{n_1}\\sum_{i=1}^{n_1}X_i}\\) et \\(\\color{blue}{S_1^2=\\frac{1}{n_1-1}\\sum_{i=1}^{n_1}(X_i- \\bar{X}_{n_1})^2}\\).\n\n\n\n\nPopulation 2, \\(\\mathcal{P}_2\\) :\n\nLe caractère d’interêt est représenté par une v.a. notée \\(Y\\).\n\\(\\color{red}{\\mathbb{E}[Y] = \\mu_2}\\) : moyenne inconnue du caractère sur tous les individus de la population \\(\\color{red}{\\mathcal{P}_2}\\).\n\\(\\color{red}{\\mathbb{V}[Y] = \\sigma_2^2}\\) : la variance (la plupart du temps inconnue) sur \\(\\color{red}{\\mathcal{P}_2}\\).\n\\((y_1,\\dots, y_{n_2})\\) sont les réalisations d’un échantillon de v.a. \\((Y_1,\\dots, Y_{n_2})\\) de taille \\(n_2\\) extrait de cette population.\nLes \\(Y_i\\) sont i.i.d. et tels que \\(\\color{red}{\\mathbb{E}[Y_i] = \\mu_2}\\) et \\(\\color{red}{\\mathbb{V}[Y_i] = \\sigma_2^2}\\).\n\\(\\color{red}{\\bar{Y}_{n_2} = \\frac{1}{n_2}\\sum_{i=1}^{n_2}Y_i}\\) et \\(\\color{red}{S_2^2=\\frac{1}{n_2-1}\\sum_{i=1}^{n_2}(Y_i- \\bar{Y}_{n_2})^2}\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.4 1. Modélisation",
+    "text": "3.4 1. Modélisation\n\n\\(\\bar{X}_{n_1}\\) est un estimateur de \\(\\color{blue}{\\mu_1}\\) ; \\(\\bar{x}_{n_1}\\) est l’estimation de \\(\\color{blue}{\\mu_1}\\).\n\\(\\bar{Y}_{n_2}\\) est un estimateur de \\(\\color{red}{\\mu_2}\\) ; \\(\\bar{y}_{n_2}\\) est l’estimation de \\(\\color{red}{\\mu_2}\\).\n\n\n\nSi la variance \\(\\sigma^2_1\\) est inconnues, ce qui sera le cas le plus courant, \\(S^2_1\\) est un estimateur de \\(\\sigma^2_1\\) ; \\(s^2_1\\) est l’estimation de \\(\\sigma^2_1\\).\nSi la variance \\(\\sigma^2_2\\) est inconnues, ce qui sera le cas le plus courant, \\(S^2_2\\) est un estimateur de \\(\\sigma^2_2\\) ; \\(s^2_2\\) est l’estimation de \\(\\sigma^2_2\\).\n\n\n\n\nLes variables \\(X_i\\) et \\(Y_i\\) sont supposées indépendantes (mesures réalisées sur des individus nécessairement différents) car les 2 échantillons sont extraits indépendamment des 2 populations.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.5 2. Hypothèses",
+    "text": "3.5 2. Hypothèses\n\n\n\n\n\n\nWarningObjectif\n\n\n\nÀ l’aide des deux échantillons on veut comparer ces deux populations. Pour un test de comparaison sur les espérances, on se demande si l’espérance de le grandeur considérée est la même dans les deux populations.\n\n\n\n\n\n\n\n\n\nNoteHypothèses\n\n\n\nOn veut donc tester, au niveau \\(\\alpha\\) fixé,\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2}\\]\n\ncontre l’alternative bilatérale \\(H_1 : \\color{blue}{\\mu_1} \\neq \\color{red}{\\mu_2}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{\\mu_1} &lt; \\color{red}{\\mu_2}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{\\mu_1} &gt; \\color{red}{\\mu_2}\\)\n\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nOn va fonder le test de \\(H_0\\) sur l’écart \\(\\color{blue}{\\bar{X}_{n_1}} - \\color{red}{\\bar{Y}_{n_2}}\\) entre les moyennes des deux échantillons.\nSous \\(H_0\\), la différence \\(\\color{blue}{\\bar{X}_{n_1}} - \\color{red}{\\bar{Y}_{n_2}}\\) devrait avoir une espérance nulle car \\(\\color{blue}{\\mathbb{E}(\\bar{X}_{n_1})}-\\color{red}{\\mathbb{E}(\\bar{Y}_{n_2})}=\\color{blue}{\\mu_1}-\\color{red}{\\mu_2}=0\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-despérances-3-cas",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-despérances-3-cas",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.6 Test de comparaison d’espérances : 3 cas",
+    "text": "3.6 Test de comparaison d’espérances : 3 cas\n\n\n\n\n\n\nNoteCas 1.\n\n\n\nLes variances \\(\\sigma_1^2\\) et \\(\\sigma_2^2\\) des 2 populations sont connues : n’arrive jamais en pratique.\n\n\n\n\n\n\n\n\n\nNoteCas 2.\n\n\n\nLes variances \\(\\sigma_1^2\\) et \\(\\sigma_2^2\\) sont inconnues, ce qui est le cas le plus courant. Dans ce cas on remplace \\(\\sigma_1^2\\) et \\(\\sigma_2^2\\) par leurs estimateurs consistants et sans biais \\(S_1^2\\) et \\(S_2^2\\).\n\n\n\n\n\n\n\n\n\n\nNoteCas 3.\n\n\n\nLes variances \\(\\sigma_1^2\\) et \\(\\sigma_2^2\\) sont inconnues, mais on suppose qu’elle sont égales : \\(\\color{blue}{\\sigma^2_1}=\\color{red}{\\sigma^2_2}=\\color{purple}{\\sigma^2}\\) où \\(\\color{purple}{\\sigma^2}\\) représente la valeur commune inconnue. Dans ce cas, on remplace \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) par un estimateur consistant \\(\\color{purple}{S^2}\\) de la variance commune \\(\\color{purple}{\\sigma^2}\\). On choisit \\(\\color{purple}{S^2}\\), la moyenne pondérée par les effectifs \\(\\color{blue}{(n_1-1)}\\) et \\(\\color{red}{(n_2-1)}\\) des deux variances d’échantillons \\(\\color{blue}{S_1^2}\\) et \\(\\color{red}{S_2^2}\\) : \\[\\color{purple}{S^2}=\\displaystyle\\frac{\\color{blue}{(n_1-1)S_1^2}+\\color{red}{(n_2-1)S_2^2}}{\\color{blue}{n_1}+\\color{red}{n_2}-\\color{purple}{2}}=\n    \\displaystyle\\frac{1}{\\color{blue}{n_1}+\\color{red}{n_2}-\\color{purple}{2}}\\left(\\color{blue}{\\sum_{i=1}^{n_1}(X_i-\\bar{X}_{n_1})^2}+\n    \\color{red}{\\sum_{i=1}^{n_2}(Y_i-\\bar{Y}_{n_2})^2}\\right).\\] qui est un estimateur sans biais et consistant de \\(\\color{purple}{\\sigma^2}\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.7 3. Statistique de test",
+    "text": "3.7 3. Statistique de test\n\n\n\n\n\n\n\nTipCas 1.\n\n\n\nSi \\(\\color{blue}{\\sigma_1^2}\\) et \\(\\color{red}{\\sigma_2^2}\\) sont connues,\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\\color{red}{\n\\frac{\\sigma_2^2}{n_2}}}}\\]\n\n\n\n\n\n\n\n\n\nTipCas 2.\n\n\n\nSi \\(\\color{blue}{\\sigma_1^2}\\) et \\(\\color{red}{\\sigma_2^2}\\) sont inconnues, on estime \\(\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\\color{red}{\\frac{\\sigma_2^2}{n_2}}\\) par \\(\\color{blue}{\\frac{S_1^2}{n_1}}+\\color{red}{\\frac{S_2^2}{n_2}}\\) et\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_1^2}{n_1}}+\\color{red}{\n\\frac{S_2^2}{n_2}}}}\\]\n\n\n\n\n\n\n\n\n\n\nTipCas 3.\n\n\n\nSi \\(\\color{blue}{\\sigma_1^2}\\) et \\(\\color{red}{\\sigma_2^2}\\) sont inconnues mais égales, on estime \\(\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\\color{red}{\\frac{\\sigma_2^2}{n_2}} =  \\color{purple}{\\sigma^2}\\left(\\frac{1}{\\color{blue}{n_1}}+ \\frac{1}{\\color{red}{n_2}}\\right)\\) par \\(\\color{purple}{S^2}\\left(\\frac{1}{\\color{blue}{n_1}}+ \\frac{1}{\\color{red}{n_2}}\\right)\\) et\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{purple}{S^2}\\left(\\color{blue}{\\frac{1}{n_1}}+\\color{red}{\\frac{1}{n_2}}\\right)}}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.8 3. Loi de la statistique de test sous \\(H_0\\)",
+    "text": "3.8 3. Loi de la statistique de test sous \\(H_0\\)\n\n\n\n\n\n\nNote2 cas à distinguer\n\n\n\n\nCas des grands échantillons de loi quelconque -&gt; TCL\nCas des petits échantillons gaussiens.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#grands-échantillons-de-loi-quelconque",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#grands-échantillons-de-loi-quelconque",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.9 Grands échantillons de loi quelconque",
+    "text": "3.9 Grands échantillons de loi quelconque\nSi \\(\\color{blue}{n_1}\\) et \\(\\color{red}{n_2}\\) sont grands (\\(\\color{blue}{n_1}\\geq 30\\) et \\(\\color{red}{n_2}\\geq 30\\)), on utilise le TCL pour approximer\n\\[\\color{blue}{\\bar{X}_{n_1}}\\approx \\mathcal{N}\\left(\\color{blue}{\\mu_1},\\color{blue}{\\frac{\\sigma^2_1}{n_1}}\\right) \\quad\\text{ et }\\quad \\color{red}{\\bar{Y}_{n_2}}\\approx \\mathcal{N}\\left(\\color{red}{\\mu_2},\\color{red}{\\frac{\\sigma^2_2}{n_2}}\\right)\\]\n\n\nComme les deux échantillons sont indépendants, \\(\\color{blue}{\\bar{X}_{n_1}}\\) et \\(\\color{red}{\\bar{Y}_{n_2}}\\) sont indépendants et, approximativement sous \\(H_0\\), on a\n\n\\[\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}\\approx \\mathcal{N}\\left(0,\\color{blue}{\\frac{\\sigma^2_1}{n_1}}+\\color{red}{ \\frac{\\sigma^2_2}{n_2}}\\right)\\]\n\n\n\n\n\n\n\n\nTipCas 1. Loi de \\(T_n\\) lorsque les variances sont connues\n\n\n\nSous \\(H_0\\), on a\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\n\\color{red}{\\frac{\\sigma_2^2}{n_2}}}} \\approx\\mathcal{N}(0,1) \\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#grands-échantillons-de-loi-quelconque-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#grands-échantillons-de-loi-quelconque-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.10 Grands échantillons de loi quelconque",
+    "text": "3.10 Grands échantillons de loi quelconque\n\n\n\n\n\n\nTipCas 2. Loi de \\(T_n\\) lorsque les variances sont inconnues\n\n\n\n\nSi \\(\\color{blue}{\\sigma_1^2}\\) et \\(\\color{red}{\\sigma_2^2}\\) sont inconnues, on les remplaces par \\(\\color{blue}{S_1^2}\\) et \\(\\color{red}{S_2^2}\\) qui sont consistants et le TCL est encore valide. Sous \\(H_0\\) :\n\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_1^2}{n_1}}+\n\\color{red}{\\frac{S_2^2}{n_2}}}} \\approx\\mathcal{N}(0,1) \\]\n\n\n\n\n\n\n\n\n\nTipCas 3. Loi de \\(T_n\\) lorsque les variances sont inconnues mais égales\n\n\n\n\nSi \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) sont inconnues et égales, le TCL est encore valide. Sous \\(H_0\\) :\n\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{purple}{S^2}\\left(\\color{blue}{\\frac{1}{n_1}}+\\color{red}{\\frac{1}{n_2}}\\right)}} \\approx\\mathcal{N}(0,1) \\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#échantillon-gaussiens",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#échantillon-gaussiens",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.11 Échantillon gaussiens",
+    "text": "3.11 Échantillon gaussiens\n\n\n\n\n\n\n\nTipCas 1. Loi de \\(T_n\\) lorsque les variances sont connues\n\n\n\nSous \\(H_0\\), on a \\(T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\n\\color{red}{\\frac{\\sigma_2^2}{n_2}}}} \\sim \\mathcal{N}(0,1)\\) (pareil que précédemment)\n\n\n\n\n\n\n\n\n\nTipCas 2. Loi de \\(T_n\\) lorsque les variances sont inconnues\n\n\n\n\nSous \\(H_0\\), \\(T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_1^2}{n_1}}+\\color{red}{\\frac{S_2^2}{n_2}}}}\\sim \\mathcal{T}(\\color{purple}{\\nu})\\) avec \\(\\color{purple}{\\nu}\\) l’entier naturel le plus proche du quotient :\n\n\\[\\left(\\color{blue}{\\frac{s_1^2}{n_1}} +\\color{red}{ \\frac{s_2^2}{n_2}}\\right)^2\\big/\\left[\\color{blue}{\\frac{\\left(\\frac{s_1^2}{n_1}\\right)^2}{n_1-1}}+\\color{red}{\\frac{\\left(\\frac{s_2^2}{n_2}\\right)^2}{n_2-1}}\\right]. \\]\n\n\n\n\n\n\n\n\n\n\nTipCas 3. Loi de \\(T_n\\) lorsque les variances sont inconnues mais égales\n\n\n\nSi les variances \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) sont inconnues mais égales, on montre dans le cas gaussien à variances égales, sous \\(H_0\\),\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{purple}{S^2}\\left(\\color{blue}{\\frac{1}{n_1}}+\\color{red}{\\frac{1}{n_2}}\\right)}}  \\sim\\mathcal{T}(\\color{blue}{n_1}+\\color{red}{n_2}-\\color{purple}{2})\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#résumé-comparaison-de-2-espérances",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#résumé-comparaison-de-2-espérances",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.12 Résumé : comparaison de 2 espérances",
+    "text": "3.12 Résumé : comparaison de 2 espérances\n\n\\[\\begin{array}{|c|c|c c|}\n\\hline\n& &\\quad\\quad\\quad\\quad\\quad\\quad   \\text{        Loi de } T_{\\color{blue}{n_1},\\color{red}{n_2}}\\text{ sous } H_0  \\\\\n&  \\text{Statistique de test}& \\text{Cas gaussien} & \\text{Cas non gaussien} \\\\\n& & n_1, n_2 \\text{ petits} & n_1, n_2 \\text{ grands, TCL} \\\\\n\\hline\n& & &   \\\\\n\\text{Cas } \\color{blue}{\\sigma^2_1}, \\color{red}{\\sigma^2_1} \\text{ connues}  & T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\displaystyle\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{\\sigma_1^2}{n_1}}+\n\\color{red}{\\frac{\\sigma_2^2}{n_2}}}} & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\sim_{H_0} \\mathcal{N}(0,1) & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\underset{ n\\to \\infty, H_0}{\\overset{\\mathcal{L}}\n{\\longrightarrow}} {\\cal N}(0,1)   \\\\\n& & &  \\\\\n\\hline\n\\text{Cas }\\color{blue}{\\sigma^2_1}, \\color{red}{\\sigma^2_1} \\text{ inconnues}& T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\displaystyle\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_1^2}{n_1}}+\n\\color{red}{\\frac{S_2^2}{n_2}}}} & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\sim_{H_0} \\mathcal{T}(\\color{purple}{\\nu})&T_{\\color{blue}{n_1},\\color{red}{n_2}} \\underset{n\\to \\infty, H_0}{\\overset{\\mathcal{L}}\n{\\longrightarrow}} {\\cal N}(0,1) \\\\\n& & \\text{Test de Welch} &  \\\\\n\\hline\n\\text{Cas } \\color{blue}{\\sigma^2_1}, \\color{red}{\\sigma^2_1} \\text{ inconnues}& T_{\\color{blue}{n_1},\\color{red}{n_2}}=\\displaystyle\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{purple}{S^2}\\left(\\color{blue}{\\frac{1}{n_1}}+\n\\color{red}{\\frac{1}{n_2}}\\right)}} & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\sim_{H_0} \\mathcal{T}(\\color{blue}{n_1}+\\color{red}{n_2}-2) & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\underset{n\\to \\infty, H_0}{\\overset{\\mathcal{L}}\n{\\longrightarrow}} {\\cal N}(0,1)  \\\\\n\\text{mais égales}& & \\text{Test de Student} &  \\\\\n\\hline\n\\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.13 4. Zone de rejet",
+    "text": "3.13 4. Zone de rejet\n\n\\[\\begin{array}{|c|c|c|c|}\n\\hline\n& & & \\\\\n\\textbf{Suivant les cas} & \\textbf{Test unilatéral à gauche} & \\textbf{Test bilatéral} & \\textbf{Test unilatéral à droite} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\nH_1 & \\color{blue}{\\mu_1} &lt; \\color{red}{\\mu_2} & \\color{blue}{\\mu_1} \\neq \\color{red}{\\mu_2} & \\color{blue}{\\mu_1} &gt; \\color{red}{\\mu_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n\\text{Région de rejet} & R_{\\alpha} = \\{T_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; q_{\\alpha}\\} & R_{\\alpha} = \\{| T_{\\color{blue}{n_1},\\color{red}{n_2}} | &gt; q_{1 -\\frac{\\alpha}{2}}\\} & R_{\\alpha} = \\{T_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; q_{1-\\alpha}\\} \\\\\n\\mathbb{P}_{H_0}(\\text{rejeter } H_0) = \\alpha & & & \\\\\n\\hline\n\\end{array}\\]\n\n\n\n\n\n\n\n\nWarningAttention\n\n\n\nIci \\(q\\) désigne selon les cas:\n\nQuantile de \\(\\mathcal{N}(0,1)\\) : Grands échantillons ou petits échantillon gaussien avec \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) connues.\nQuantile de \\(\\mathcal{T}(\\color{purple}{\\nu})\\) : petits échantillon gaussien avec \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) inconnues .\nQuantile de \\(\\mathcal{T}(\\color{blue}{n_1}+\\color{red}{n_2}-2)\\) : petits échantillon gaussien avec \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_2}\\) inconnues mais égales.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#a.n.-conclusion-et-6.-pvaleur",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#a.n.-conclusion-et-6.-pvaleur",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.14 5. A.N. + Conclusion et 6. \\(p\\)−valeur",
+    "text": "3.14 5. A.N. + Conclusion et 6. \\(p\\)−valeur\n\n\\[\\begin{array}{|c|c|c|c|}\n\\hline\n& & & \\\\\n\\textbf{Suivant les cas} & \\textbf{Test unilatéral à gauche} & \\textbf{Test bilatéral} & \\textbf{Test unilatéral à droite} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\nH_1 & \\color{blue}{\\mu_1} &lt; \\color{red}{\\mu_2} & \\color{blue}{\\mu_1} \\neq \\color{red}{\\mu_2} & \\color{blue}{\\mu_1} &gt; \\color{red}{\\mu_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n& \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; q_{\\alpha}, & \\text{si } | t_{\\color{blue}{n_1},\\color{red}{n_2}}| &gt; q_{1 - \\frac{\\alpha}{2}}, & \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; q_{1-\\alpha}, \\\\\n\\text{Conclusion pour} & \\text{on rejette } H_0,\\ \\color{blue}{\\mu_1} \\text{ est} & \\text{on rejette } H_0,\\ \\color{blue}{\\mu_1} \\text{ est} & \\text{on rejette } H_0,\\ \\color{blue}{\\mu_1} \\text{ est} \\\\\n\\text{un test de niveau } \\alpha & \\text{significativement plus petit que } \\color{red}{\\mu_2} & \\text{significativement différent de } \\color{red}{\\mu_2} & \\text{significativement plus grand que } \\color{red}{\\mu_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n& \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} \\ge q_{\\alpha}, & \\text{si } | t_{\\color{blue}{n_1},\\color{red}{n_2}}| \\le q_{1-\\frac{\\alpha}{2}}, & \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} \\le q_{1-\\alpha}, \\\\\n\\text{Conclusion pour} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{\\mu_1} \\text{ n'est pas} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{\\mu_1} \\text{ n'est pas} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{\\mu_1} \\text{ n'est pas} \\\\\n\\text{un test de niveau } \\alpha & \\text{significativement plus petit que } \\color{red}{\\mu_2} & \\text{significativement différent de } \\color{red}{\\mu_2} & \\text{significativement plus grand que } \\color{red}{\\mu_2} \\\\\n& & & \\\\\n\\hline\n\\text{p-valeur} & & & \\\\\n\\text{calculée avec la loi} & \\text{p-valeur } = \\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) & \\text{p-valeur } = \\mathbb{P}_{H_0}(| T_{\\color{blue}{n_1},\\color{red}{n_2}}| &gt; | t_{\\color{blue}{n_1},\\color{red}{n_2}}|) & \\text{p-valeur } = \\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) \\\\\n\\text{de } T_{\\color{blue}{n_1},\\color{red}{n_2}} \\text{ sous } H_0, & & 2\\bigl(1-\\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} \\le | t_{\\color{blue}{n_1},\\color{red}{n_2}}|)\\bigr) & =1-\\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) \\\\\n\\text{selon les cas } \\mathcal{N}(0,1), & & & \\\\\n\\mathcal{T}(\\color{blue}{n_1}+\\color{red}{n_2}-2),\\mathcal{T}(\\color{purple}{\\nu}) & & & \\\\\n\\hline\n\\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#retour-aux-exemples-exemple-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#retour-aux-exemples-exemple-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.15 Retour aux exemples, Exemple 2",
+    "text": "3.15 Retour aux exemples, Exemple 2\n\nDans une étude médicale publiée en 2026, des chercheurs souhaitent étudier l’effet de l’exposition professionnelle aux poussières sur la fonction respiratoire des travailleurs et travailleuses de rizeries (lieux de transformation du riz).\n\nOn désire comparer la capacité vitale forcée (FVC), qui correspond au volume maximal d’air qu’une personne peut expirer après avoir inspiré profondément, entre deux populations : les personnes exposées aux poussières et les personnes non exposées.\nOn prélève deux échantillons indépendants, le premier de taille \\(n_1 = 50\\) issu du groupe des personnes exposées, le deuxième de taille \\(n_2 = 50\\) issu du groupe des personnes non exposées.\n\n\n\nOn mesure la capacité vitale forcée (en litres) de chaque individu et on observe les résultats suivants :\n\n\n\n\n\n\n\n\n\nCapacité vitale forcée (FVC)\nPersonnes exposées\nGroupe témoin\n\n\n\n\nEffectif\n\\(\\color{blue}{n_1} = 50\\)\n\\(\\color{red}{n_2} = 50\\)\n\n\nMoyenne\n\\(\\color{blue}{\\bar{x}_{n_1}} = 1.96\\)\n\\(\\color{red}{\\bar{y}_{n_2}} = 3.88\\)\n\n\nÉcart-type\n\\(\\color{blue}{s_1} = 0.22\\)\n\\(\\color{red}{s_2} = 0.98\\)\n\n\n\n\n\n\nLa différence observée entre les deux moyennes empiriques est-elle statistiquement significative ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.16 Application avec R",
+    "text": "3.16 Application avec R\n\nxbar=1.96   #Moyenne Personnes exposées\nybar=3.88   #Moyenne Groupe témoin\n\nvarx=0.22**2 #Variance Personnes exposées\nvary=0.98**2 #Variance Groupe témoin\n\nn1=50    #Effectif Personnes exposées\nn2=50    #Effectif Groupe témoin\n\n\nCalcul de la statistique de test dans le cas grand échantillon :\n\ntn1n2=(xbar-ybar)/sqrt(varx/n1+vary/n2)\ntn1n2\n\n[1] -13.51711\n\n\n\n\nSeuil a 5% :\n\nc5=qnorm(0.975)\nc5\n\n[1] 1.959964\n\n\n\n\nCalcul de la \\(p\\)-valeur\n\npvaleur=2*(1-pnorm(abs(tn1n2),0,1))\npvaleur\n\n[1] 0",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-3-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-3-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.17 Exemple 3",
+    "text": "3.17 Exemple 3\n\nOn admet que la concentration sanguine de lipocaline 2 (LCN2) d’un individu sain (Health) (respectivement souffrant de dépression majeure (MDD)) est une v.a. de loi \\(\\mathcal{N}(\\color{blue}{\\mu_1},\\color{blue}{\\sigma_1^2})\\) (respectivement \\(\\mathcal{N}(\\color{red}{\\mu_2},\\color{red}{\\sigma_2^2})\\)). Des chercheurs souhaitent comparer la concentration sanguine moyenne de LCN2 entre les deux populations. Les relevés de concentration de 13 individus sains et 13 individus souffrant de dépression majeure ont donné les résultats suivants :\n\\[\n\\begin{array}{|l|c|c|c|c|c|c|c|}\n\\hline\n\\text{Individus} & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\\\n\\hline\n\\color{blue}{\\text{Health}} & 103,5422 & 105,2773 & 108,316 & 103,758 & 102,2387 & 114,3933 & 109,8353\\\\\n\\hline\n\\color{red}{\\text{MDD}} & 185,885 & 235,8258 & 333,9238 & 187,0741 & 204,0183 & 191,8793 & 179,7247\\\\\n\\hline\n\\end{array}\n\\]\n\\[\n\\begin{array}{|l|c|c|c|c|c|c|}\n\\hline\n\\text{Individus} & 8 & 9 & 10 & 11 & 12 & 13\\\\\n\\hline\n\\color{blue}{\\text{Health}} & 100,7193 & 106,7967 & 105,126 & 112,013 & 104,3121 & 101,095\\\\\n\\hline\n\\color{red}{\\text{MDD}} & 213,15 & 193,3987 & 176,686 & 128,0673 & 194,918 & 170,6087\\\\\n\\hline\n\\end{array}\n\\]\n\nLes individus sains et les individus souffrant de dépression majeure ont-ils la même concentration sanguine moyenne de LCN2 ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-numérique",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-numérique",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.18 Application numérique",
+    "text": "3.18 Application numérique\n\n#Sains\nx=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,\n    100.7193,106.7967,105.126,112.013,104.3121,101.095)\n#MDD\ny=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,\n    213.15,193.3987,176.686,128.0673,194.918,170.6087)\n\nboxplot(x,y,\nnames = c(\"Sains\",\"MDD\"))\n\n\n\n\n\n\n\nmean(x)\n\n[1] 105.9556\n\nmean(y)\n\n[1] 199.6277\n\n\n\nPour simplifier les calculs, on va supposer que les variances sont les mêmes pour les 2 populations.\nCalcul de la variance commune :\n\ns2&lt;-(12*var(x)+12*var(y))/24\ns2\n\n[1] 1129.557\n\n\n\n\nStatistique de test :\n\ntn&lt;-(mean(x)-mean(y))/sqrt(s2*(1/13+1/13))\ntn\n\n[1] -7.105794\n\n\n\n\n\\(p\\)-valeur :\n\npvaleur&lt;-2*(1-pt(abs(tn),24))\npvaleur\n\n[1] 2.406143e-07",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.19 Application avec R",
+    "text": "3.19 Application avec R\nExemple 3\nSi on suppose l’égalité des variances :\n\nx=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,\n    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains\ny=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,\n    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD\nt.test(x,y, var.equal = T)\n\n\n    Two Sample t-test\n\ndata:  x and y\nt = -7.1058, df = 24, p-value = 2.406e-07\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -120.87938  -66.46474\nsample estimates:\nmean of x mean of y \n 105.9556  199.6277",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-3",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-3",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.20 Application avec R",
+    "text": "3.20 Application avec R\nExemple 3\nSi on ne suppose pas l’égalité des variances :\n\nx=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,\n    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains\ny=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,\n    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD\nt.test(x,y, var.equal = F)\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -7.1058, df = 12.186, p-value = 1.138e-05\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -122.34567  -64.99845\nsample estimates:\nmean of x mean of y \n 105.9556  199.6277 \n\n\nConclusion : Au risque 5%, le test est significatif.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-4",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-4",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.21 Application avec R",
+    "text": "3.21 Application avec R\nCas de grands échantillons, TCL : avec la fonction t.test aussi !\nOn utilise alors la fonction t.test pour approcher cette p-valeur par la \\(p\\)−valeur renvoyée par le test de Student, tout en étant conscient que les populations ne sont pas gaussiennes, et qu’elles restent non gaussiennes.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#bon-usage-en-pratique-du-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#bon-usage-en-pratique-du-test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.22 Bon usage en pratique du test",
+    "text": "3.22 Bon usage en pratique du test\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nEn pratique on préférera utiliser la version asymptotique du test (avec TCL) si les tailles d’échantillon le permettent.\n\n\n\n\n\n\nAlternativement, on peut utiliser le test dans le cas gaussien. Pour cela, il faut que d’autres études aient montré que les deux variables \\(X\\) et \\(Y\\) sont bien gaussiennes. Ce qui est rare et souvent sujet à débat.\n\n\n\n\nLa règle \\(\\color{blue}{n_1} \\geq 30\\) et \\(\\color{red}{n_2} \\geq 30\\) pour appliquer le test asymptotique est arbitraire. En pratique, on peut vouloir imposer une règle plus stricte : par exemple pour un test univarié utiliser la règle \\(\\color{purple}{n} \\geq 50\\) et pour un test bivarié utiliser \\(\\color{blue}{n_1} \\geq 50\\) et \\(\\color{red}{n_2} \\geq 50\\). Si ces conditions ne sont pas vérifiées, on opte pour un test non paramétrique.\n\n\n\n\nEn pratique on ne sait jamais si les variances des deux groupes sont égales et donc on utilisera toujours le test à variances inégales ! On fait des tests à variances égales dans les exercices de TD, sur les petits échantillons, pour pouvoir faire les calculs car les degrés de liberté du test de Welch sont pénibles à calculer. Mais en pratique on suppose toujours les variances inégales, les logiciels n’ont pas de problèmes pour faire les calculs.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#bon-usage-en-pratique-du-test-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#bon-usage-en-pratique-du-test-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "3.23 Bon usage en pratique du test",
+    "text": "3.23 Bon usage en pratique du test\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nHistoriquement, le test de Student avec variances égales était plus utilisé que le test de Welch avec variances inégales en raison de problèmes calculatoires. C’est une mauvaise pratique qui perdure encore.\n\n\n\nIl faut éviter d’imbriquer les tests : tester d’abord l’égalité des variances pour ensuite décider si l’on fait le test de comparaison des espérances à variances égales ou non est une mauvaise pratique (problème de multi-tests) car la décision finale n’aura pas le bon risque de première espèce.\n\n\n\n\nDe la même manière, tester si les échantillons sont gaussiens (avec un test de Shapiro-Wilks par exemple) pour pouvoir appliquer le test de comparaison d’espérance dans le cas gaussien est délicat (problème de multi-tests).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-4",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemple-4",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.1 Exemple 4",
+    "text": "4.1 Exemple 4\nChen L, Hui Li, Hao Zhang, et al. Camrelizumab vs Placebo in Combination With Chemotherapy as Neoadjuvant Treatment in Patients With Early or Locally Advanced Triple-Negative Breast Cancer: The CamRelief Randomized Clinical Trial. JAMA. 2025 Feb 25;333(8):673-681. doi: 10.1001/jama.2024.23560. PMID: 39671272; PMCID: PMC11862970. https://jamanetwork.com/journals/jama/fullarticle/2828232\n\n\n\n\n\nCamrelizumab + chimio\nPlacebo + chimio\n\n\n\n\nNb de patientes avec RpC\n126\n98\n\n\nNb de patientes total\n222\n219\n\n\nProportion\n56,7%\n44,7%\n\n\n\nRpC (pCR) : réponse pathologique complète\n\n\n\nChez les patientes atteintes d’un cancer du sein triple négatif, le camrelizumab associé à la chimiothérapie augmente-t-il significativement la proportion de réponses complètes ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#objectif",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#objectif",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.2 Objectif",
+    "text": "4.2 Objectif\n\n\n\n\n\n\nWarningObjectif\n\n\n\n\nOn souhaite comparer deux proportions \\(p_1\\) et \\(p_2\\) d’individus possèdant une même propriété dans deux populations différentes.\nÀ partir de 2 échantillons, juger de la pertinence de l’hypothèse, au niveau \\(\\alpha\\) fixé, \\[H_0 : \\color{blue}{p_1} = \\color{red}{p_2} \\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.3 1. Modélisation",
+    "text": "4.3 1. Modélisation\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\nOn a deux échantillons indépendants:\n\n\\((x_1,\\cdots,x_{n_1})\\) réalisation de \\((X_1,\\cdots,X_{n_1})\\) i.i.d. de loi \\({\\cal B}(\\color{blue}{p_1})\\)\n\\((y_1,\\cdots,y_{n_2})\\) réalisation de \\((Y_1,\\cdots,Y_{n_2})\\) i.i.d. de loi \\({\\cal B}(\\color{red}{p_2})\\).\n\n\n\n\\(\\bar{X}_{n_1}=\\frac{1}{n_1}\\sum_{i=1}^{n_1}X_i\\) est la proportion aléatoire d’individus du 1er échantillon ayant la propriété recherchée.\nOn sait que \\(\\bar{X}_{n_1}\\) est un estimateur de la proportion inconnue \\(p_1\\).\n\n\n\n\n\\(\\bar{Y}_{n_2}=\\frac{1}{n_2}\\sum_{i=1}^{n_2}Y_i\\) est la proportion aléatoire d’individus du 2ème échantillon ayant la propriété recherchée.\nOn sait que \\(\\bar{Y}_{n_2}\\) est un estimateur de \\(p_2\\).\n\n\n\n\n\\(\\bar{x}_{n_1}=\\frac{1}{n_1}\\sum_{i=1}^{n_1}x_i\\) est l’estimation de \\(p_1\\)\n\\(\\bar{y}_{n_2}=\\frac{1}{n_2}\\sum_{i=1}^{n_2}y_i\\) est l’estimation de \\(p_2\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#rappels-sur-la-loi-de-bernoulli",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#rappels-sur-la-loi-de-bernoulli",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.4 Rappels sur la loi de Bernoulli",
+    "text": "4.4 Rappels sur la loi de Bernoulli\n\n\n\n\n\n\nNoteRappel\n\n\n\n\\[\\mathbb{E}(\\color{blue}{X_i})=\\color{blue}{p_1}, \\mathbb{V}(\\color{blue}{X_i})=\\color{blue}{p_1}(1-\\color{blue}{p_1}), \\quad \\mathbb{E}(\\color{red}{Y_i})=p_2, \\mathbb{V}(\\color{red}{Y_i})=\\color{red}{p_2}(1-\\color{red}{p_2})\\]\n\n\\[\\mathbb{E}(\\color{blue}{\\bar{X}_{n_1}})=\\color{blue}{p_1},\\quad \\mathbb{V}(\\color{blue}{\\bar{X}_{n_1}})=\\color{blue}{\\dfrac{p_1(1-p_1)}{n_1}}\\]\n\n\n\\[\\mathbb{E}(\\color{red}{\\bar{Y}_{n_2}})=\\color{red}{p_2},\\quad \\mathbb{V}(\\color{red}{\\bar{Y}_{n_2}})=\\color{red}{\\dfrac{p_2(1-p_2)}{n_2}}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-dans-exemple-4",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#modélisation-dans-exemple-4",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.5 Modélisation dans Exemple 4",
+    "text": "4.5 Modélisation dans Exemple 4\nLe caractère étudié est la réponse pathologie complète :\n\n\\(X\\) la v.a. qui représente l’état de santé de la personne dans le groupe Camrelizumab + chimio.\n\n\\(\\color{blue}{X} = 1\\) si la personne du groupe Camrelizumab + chimio a eu une réponse complète.\n\\(\\color{blue}{X} = 0\\) sinon\n\\(\\color{blue}{X} \\sim \\mathcal{B}(\\color{blue}{p_1})\\)\n\n\n\n\n\\(Y\\) la v.a. qui représente l’état de santé de la personne dans le groupe Placebo + chimio\n\n\\(\\color{red}{Y} = 1\\) si la personne du groupe Placebo + chimio a eu une réponse complète.\n\\(\\color{red}{Y} = 0\\) sinon\n\\(\\color{red}{Y}\\sim \\mathcal{B}(\\color{red}{p_2} )\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.6 2. Hypothèses",
+    "text": "4.6 2. Hypothèses\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\nOn veut donc tester, au niveau \\(\\alpha\\) fixé,\n\\[H_0 : \\color{blue}{p_1} = \\color{red}{p_2}\\]\n\ncontre l’alternative bilatérale \\(H_1 : \\color{blue}{p_1} \\neq \\color{red}{p_2}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{p_1} &lt; \\color{red}{p_2}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{p_1} &gt; \\color{red}{p_2}\\)\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nOn va fonder le test de \\(H_0\\) sur l’écart \\(\\color{blue}{\\bar{X}_{n_1}} - \\color{red}{\\bar{Y}_{n_2}}\\) entre les moyennes des deux échantillons.\nSous \\(H_0\\), la différence \\(\\color{blue}{\\bar{X}_{n_1}} - \\color{red}{\\bar{Y}_{n_2}}\\) devrait avoir une espérance nulle car \\(\\color{blue}{\\mathbb{E}(\\bar{X}_{n_1})}-\\color{red}{\\mathbb{E}(\\bar{Y}_{n_2})}=\\color{blue}{p_1}-\\color{red}{p_2}=0\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test-12",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test-12",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.7 3. Statistique de Test (1/2)",
+    "text": "4.7 3. Statistique de Test (1/2)\nSi les tailles d’échantillons \\(n_1\\) et \\(n_2\\) sont grands, et que\n\n\\(n_1 p_1 \\geq 5\\) \\(\\,\\,\\bullet\\) \\(n_1 (1-p_1) \\geq 5\\)\n\\(n_2 p_2 \\geq 5\\) \\(\\,\\,\\bullet\\) \\(n_2 (1-p_2) \\geq 5\\)\nle TCL s’applique et on a : \\[\\color{blue}{\\bar{X}_{n_1}} \\approx \\mathcal{N}\\left(\\color{blue}{p_1},\\color{blue}{\\frac{p_1(1-p_1)}{n_1}}\\right)\n\\quad \\text{et} \\quad\n\\color{red}{\\bar{Y}_{n_2}} \\approx \\mathcal{N}\\left(\\color{red}{p_2},\\color{red}{\\frac{p_2(1-p_2)}{n_2}}\\right)\\]\n\n\n\n\n\n\n\n\nTipThéorème : Loi sous \\(H_0\\)\n\n\n\nSous \\(H_0\\) : \\[\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}{\\sqrt{\\color{blue}{\\tfrac{p_1(1-p_1)}{n_1}}+\\color{red}{\\tfrac{p_2(1-p_2)}{n_2}} }}\\sim\\mathcal{N}(0,1)\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test-22",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#statistique-de-test-22",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.8 3. Statistique de test (2/2)",
+    "text": "4.8 3. Statistique de test (2/2)\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nOn connaît la loi de cette v.a. sous \\(H_0\\), mais on ne peut l’utiliser comme statistique de test car on ne connaît pas la valeur de \\(\\color{blue}{\\tfrac{p_1(1-p_1)}{n_1}} + \\color{red}{\\tfrac{p_2(1-p_2)}{n_2}}\\).\nIl faut donc estimer cette quantité sous \\(H_0\\).\n\n\n\n\n\n\n\n\n\nTip3 - Statistique de test\n\n\n\n\n\nSous \\(H_0\\), \\(\\color{blue}{p_1} = \\color{red}{p_2} = \\color{purple}{p}\\),\n\n\n\n\nOn estime la valeur commune \\(\\color{purple}{p}\\) par :\n\\[\n\\color{purple}{P_n} = \\frac{\\color{blue}{\\sum_{i=1}^{n_1}X_i}+\\color{red}{\\sum_{i=1}^{n_2}Y_i}}{\\color{blue}{n_1}+\\color{red}{n_2}}\n= \\frac{\\color{blue}{n_1\\bar{X}_{n_1}} +\\color{red}{n_2\\bar{Y}_{n_2}}}{\\color{blue}{n_1}+\\color{red}{n_2}}.\n\\]\n\\(\\color{purple}{P_n}\\) est la proportion aléatoire observée sur les deux échantillons\n(on note \\(\\color{purple}{n}\\) la taille d’échantillon globale, \\(\\color{purple}{n}=\\color{blue}{n_1}+\\color{red}{n_2}\\)).\n\n\n\n\n\nOn a : \\(\\color{blue}{\\frac{p_1(1-p_1)}{n_1}} + \\color{red}{\\frac{p_2(1-p_2)}{n_2}}  = \\color{purple}{p(1-p)}\\left(\\color{blue}{\\tfrac{1}{n_1}}+\\color{red}{\\tfrac{1}{n_2}}\\right)\\) estimée par \\(\\color{purple}{P_n(1-P_n)}\\left(\\color{blue}{\\tfrac{1}{n_1}}+\\color{red}{\\tfrac{1}{n_2}}\\right).\\)\n\n\n\n\nStatistique de test :\n\\[T_{\\color{blue}{n_1},\\color{red}{n_2}} =\n  \\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}\n  {\\sqrt{\\color{purple}{P_n(1-P_n)}\\left(\\color{blue}{\\tfrac{1}{n_1}}+\\color{red}{\\tfrac{1}{n_2}}\\right)}}\n  \\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.9 Loi de la statistique de test sous \\(H_0\\)",
+    "text": "4.9 Loi de la statistique de test sous \\(H_0\\)\n\n\n\n\n\n\nTipThéorème\n\n\n\nSous les hypothèses suivantes :\n\n\\(n_1\\) et \\(n_2\\) suffisamment grands (en théorie \\(n \\geq 30\\)),\n\n\\(\\color{blue}{n_1}\\color{purple}{p_n} \\geq 5\\) \\(\\,\\,\\bullet\\) \\(\\color{blue}{n_1}\\color{purple}{(1-p_n)} \\geq 5\\)\n\\(\\color{red}{n_2}\\color{purple}{p_n} \\geq 5\\) \\(\\,\\,\\bullet\\) \\(\\color{red}{n_2}\\color{purple}{(1-p_n)} \\geq 5\\),\n\n\nalors sous \\(H_0\\):\n\\[\nT_{\\color{blue}{n_1},\\color{red}{n_2}} =\n\\frac{\\color{blue}{\\bar{X}_{n_1}}-\\color{red}{\\bar{Y}_{n_2}}}\n{\\sqrt{\\color{purple}{P_n(1-P_n)}\\left(\\color{blue}{\\tfrac{1}{n_1}}+\\color{red}{\\tfrac{1}{n_2}}\\right)}}\n\\approx\\mathcal{N}(0,1)\n\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.10 4. Zone de Rejet",
+    "text": "4.10 4. Zone de Rejet\n\n\\[\\begin{array}{|c|c|c|c|}\n\\hline\n& & & \\\\\n\\textbf{Suivant les cas} & \\textbf{Test unilatéral à gauche} & \\textbf{Test bilatéral} & \\textbf{Test unilatéral à droite} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\nH_1 & \\color{blue}{p_1} &lt; \\color{red}{p_2} & \\color{blue}{p_1} \\neq \\color{red}{p_2} & \\color{blue}{p_1} &gt; \\color{red}{p_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n\\text{Région de rejet} & R_{\\alpha} = \\{T_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; q_{\\alpha}\\} & R_{\\alpha} = \\{\\lvert T_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert &gt; q_{1-\\alpha/2}\\} & R_{\\alpha} = \\{T_{\\color{blue}{n_1},\\color{blue}{n_2}} &gt; q_{1-\\alpha}\\} \\\\\n\\mathbb{P}_{H_0}(\\text{rejeter } H_0) = \\alpha & & & \\\\\n\\hline\n\\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#conclusion-et-6.-p-valeur",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#conclusion-et-6.-p-valeur",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.11 5. Conclusion et 6. \\(p\\)-valeur",
+    "text": "4.11 5. Conclusion et 6. \\(p\\)-valeur\n\n\\[\\begin{array}{|c|c|c|c|}\n\\hline\n& & & \\\\\n\\textbf{Suivant les cas} & \\textbf{Test unilatéral à gauche} & \\textbf{Test bilatéral} & \\textbf{Test unilatéral à droite} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\nH_1 & \\color{blue}{p_1} &lt; \\color{red}{p_2} & \\color{blue}{p_1} \\neq \\color{red}{p_2} & \\color{blue}{p_1} &gt; \\color{red}{p_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n& \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; q_{\\alpha}, & \\text{si } \\lvert t_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert &gt; q_{1-\\alpha/2}, & \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; q_{1-\\alpha}, \\\\\n\\text{Conclusion pour} & \\text{on rejette } H_0,\\ \\color{blue}{p_1} \\text{ est} & \\text{on rejette } H_0,\\ \\color{blue}{p_1} \\text{ est} & \\text{on rejette } H_0,\\ \\color{blue}{p_1} \\text{ est} \\\\\n\\text{un test de niveau } \\alpha & \\text{significativement plus petit que } \\color{red}{p_2} & \\text{significativement différent de } \\color{red}{p_2} & \\text{significativement plus grand que } \\color{red}{p_2} \\\\\n& & & \\\\\n\\hline\n& & & \\\\\n& \\text{si } t_{n_1,n_2} \\ge q_{\\alpha}, & \\text{si } \\lvert t_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert \\le q_{1-\\alpha/2}, & \\text{si } t_{\\color{blue}{n_1},\\color{red}{n_2}} \\le q_{1-\\alpha}, \\\\\n\\text{Conclusion pour} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{p_1} \\text{ n'est pas} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{p_1} \\text{ n'est pas} & \\text{on ne rejette pas } H_0,\\ \\color{blue}{p_1} \\text{ n'est pas} \\\\\n\\text{un test de niveau } \\alpha & \\text{significativement plus petit que } \\color{red}{p_2} & \\text{significativement différent de } \\color{red}{p_2} & \\text{significativement plus grand que } \\color{red}{p_2} \\\\\n& & & \\\\\n\\hline\n\\text{p-valeur} & & & \\\\\n\\text{calculée avec la loi} & \\text{p-valeur } = \\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) & \\text{p-valeur } = \\mathbb{P}_{H_0}(\\lvert T_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert &gt; \\lvert t_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert) & \\text{p-valeur } = \\mathbb{P}_{H_0}(T_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) \\\\\n\\text{de } T_{\\color{blue}{n_1},\\color{red}{n_2}} \\text{ sous } H_0 : & \\scriptstyle \\simeq \\mathbb{P}(\\mathcal{N}(0,1)&lt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) & \\scriptstyle \\simeq 2\\bigl(1-\\mathbb{P}(\\mathcal{N}(0,1)\\le \\lvert t_{\\color{blue}{n_1},\\color{red}{n_2}}\\rvert)\\bigr) & \\scriptstyle \\simeq 1-\\mathbb{P}(\\mathcal{N}(0,1)&lt; t_{\\color{blue}{n_1},\\color{red}{n_2}}) \\\\\n\\mathcal{N}(0,1) & &  & \\\\\n\\hline\n\\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#remarques",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#remarques",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.12 Remarques",
+    "text": "4.12 Remarques\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLes conditions \\(\\color{blue}{n_1}\\color{purple}{p_n} \\geq 5\\), \\(\\color{blue}{n_1}\\color{purple}{(1-p_n)} \\geq 5\\) et \\(\\color{red}{n_2}\\color{purple}{p_n} \\geq 5\\), \\(\\color{red}{n_2}\\color{purple}{(1-p_n)} \\geq 5\\) sont importantes et doivent toujours être vérifiées.\n\n\n\nLa condition \\(\\color{blue}{n_1}, \\color{red}{n_2} \\geq 30\\) est arbitraire et optimiste.\nOn peut utiliser la condition plus stricte \\(\\color{blue}{n_1}, \\color{red}{n_2} \\geq 50\\).\n\n\n\n\nSi les conditions d’application du test de proportion ne sont pas vérifiées, on pourra opter pour le test de Fisher exact.\nCe test est exact et n’a aucune condition d’application.\nIl peut cependant être long à implémenter en pratique si la taille d’échantillon \\(n\\) est grande.\n\n\n\n\nSous R, le test de proportion s’implémente en utilisant la commande prop.test\nSous R, le test de Fisher exact s’implémente en utilisant la commande fisher.test",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#lien-avec-le-test-du-chi2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#lien-avec-le-test-du-chi2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.13 Lien avec le test du \\(\\chi^2\\)",
+    "text": "4.13 Lien avec le test du \\(\\chi^2\\)\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLe test du \\(\\chi^2\\) (voir chapitre 3) et le test de proportion à deux échantillons sont identiques quand \\(X\\) et \\(Y\\) n’ont que deux modalités chacune.\nLa statistique de test du test de proportion suit (asymptotiquement) une loi normale centrée réduite.\nSi on l’élève au carré, on obtient un \\(\\chi^2\\) à un degré de liberté. Cette statistique de test au carré a la même valeur que la statistique de test pour le test du \\(\\chi^2\\) et suit bien la même loi.\nLa p-valeur est donc identique pour les deux tests.\nLes conditions \\(\\color{blue}{n_1}\\color{purple}{p_n} \\geq 5\\), \\(\\color{blue}{n_1}\\color{purple}{(1-p_n)} \\geq 5\\) et \\(\\color{red}{n_2}\\color{purple}{p_n} \\geq 5\\), \\(\\color{red}{n_2}\\color{purple}{(1-p_n)} \\geq 5\\) sont identiques à celles du \\(\\chi^2\\).\nEn pratique, pour deux variables \\(X\\) et \\(Y\\) à deux modalités chacune, il n’y a donc aucune différence entre utiliser le test de proportion ou le test du \\(\\chi^2\\).\nLe test du \\(\\chi^2\\) est donc une généralisation du test de proportion au cas où l’une des deux variables (\\(X\\) ou \\(Y\\)) a plus de deux modalités.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#retour-à-lexemple-4",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#retour-à-lexemple-4",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.14 Retour à l’exemple 4",
+    "text": "4.14 Retour à l’exemple 4\nChen L, Hui Li, Hao Zhang, et al. Camrelizumab vs Placebo in Combination With Chemotherapy as Neoadjuvant Treatment in Patients With Early or Locally Advanced Triple-Negative Breast Cancer: The CamRelief Randomized Clinical Trial. JAMA. 2025 Feb 25;333(8):673-681. doi: 10.1001/jama.2024.23560. PMID: 39671272; PMCID: PMC11862970. https://jamanetwork.com/journals/jama/fullarticle/2828232\n\n\n\n\n\nCamrelizumab + chimio\nPlacebo + chimio\n\n\n\n\nNb de patient.e.s avec RpC\n126\n98\n\n\nNb de patient.e.s total\n222\n219\n\n\nProportion\n56,7%\n44,7%\n\n\n\nRpC (pCR) : réponse pathologique complète\n\n\n\nChez les patientes atteintes d’un cancer du sein triple négatif, le camrelizumab associé à la chimiothérapie augmente-t-il significativement la proportion de réponses complètes ?",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-prop.test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-prop.test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.15 Application avec R : prop.test",
+    "text": "4.15 Application avec R : prop.test\nOn définit les vecteurs :\n\nreponse = c(126,98)\ntotal = c(222,219)\n\nOn vérifie les conditions d’application du test :\n\n\\(\\color{purple}{p_n}=(126+98)/(222+219) = 0.508\\)\n\\(\\color{blue}{n_1} = 222\\),\\(\\color{red}{n_2} = 219\\) et \\(\\color{blue}{n_1}\\color{purple}{p_n} = 112 \\geq 5\\), \\(\\color{red}{n_2}\\color{purple}{p_n} = 111 \\geq 5\\)\n\\(\\color{blue}{n_1}\\color{purple}{(1-p_n)} = 109 \\geq 5\\), \\(\\color{red}{n_2}\\color{purple}{(1-p_n)} = 107 \\geq 5\\)\n\n\nprop.test(x=reponse , n=total,alternative=\"greater\")\n\n\n    2-sample test for equality of proportions with continuity correction\n\ndata:  reponse out of total\nX-squared = 5.8887, df = 1, p-value = 0.007619\nalternative hypothesis: greater\n95 percent confidence interval:\n 0.03779018 1.00000000\nsample estimates:\n   prop 1    prop 2 \n0.5675676 0.4474886",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-chisq.test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-chisq.test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.16 Application avec R : chisq.test",
+    "text": "4.16 Application avec R : chisq.test\nTest du \\(\\chi^2\\)\n\ntab = matrix(c(126,96,98,121),ncol=2) ## 222 - 126 =  96\n                                      ## 219 - 98  = 121\n\nchisq.test(tab)\n\n\n    Pearson's Chi-squared test with Yates' continuity correction\n\ndata:  tab\nX-squared = 5.8887, df = 1, p-value = 0.01524\n\n\n\nOn vérifie que les effectifs théoriques sont supérieurs à 5\n\nchisq.test(tab,correct = FALSE)$expected\n\n         [,1]     [,2]\n[1,] 112.7619 111.2381\n[2,] 109.2381 107.7619\n\n\n\nprop.test(x=reponse , n=total)\n\n\n    2-sample test for equality of proportions with continuity correction\n\ndata:  reponse out of total\nX-squared = 5.8887, df = 1, p-value = 0.01524\nalternative hypothesis: two.sided\n95 percent confidence interval:\n 0.02289468 0.21726329\nsample estimates:\n   prop 1    prop 2 \n0.5675676 0.4474886",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-fisher.test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-fisher.test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.17 Application avec R : fisher.test",
+    "text": "4.17 Application avec R : fisher.test\nTest de comparaison de 2 proportions avec le test exact de fisher\n\nfisher.test(tab)\n\n\n    Fisher's Exact Test for Count Data\n\ndata:  tab\np-value = 0.01329\nalternative hypothesis: true odds ratio is not equal to 1\n95 percent confidence interval:\n 1.093300 2.402715\nsample estimates:\nodds ratio \n  1.618781",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#ce-quil-faut-retenir-de-ce-cours-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#ce-quil-faut-retenir-de-ce-cours-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "4.18 Ce qu’il faut retenir de ce cours",
+    "text": "4.18 Ce qu’il faut retenir de ce cours\nComparaison de deux espérances sur échantillons appariés\n\n\n\n\n\n\nNoteContexte : Données appariées\n\n\n\nOn parle de données appariées lorsque les \\(2\\) échantillons considérés sont formés des individus, pour lesquels on a fait deux mesures d’une même quantité.\n\n\\(X_1 , ..., X_{n_1}\\)\n\\(Y_1 , ..., Y_{n_2}\\)\n\\(\\color{blue}{n_1} = \\color{red}{n_2}\\)\n\\(X_i\\) et \\(Y_i\\) ont toutes deux été mesurées sur le \\(i\\)−ième membre de l’échantillon.\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nTipTest de comparaison de moyenne\n\n\n\n\\[\\color{purple}{D_i} = \\color{blue}{X_i} - \\color{red}{Y_i} \\]\nÉchantillons appariés \\(\\implies\\) test de conformité de moyenne sur l’échantillon des différences.\n\n\nComparaison de deux espérances sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\nPopulation 1 : moyenne inconnue \\(\\color{blue}{\\mu_1}\\), variance \\(\\color{blue}{\\sigma_1^2}\\), échantillon de taille \\(\\color{blue}{n_1}\\).\nPopulation 2 : moyenne inconnue \\(\\color{red}{\\mu_2}\\), variance \\(\\color{red}{\\sigma_2^2}\\), échantillon de taille \\(\\color{red}{n_2}\\).\n\n\\[H_0 : \\color{blue}{\\mu_1} = \\color{red}{\\mu_2} \\]\n\n\n\n\n\n\n\n\nNote3 cas\n\n\n\n\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) connues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues\n\\(\\color{blue}{\\sigma_1^2}, \\color{red}{\\sigma_2^2}\\) inconnues mais égales\n\n\n\n\n\n\n\n\n\nNote2 cas\n\n\n\n\nGrand échantillon -&gt; TCL\nPetit échantillon gaussien\n\n\n\nComparaison de deux proportions sur échantillons indépendants\n\n\n\n\n\n\nNoteContexte\n\n\n\nOn a deux échantillons indépendants:\n\n\\((X_1,\\cdots,X_{n_1})\\) i.i.d. de loi \\({\\cal B}(\\color{blue}{p_1})\\)\n\\((Y_1,\\cdots,Y_{n_2})\\) i.i.d. de loi \\({\\cal B}(\\color{red}{p_2})\\).\n\n\\[H_0 : \\color{blue}{p_1} = \\color{red}{p_2} \\]\n\n\nCommandes R\n\n#Comparaison de moyenne appariées\nt.test(x,y,paired = TRUE) \n\n#Comparaison de moyenne 2 pop. indép.\nt.test(x,y) \n\n#Comparaison de 2 proportions\nprop.test(nb,total)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-gaussien-test-de-fisher",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-gaussien-test-de-fisher",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.1 Cas gaussien, test de Fisher",
+    "text": "5.1 Cas gaussien, test de Fisher\n\n\n\n\n\n\nWarningObjectif\n\n\n\nOn souhaite comparer les variances \\(\\color{blue}{\\sigma^2_1}\\) et \\(\\color{red}{\\sigma^2_1}\\) d’un même caractère quantitatif dans deux populations différentes.\nÀ partir de 2 échantillons, juger de la pertinence de l’hypothèse, au niveau \\(\\alpha\\) fixé, \\[H_0 : \\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_1}\\]\n\n\n\n\n\n\n\n\nNote1 - Modélisation\n\n\n\n\n\nLe test de Fisher ne fonctionne que si le caractère est distribué dans les deux populations suivent une loi normale.\n\n\n\n\nOn considère deux échantillons gaussiens\n\\(\\color{blue}{(X_1,\\ldots,X_{n_1})}\\), \\(\\color{blue}{X_i} \\sim \\mathcal{N}\\left(\\color{blue}{\\mu_1},\\color{blue}{\\sigma_1^2}\\right)\\)\net \\(\\color{red}{(Y_1,\\ldots,Y_{n_2})}\\), \\(\\color{red}{Y_i} \\sim \\mathcal{N}\\left(\\color{red}{\\mu_2},\\color{red}{\\sigma_2^2}\\right)\\).\n\n\n\n\n\\(\\color{blue}{\\bar{X}_{n_1} = \\frac{1}{n_1}\\sum_{i=1}^{n_1}X_i}\\) estimateur de \\(\\color{blue}{\\mu_1}\\)\n\\(\\color{red}{\\bar{Y}_{n_2} = \\frac{1}{n_2}\\sum_{i=1}^{n_2}Y_i}\\) estimateur de \\(\\color{red}{\\mu_2}\\),\n\\(\\color{blue}{S_1^2 = \\frac{1}{n_1-1}\\sum_{i=1}^{n_1}(X_i-\\bar{X}_{n_1})^2}\\) estimateur de \\(\\color{blue}{\\sigma^2_1}\\)\n\\(\\color{red}{S_2^2 = \\frac{1}{n_2-1}\\sum_{i=1}^{n_2}(Y_i-\\bar{Y}_{n_2})^2}\\) estimateur de \\(\\color{red}{\\sigma^2_2}\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#hypothèses-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.2 2. Hypothèses",
+    "text": "5.2 2. Hypothèses\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\nÀ partir des variances observées \\(s_1^2\\) et \\(s_2^2\\), on veut tester au niveau \\(\\alpha\\) fixé,\n\\[H_0 : \\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_1}\\]\n\ncontre l’alternative bilatérale \\(H_1 : \\color{blue}{\\sigma^2_1} \\neq \\color{red}{\\sigma^2_1}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{\\sigma^2_1} &lt; \\color{red}{\\sigma^2_1}\\)\ncontre l’alternative unilatérale \\(H_1 : \\color{blue}{\\sigma^2_1} &gt; \\color{red}{\\sigma^2_1}\\)\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nDans la suite du cours, on va se concentrer sur le cas bilatéral \\(H_1 : \\color{blue}{\\sigma^2_1} \\neq \\color{red}{\\sigma^2_1}\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#intuition-derrière-le-test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#intuition-derrière-le-test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.3 Intuition derrière le test",
+    "text": "5.3 Intuition derrière le test\n\n\n\n\n\n\nNoteIntuition\n\n\n\n\nSous \\(H_0\\) : \\(\\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_1} \\quad \\text{c.-à-d.} \\quad\\frac{\\color{blue}{\\sigma^2_1}}{\\color{red}{\\sigma^2_1}} = 1\\)\n\n\n\nLe test va être fondé sur \\(\\tfrac{\\color{blue}{S_1^2}}{\\color{red}{S_2^2}}\\) que l’on comparera à la valeur de référence \\(1\\).\n\n\n\n\nSi ce rapport est significativement différent de \\(1\\), on rejettera \\(H_0\\),\nsinon on ne rejettera pas \\(H_0\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#rappel-la-loi-de-fisher",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#rappel-la-loi-de-fisher",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.4 Rappel : La Loi de Fisher",
+    "text": "5.4 Rappel : La Loi de Fisher\n\n\n\n\n\n\nNoteDéfinition : Loi de Fisher\n\n\n\nSoient \\(X\\), \\(Y\\) deux v.a. indépendantes telles que\n\\(\\color{blue}{X} \\sim \\chi^2(\\color{blue}{d_1})\\) et \\(\\color{red}{Y} \\sim \\chi^2(\\color{red}{d_2})\\).\nAlors la v.a. :\n\\[\\frac{\\color{blue}{X/d_1}}{\\color{red}{Y/d_2}} \\sim \\mathcal{F}(\\color{blue}{d_1},\\color{red}{d_2})\\]\noù \\(\\mathcal{F}(\\color{blue}{d_1},\\color{red}{d_2})\\) est la loi de Fisher à \\(\\color{blue}{d_1}\\) et \\(\\color{red}{d_2}\\) degrés de liberté.\n\n\n\n\n\n\n\n\n\nTipPropriétés\n\n\n\n\nLa loi de Fisher est une loi non symétrique, et une v.a. de Fisher ne prend que des valeurs positives.\nsi \\(F \\sim \\mathcal{F}(\\color{blue}{d_1},\\color{red}{d_2})\\), alors \\(\\frac{1}{F} \\sim \\mathcal{F}(\\color{red}{d_2},\\color{blue}{d_1})\\)\n\n\n\n\n\n\n\n\n\n\n\nCautionRemarques\n\n\n\nRetenir : “comme la lecture: de haut en bas et de gauche à droite”.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#loi-de-la-statistique-de-test-sous-h_0-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.5 3. Loi de la statistique de test sous \\(H_0\\)",
+    "text": "5.5 3. Loi de la statistique de test sous \\(H_0\\)\n\n\n\n\n\n\nTipLoi de la statistique de test\n\n\n\n\nPuisque les échantillons sont gaussiens, on sait que :\n\\[\n\\color{blue}{\\frac{(n_1-1)S_1^2}{\\sigma_1^2}} \\sim \\chi^2(\\color{blue}{n_1-1})\n\\quad \\text{et} \\quad\n\\color{red}{\\frac{(n_2-1)S_2^2}{\\sigma_2^2}} \\sim \\chi^2(\\color{red}{n_2-1})\n\\]\n\n\n\nDe plus, ces deux v.a. sont indépendantes, on a donc :\n\\[\n\\frac{\\color{blue}{\\frac{(n_1-1)S_1^2}{\\sigma_1^2}/(n_1-1)}}\n     {\\color{red}{\\frac{(n_2-1)S_2^2}{\\sigma_2^2}/(n_2-1)}}\n\\sim\n\\frac{\\color{blue}{\\chi^2(n_1-1)/(n_1-1)}}\n     {\\color{red}{\\chi^2(n_2-1)/(n_2-1)}}\n\\sim \\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1})\n\\]\n\n\n\n\nOr sous \\(H_0\\), \\(\\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_1}\\), donc :\n\\[\nT_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{S_1^2}}{\\color{red}{S_2^2}} \\sim \\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1})\n\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#zone-de-rejet-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.6 4. Zone de rejet",
+    "text": "5.6 4. Zone de rejet\n\n\n\n\n\n\nTip4 - Zone de rejet pour le test de Fisher\n\n\n\n\\[R_\\alpha = \\{T_{\\color{blue}{n_1},\\color{red}{n_2}}&lt; f_{\\frac{\\alpha}{2}}    \\}\\cup\\{ T_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; f_{1-\\frac{\\alpha}{2} } \\}\\]\noù \\(f_{\\frac{\\alpha}{2}}\\) et \\(f_{1-\\frac{\\alpha}{2}}\\) sont les quantiles de la loi de Fisher \\(\\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1})\\)\n\n\n\n\nWarning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#lire-une-table-de-quantile-de-fisher",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#lire-une-table-de-quantile-de-fisher",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.7 Lire une table de quantile de Fisher",
+    "text": "5.7 Lire une table de quantile de Fisher\n\n\nIl y a deux bornes à lire dans la table de la loi de Fisher. Exemple\nLa valeur de \\(f_{1-\\frac{\\alpha}{2}}\\) (\\(&gt;1\\)) se lit directement dans la table de \\(\\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1})\\).\n\n\n\nEn revanche, la lecture de \\(f_\\frac{\\alpha}{2}\\) pose plus de problème car \\(f_\\frac{\\alpha}{2} &lt; 1\\).\n\n\n\n\nMais on rappelle que si \\(F \\sim \\mathcal{F}(\\color{blue}{d_1},\\color{red}{d_2})\\), alors \\(\\frac{1}{F} \\sim \\mathcal{F}(\\color{red}{d_2},\\color{blue}{d_1})\\),\net donc pour lire une valeur plus petite que 1, il faut prendre l’inverse de la valeur lue dans la table \\(\\mathcal{F}(\\color{red}{d_2},\\color{blue}{d_1})\\), où l’on a inversé les degrés de liberté.\n\n\n\n\nAinsi, si \\(F \\sim \\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1})\\) et si \\(f_\\frac{\\alpha}{2} &lt; 1\\) :\n\\[\n\\mathbb{P}(F &lt; f_\\frac{\\alpha}{2}) = \\mathbb{P}(1/F &gt; 1/f_\\frac{\\alpha}{2}) = \\alpha/2\n\\quad \\text{et} \\quad\n\\mathbb{P}(1/F \\leq 1/f_\\frac{\\alpha}{2}) = 1 - \\alpha/2\n\\]\n\\(1/f_\\frac{\\alpha}{2}\\) est égal au quantile d’ordre \\(1-\\alpha/2\\) de la loi \\(\\mathcal{F}(\\color{red}{n_2-1},\\color{blue}{n_1-1})\\).\n\n\n\n\nExemple : si \\(\\color{blue}{n_1}=20\\), \\(\\color{red}{n_2}=10\\), \\(\\alpha=5\\%\\), alors on lit dans la table :\n\\(f_{1-\\frac{\\alpha}{2}} = 3.42 &gt; 1\\) et \\(f_{\\frac{\\alpha}{2}} = 1/2.77 = 0.36 &lt; 1\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#mise-en-œuvre-et-conclusion-méthode-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#mise-en-œuvre-et-conclusion-méthode-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.8 Mise en œuvre et conclusion : méthode 1",
+    "text": "5.8 Mise en œuvre et conclusion : méthode 1\n\nCalcul de \\(t_{\\color{blue}{n_1},\\color{red}{n_2}}\\) de \\(T_{\\color{blue}{n_1},\\color{red}{n_2}}\\) sur les données :\n\\[t_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{s_1^2}}{{\\color{red}{s_2^2}}}\\]\nConclusion:\n\nSi \\(t_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},\\frac{\\alpha}{2}}\\) ou \\(t_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},1-\\frac{\\alpha}{2}}\\), on rejette \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) est significativement différente de \\(\\color{red}{\\sigma^2_1}\\).\nSi \\(f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},\\frac{\\alpha}{2}} \\leq t_{n_1,n_2} \\leq f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},1-\\frac{\\alpha}{2}}\\), on ne rejette pas \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) n’est pas significativement différente de \\(\\color{red}{\\sigma^2_1}\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#mise-en-œuvre-et-conclusion-méthode-2",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#mise-en-œuvre-et-conclusion-méthode-2",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.9 Mise en œuvre et conclusion : méthode 2",
+    "text": "5.9 Mise en œuvre et conclusion : méthode 2\n\nSi \\(\\color{blue}{s_1^2}&gt;\\color{red}{s_2^2}\\) on calcule : \\(t_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{s_1^2}}{{\\color{red}{s_2^2}}} &gt;1\\)\n\nConclusion :\n\nSi \\(t_{\\color{blue}{n_1},\\color{red}{n_2}} &gt; f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},1-\\frac{\\alpha}{2}}\\), on rejette \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) est significativement différente de \\(\\color{red}{\\sigma^2_1}\\).\nSi \\(t_{\\color{blue}{n_1},\\color{red}{n_2}} &lt; f_{\\color{blue}{n_1-1},\\color{red}{n_2-1},1-\\frac{\\alpha}{2}}\\), on ne rejette pas \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) n’est pas significativement différente de \\(\\color{red}{\\sigma^2_1}\\).\n\n\n\n\n\nSi \\(\\color{blue}{s_1^2}&lt;\\color{red}{s_2^2}\\) on calcule : \\(t_{\\color{red}{n_2},\\color{blue}{n_1}} = \\frac{{\\color{red}{s_2^2}}}{\\color{blue}{s_1^2}} &gt;1\\)\n\nConclusion :\n\nSi \\(t_{\\color{red}{n_2},\\color{blue}{n_1}} &gt; f_{\\color{red}{n_2-1},\\color{blue}{n_1-1},1-\\frac{\\alpha}{2}}\\), on rejette \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) est significativement différente de \\(\\color{red}{\\sigma^2_1}\\).\nSi \\(t_{\\color{red}{n_2},\\color{blue}{n_1}} &lt; f_{\\color{red}{n_2-1},\\color{blue}{n_1-1},1-\\frac{\\alpha}{2}}\\), on ne rejette pas \\(H_0\\). On dit que, pour un test de niveau \\(\\alpha\\), \\(\\color{blue}{\\sigma^2_1}\\) n’est pas significativement différente de \\(\\color{red}{\\sigma^2_1}\\).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemples",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#exemples",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.10 Exemples",
+    "text": "5.10 Exemples\n\nDans deux Unités d’Enseignement et de Recherche (UER), \\(\\color{blue}{U1}\\) et \\(\\color{red}{U2}\\), de psychologie, on suppose que les notes de statistiques des étudiants suivent des lois normales.\nOn observe les résultats suivants sur un échantillon de \\(25\\) étudiants de l’UER \\(U1\\) et de \\(10\\) étudiants de l’UER \\(U2\\) :\n\\[\n\\color{blue}{\\sum_{i=1}^{25} x_i = 310}, \\quad\n\\color{blue}{\\sum_{i=1}^{25} x_i^2 = 3916}, \\quad\n\\color{red}{\\sum_{i=1}^{10} y_i = 129}, \\quad\n\\color{red}{\\sum_{i=1}^{10} y_i^2 = 1709.1}\n\\]\noù \\(\\color{blue}{x_i}\\) (respectivement \\(\\color{red}{y_i}\\)) désigne la note obtenue par le \\(i^{\\text{ème}}\\) étudiant de l’échantillon de \\(\\color{blue}{U1}\\) (respectivement \\(\\color{red}{U2}\\)).\nPeut-on dire que les variances des notes de statistiques dans les deux UER sont significativement différentes ? (on prendra un risque de \\(5\\%\\)).",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-numérique-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-numérique-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.11 Application numérique",
+    "text": "5.11 Application numérique\n\nn1&lt;-25\nn2&lt;-10\nxbar&lt;-310/25\nybar&lt;-129/10\n\nvar1&lt;-1/(n1-1)*(3916-25*xbar^2)\nprint(var1)\n\n[1] 3\n\nvar2&lt;-1/(n2-1)*(1709.1-10*ybar^2)\nprint(var2)\n\n[1] 5\n\n\n\ntn1n2&lt;- var1/var2\nprint(tn1n2)\n\n[1] 0.6\n\n\n\n#quantiles à 5%\nd005&lt;-qf(0.975,n1-1,n2-1)\nprint(d005)\n\n[1] 3.614196\n\nc005&lt;-qf(0.025,n1-1,n2-1)\nprint(c005)\n\n[1] 0.3699989",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-sur-lexemple-5-var.test",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#application-avec-r-sur-lexemple-5-var.test",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.12 Application avec R sur l’exemple 5 : var.test",
+    "text": "5.12 Application avec R sur l’exemple 5 : var.test\nTest de comparaison des variances concentration sanguine de lipocaline 2 (LCN2).\n\nx=c(103.5422,105.2773,108.316,103.758,102.2387,114.3933,109.8353,\n    100.7193,106.7967,105.126,112.013,104.3121,101.095)#Sains\ny=c(185.885,235.8258,333.9238,187.0741,204.0183,191.8793,179.7247,\n    213.15,193.3987,176.686,128.0673,194.918,170.6087)#MDD\n\nprint(var(x))\n\n[1] 17.38174\n\nprint(var(y))\n\n[1] 2241.733\n\n\n\nvar.test(x,y)\n\n\n    F test to compare two variances\n\ndata:  x and y\nF = 0.0077537, num df = 12, denom df = 12, p-value = 1.855e-10\nalternative hypothesis: true ratio of variances is not equal to 1\n95 percent confidence interval:\n 0.002365899 0.025411046\nsample estimates:\nratio of variances \n       0.007753707",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.13 Cas non-gaussien",
+    "text": "5.13 Cas non-gaussien\n\n\n\n\n\n\nCautionRemarques\n\n\n\n\nLe test de Fisher n’est valide que si les variables aléatoires X et Y sont gaussiennes. Il n’y a pas de résultat asymptotique pour le test de Fisher !\nEn pratique ce test est rarement utilisé à cause des trop fortes hypothèses nécessaires sur la loi des échantillons.\nIl existe d’autres tests plus robustes à la non normalité des échantillons : les tests de Bartlett et de Levene.\nLe test de Bartlett est un peu moins sensible à la non-normalité des échantillons que le test de Fisher.\nLe test de Levene est peut être en pratique car il est asymptotiquement valide même si les échantillons sont non gaussiens, en revanche les hypothèses testées ne sont pas la comparaison des variances",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien-2.-hypothèses-et-3.-statistique-de-test.",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien-2.-hypothèses-et-3.-statistique-de-test.",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.14 Cas non-gaussien : 2. Hypothèses et 3. Statistique de test.",
+    "text": "5.14 Cas non-gaussien : 2. Hypothèses et 3. Statistique de test.\n\n\n\n\n\n\nNote2 - Hypothèses\n\n\n\n\\[\nH_0 : \\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_1}\n\\quad \\text{contre} \\quad\nH_1 : \\color{blue}{\\sigma^2_1} \\neq \\color{red}{\\sigma^2_1}\n\\]\n\n\n\n\n\n\n\n\nTip3 - Statistique de test\n\n\n\n\nOn note \\(\\color{blue}{A_i = (X_i - \\bar{X}_{n_1})^2}\\) et \\(\\color{red}{B_i = (Y_i - \\bar{Y}_{n_2})^2}\\).\n\\(\\color{blue}{\\bar{A}_{n_1} = \\frac{1}{n_1}\\sum_{i=1}^{n_1} A_i = \\frac{1}{n_1} \\sum_{i=1}^{n_1} (X_i - \\bar{X}_{n_1})^2}\\) est un estimateur de \\(\\color{blue}{\\sigma^2_1}\\) ;\nde même, \\(\\color{red}{\\bar{B_{n_2}}}\\) est un estimateur de \\(\\color{red}{\\sigma^2_1}\\).\nLa statistique de test est :\n\\[\nT_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{\\bar{A}_{n_1}} - \\color{red}{\\bar{B}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_A^2}{n_1}} + \\color{red}{\\frac{S_B^2}{n_2}}}}\\sim_{H_0}\\mathcal{N}(0,1),\n\\]\navec :\n\\[\n\\color{blue}{S_A^2 = \\frac{1}{n_1-1} \\sum_{i=1}^{n_1} (A_i - \\bar{A}_{n_1})^2}\n\\quad \\text{et} \\quad\n\\color{red}{S_B^2 = \\frac{1}{n_2-1} \\sum_{i=1}^{n_2} (B_i - \\bar{B}_{n_2})^2}\n\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien-4.-zone-de-rejet",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#cas-non-gaussien-4.-zone-de-rejet",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.15 Cas non-gaussien : 4. Zone de rejet",
+    "text": "5.15 Cas non-gaussien : 4. Zone de rejet\n\n\n\n\n\n\nCautionRemarques\n\n\n\nC’est un test de type Welch : on calcule la statistique de Welch sur les variables \\(\\color{blue}{A_i}\\) et \\(\\color{red}{B_j}\\).\n\n\n\n\n\n\n\n\nTip4 - Zone de rejet\n\n\n\nOn a \\[R_\\alpha = \\{|T_{\\color{blue}{n_1},\\color{red}{n_2}}| &gt; q_{1-\\frac{\\alpha}{2}} \\}  \\]\navec \\(q_{1-\\frac{\\alpha}{2}}\\) le quantile \\(1-\\frac{\\alpha}{2}\\) de la loi \\(\\mathcal{N}(0,1)\\)",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#récapitulatif-pour-un-test-bilatéral",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#récapitulatif-pour-un-test-bilatéral",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "5.16 Récapitulatif : pour un test bilatéral",
+    "text": "5.16 Récapitulatif : pour un test bilatéral\n\n\\[\\begin{array}{|c|c|c|c|}\n\\hline\n& &  \\\\\n\\textbf{Suivant les cas} & \\color{blue}{X_i},\\color{red}{Y_i} \\textbf{ Gaussien (test de Fisher)} & \\textbf{Grand échantillon}  \\\\\n& &  \\\\\n\\hline\nH_0 : & \\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_2} & \\color{blue}{\\sigma^2_1} = \\color{red}{\\sigma^2_2}\\\\\n\\hline\nH_1 : & \\color{blue}{\\sigma^2_1} \\neq \\color{red}{\\sigma^2_2} & \\color{blue}{\\sigma^2_1} \\neq \\color{red}{\\sigma^2_2}\\\\\n\\hline\n& & \\color{blue}{A_i = (X_i - \\bar{X}_{n_1})^2,\\quad \\bar{A}_{n_1} = \\frac{1}{n_1}\\sum_{i=1}^{n_1} A_i,\\quad S_A^2 = \\frac{1}{n_1-1} \\sum_{i=1}^{n_1} (A_i - \\bar{A}_{n_1})^2 }  \\\\\n\n\n\\textbf{Statistique de test} & T_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{S_1^2}}{\\color{red}{S_2^2}} & \\color{red}{B_i = (Y_i - \\bar{Y}_{n_2})^2,\\quad \\bar{Y}_{n_2} = \\frac{1}{n_1}\\sum_{i=1}^{n_1} Y_i,\\quad S_B^2 = \\frac{1}{n_2-1} \\sum_{i=1}^{n_2} (B_i - \\bar{B}_{n_2})^2 }\\\\\n& & T_{\\color{blue}{n_1},\\color{red}{n_2}} = \\frac{\\color{blue}{\\bar{A}_{n_1}} - \\color{red}{\\bar{B}_{n_2}}}{\\sqrt{\\color{blue}{\\frac{S_A^2}{n_1}} + \\color{red}{\\frac{S_B^2}{n_2}}}} \\\\\n\\hline\n\\textbf{Loi de } T_{\\color{blue}{n_1},\\color{red}{n_2}} \\textbf{ sous } H_0 & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\sim \\mathcal{F}(\\color{blue}{n_1-1},\\color{red}{n_2-1}) & T_{\\color{blue}{n_1},\\color{red}{n_2}} \\sim \\mathcal{N}(0,1)\\\\\n\\hline\n\\textbf{Zone de rejet} & R_\\alpha = \\{t_{\\color{blue}{n_1},\\color{red}{n_2} \\leq f(\\color{blue}{n_1-1},\\color{red}{n_2-1})_{\\alpha/2}} \\} \\cup \\{t_{\\color{blue}{n_1},\\color{red}{n_2} \\geq f(\\color{blue}{n_1-1},\\color{red}{n_2-1})_{1-\\alpha/2}} \\} & \\{t_{\\color{blue}{n_1},\\color{red}{n_2} \\geq q_{1-\\alpha/2}} \\}\\\\\n\\hline\n\\end{array}\\]",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#présentation-des-données",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#présentation-des-données",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.1 Présentation des données",
+    "text": "6.1 Présentation des données\n\nLa base de données Evans contient les informations sur une cohorte de 609 hommes ayant été suivis sur une période de 7 ans.\nLe but de l’étude est d’étudier les facteurs de risque de l’apparition d’une maladie cardiaque des coronaires.\nNous nous intéresserons uniquement à comparer la distribution de l’âge (au début de l’étude) en fonction de la présence ou pas d’une maladie cardiaque des coronaires chez les patients.\nL’âge est-il le même chez les patients malades que chez les non malades ?\nEn termes d’espérance ? En termes de variance ?\nSoit \\(\\color{blue}{X_1, \\ldots, X_{n_1}}\\) (resp. \\(\\color{red}{Y_1, \\ldots, Y_{n_2}}\\)) l’âge des patients non malades (resp. malades) d’espérance inconnue \\(\\color{blue}{\\mu_1}\\) (resp. \\(\\color{red}{\\mu_2}\\)) et de variance inconnue \\(\\color{blue}{\\sigma^2_1}\\) (resp. \\(\\color{red}{\\sigma^2_1}\\)).\nOn suppose \\(\\color{blue}{X_i}\\) indépendant de \\(\\color{red}{Y_j}\\), pour \\(\\color{blue}{i=1,\\ldots,n_1}\\), \\(\\color{red}{i=1,\\ldots,n_2}\\).\n\\(\\color{blue}{n_1} = 538\\) et \\(\\color{red}{n_2} = 71\\) ; on est dans le cas de grands échantillons.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#analyse-descriptive",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#analyse-descriptive",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.2 Analyse descriptive",
+    "text": "6.2 Analyse descriptive\n\nlibrary(robusTest)\ndata(\"Evans\")\nhead(Evans)\n\n  CDH CAT AGE CHL SMK ECG DBP SBP HPT\n1   0   0  56 270   0   0  80 138   0\n2   0   0  43 159   1   0  74 128   0\n3   1   1  56 201   1   1 112 164   1\n4   0   1  64 179   1   0 100 200   1\n5   0   0  49 243   1   0  82 145   0\n6   0   0  46 252   1   0  88 142   0\n\n\n\nboxplot(Evans$AGE~Evans$CDH,\nmain=\"Age selon la presence ou non \\n\nd'une maladie cardiaque des coronaires\",\nnames=c(\"non malade\",\"malade\"))\n\n\n\n\n\n\n\n\n\nlibrary(ggplot2)\nggplot(data = Evans,\naes(x = AGE, fill = as.factor(CDH)))+\ngeom_histogram(alpha=0.5)\n\n\n\n\n\n\n\n\n\nx = Evans$AGE[Evans$CDH==0]\ny = Evans$AGE[Evans$CDH==1]\nprint(mean(x))\n\n[1] 53.23792\n\nprint(mean(y))\n\n[1] 57.25352\n\nprint(sd(x))\n\n[1] 9.044433\n\nprint(sd(y))\n\n[1] 10.12595\n\n\n\n\nles distributions semblent différentes.\nLes patients malades ont tendance à être plus âgés que les patients non malades.\nLes échantillons ne sont pas gaussiens.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-despérance-sous-r",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-despérance-sous-r",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.3 Test de comparaison d’espérance sous R",
+    "text": "6.3 Test de comparaison d’espérance sous R\n\nt.test(Evans$AGE~Evans$CDH)\n\n\n    Welch Two Sample t-test\n\ndata:  Evans$AGE by Evans$CDH\nt = -3.1784, df = 85.392, p-value = 0.002063\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n -6.527430 -1.503776\nsample estimates:\nmean in group 0 mean in group 1 \n       53.23792        57.25352",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-de-variance-sous-r---test-asymptotique",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#test-de-comparaison-de-variance-sous-r---test-asymptotique",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.4 Test de comparaison de variance sous R - test asymptotique",
+    "text": "6.4 Test de comparaison de variance sous R - test asymptotique\n\nlibrary(robusTest)\nvartest(Evans$AGE~Evans$CDH)\n\n\nCorrected F test to compare variances\n\np-value = 0.0988\nalternative hypothesis: all the variances are not equal\n\n\nLe test n’est pas significatif à 5% mais il l’est à 10%. Il est difficile de conclure ici, les données semblent malgré tout indiquer qu’il y a une faible différence de variances entre les deux groupes avec 9.88% de risques de se tromper en affirmant cela. Il faudrait éventuellement refaire une étude avec plus de données pour pouvoir conclure.",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#remarques-1",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#remarques-1",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.5 Remarques",
+    "text": "6.5 Remarques\n\nOn ne peut pas faire le test de Fisher ici car les distributions des deux échantillons ne semblent pas gaussiennes.\nLe test de Fisher ou de Bartlett renvoie un résultat différent ici !\n\n\nvar.test(Evans$AGE~Evans$CDH)\n\n\n    F test to compare two variances\n\ndata:  Evans$AGE by Evans$CDH\nF = 0.7978, num df = 537, denom df = 70, p-value = 0.1808\nalternative hypothesis: true ratio of variances is not equal to 1\n95 percent confidence interval:\n 0.5461649 1.1099010\nsample estimates:\nratio of variances \n          0.797795 \n\n\n\nbartlett.test(Evans$AGE~Evans$CDH)\n\n\n    Bartlett test of homogeneity of variances\n\ndata:  Evans$AGE by Evans$CDH\nBartlett's K-squared = 1.6662, df = 1, p-value = 0.1968\n\n\nAvec le test de variance de Fisher ou de Bartlett, on aurait plutôt envie de conclure qu’il n’y a pas de différences entre les variances (au niveau 10 %) !",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
+  },
+  {
+    "objectID": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#conclusion",
+    "href": "Cours/EMS/Tests d'hypothèses/Cours4/cours4.html#conclusion",
+    "title": "Chapitre IV. Tests de comparaison de 2 populations",
+    "section": "6.6 Conclusion",
+    "text": "6.6 Conclusion\n\nTrois types de test pour comparer deux populations :\n\nTest de comparaison de deux moyennes\nTest de comparaison de deux proportions\nTest de comparaison de deux variances\n\nFaire attention à :\n\nLes hypothèses sont elles bien vérifiées ?\nPetit ou grand échantillon ?\n\nRetenir la démarche usuelle :\n\nModélisation\nHypothèses\nStatistique de test\nZone de rejet\nApplication\np-valeur",
+    "crumbs": [
+      "Cours",
+      "Tests d'hypothèses",
+      "Chapitre IV. Tests de comparaison de 2 populations"
+    ]
   }
 ]
